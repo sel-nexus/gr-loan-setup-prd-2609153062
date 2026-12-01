@@ -33,6 +33,17 @@ export interface Activity { businessDate: string; zone: string; seedInstant: str
   metrics: { submittedOnBusinessDate: number; straightThroughPercent: number; openDisbursementFailures: number; heldForBlackout: number; staleCreated: number };
   recent: ActivityRow[]; needsLook: ActivityRow[]; triggeredCount: number; completedCount: number;
 }
+/** Carry the single authoritative snapshot used when opening Loan. */
+export interface LoanContext {
+  contract: { contractNumber: string; product: string; ownerName: string; annuitantName: string;
+    tpaName: string | null; ownerSsnMasked: string };
+  eligibility: { eligible: boolean; reason: string | null }; quote: Quote | null;
+  planRules: { loanType: string; defaultInterestRate: number; erisaIndicator: string;
+    employerApprovalRequired: boolean } | null;
+  owner: { name: string; address1: string; address2: string; city: string; state: string; zip: string; validAddress: boolean };
+  blackout: { active: boolean; releaseDate: string | null; tradeDate: string };
+  businessDate: string; correlationId: string;
+}
 /** Normalize failures for controlled UI rendering. */
 export interface CatalogFailure { status: number; correlationId?: string; }
 @Injectable({ providedIn: 'root' })
@@ -57,6 +68,11 @@ export class ContractApiService {
   /** Fetch operational metrics without fabricating date or history in the browser. */
   activity(): Observable<Activity> {
     return this.http.get<Activity>(`${environment.apiBase}/activity`).pipe(catchError(error => this.failure(error)));
+  }
+  /** Fetch Loan once without a second quote, plan or date request. */
+  loanContext(number: string): Observable<LoanContext> {
+    return this.http.get<LoanContext>(`${environment.apiBase}/contracts/${encodeURIComponent(number)}/loan-context`)
+      .pipe(catchError(error => this.failure(error)));
   }
   /** Discard arbitrary server text and retain only safe troubleshooting identity. */
   private failure(error: HttpErrorResponse | CatalogFailure): Observable<never> {

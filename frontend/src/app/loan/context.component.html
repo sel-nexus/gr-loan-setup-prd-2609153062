@@ -1,0 +1,60 @@
+<div *ngIf="loading" role="status" aria-live="polite" aria-label="Loading Loan context">
+  <section class="banner"><h1>Loan</h1><span>Loading Loan context…</span><div class="skeleton" aria-hidden="true"></div></section>
+  <section class="panel"><h2>Loan quote</h2><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></section>
+</div>
+<div *ngIf="error" class="alert error" role="alert" aria-live="polite">
+  <mat-icon aria-hidden="true">error_outline</mat-icon><div>{{ error }}<p *ngIf="correlationId">Correlation ID: {{ correlationId }}</p></div>
+  <button mat-button type="button" (click)="load()">Retry</button>
+</div>
+<ng-container *ngIf="context as c">
+  <section class="banner" aria-label="Loan summary">
+    <h1>Loan</h1><div class="identity">
+      <dl><dt>Contract #</dt><dd>{{ c.contract.contractNumber }}</dd><small>{{ c.contract.product }}</small></dl>
+      <dl><dt>Owner</dt><dd>{{ c.contract.ownerName }}</dd><small>{{ c.contract.ownerSsnMasked }}</small></dl>
+      <dl><dt>Annuitant</dt><dd>{{ c.contract.annuitantName }}</dd></dl>
+      <dl><dt>TPA</dt><dd>{{ c.contract.tpaName || 'No applicable TPA' }}</dd></dl>
+    </div>
+  </section>
+  <div *ngIf="c.blackout.active" class="alert warning" role="status" aria-live="polite">
+    <mat-icon aria-hidden="true">schedule</mat-icon><span>Loan blackout period is in effect. This request will be held and processed on {{ c.blackout.releaseDate | date:'MM/dd/yyyy':'UTC' }}. Trade date has been set to {{ c.blackout.tradeDate | date:'MM/dd/yyyy':'UTC' }}.</span>
+  </div>
+  <div *ngIf="!c.eligibility.eligible" class="alert error" role="alert" aria-live="polite">
+    <mat-icon aria-hidden="true">error_outline</mat-icon><span>This contract is not eligible for a new loan: {{ c.eligibility.reason }}.</span>
+  </div>
+  <div class="dates">Business Date {{ c.businessDate | date:'MM/dd/yyyy':'UTC' }} · America/New_York · Trade Date {{ c.blackout.tradeDate | date:'MM/dd/yyyy':'UTC' }}</div>
+  <section class="panel" aria-label="Loan quote">
+    <div class="quote-header"><h2 id="quote-title">Loan quote</h2><button mat-button type="button" [attr.aria-expanded]="quoteExpanded" aria-controls="quote-values" (click)="quoteExpanded = !quoteExpanded">{{ quoteExpanded ? 'Collapse quote' : 'Expand quote' }}<mat-icon aria-hidden="true">{{ quoteExpanded ? 'expand_less' : 'expand_more' }}</mat-icon></button></div>
+    <div id="quote-values" *ngIf="quoteExpanded">
+      <div class="quote-grid" *ngIf="c.quote as q; else noQuote">
+        <dl><dt>Vested balance</dt><dd>{{ q.vestedBalance | currency }}</dd></dl>
+        <dl><dt>Maximum available</dt><dd>{{ q.maximumAvailable | currency }}</dd></dl>
+        <dl><dt>Minimum loan amount</dt><dd>{{ q.minimumLoanAmount | currency }}</dd></dl>
+        <dl><dt>Outstanding loan count</dt><dd>{{ q.outstandingLoanCount }}</dd></dl>
+        <dl><dt>Outstanding loan balance</dt><dd>{{ q.outstandingLoanBalance | currency }}</dd></dl>
+        <dl><dt>Highest outstanding balance in the last 12 months</dt><dd>{{ q.highestBalanceLast12Months | currency }}</dd></dl>
+      </div>
+      <ng-template #noQuote><p class="empty" role="status">No loan quote applies to this product.</p></ng-template>
+    </div>
+  </section>
+  <div class="details">
+    <section class="panel" aria-label="Plan rules"><h2>Plan rules · Read-only</h2>
+      <div class="fields" *ngIf="c.planRules as p; else noPlan">
+        <dl><dt>Loan Type</dt><dd>{{ p.loanType === 'ENHANCED' ? 'Enhanced' : 'Standard' }}</dd></dl>
+        <dl><dt>Default Interest Rate (%)</dt><dd>{{ p.defaultInterestRate | number:'1.2-2' }}%</dd></dl>
+        <dl><dt>ERISA Indicator</dt><dd>{{ p.erisaIndicator || 'Not specified' }}</dd></dl>
+        <dl><dt>Employer Approval Required</dt><dd>{{ p.employerApprovalRequired ? 'YES' : 'NO' }}</dd></dl>
+        <p *ngIf="p.erisaIndicator === 'P'">Plan is responsible for spousal approval.</p>
+      </div>
+      <ng-template #noPlan><p role="status">No applicable loan plan.</p></ng-template>
+    </section>
+    <section class="panel" aria-label="Pay to Owner"><h2>Pay to Owner · Read-only</h2>
+      <p>Other Payee: 0 – Pay to Owner</p><strong>{{ c.owner.name }}</strong>
+      <p>{{ c.owner.address1 }}<br *ngIf="c.owner.address2">{{ c.owner.address2 }}<br>{{ c.owner.city }}, {{ c.owner.state }} {{ c.owner.zip }}</p>
+      <span class="status" [class.success]="c.owner.validAddress" [class.invalid]="!c.owner.validAddress"><mat-icon aria-hidden="true">{{ c.owner.validAddress ? 'check_circle' : 'error_outline' }}</mat-icon>Valid Address {{ c.owner.validAddress ? 'YES' : 'NO' }}</span>
+    </section>
+  </div>
+  <div *ngIf="!c.owner.validAddress" class="alert error" role="alert" aria-live="polite"><mat-icon aria-hidden="true">error_outline</mat-icon><span>{{ invalidAddress }}</span></div>
+  <div class="alert info" role="status"><mat-icon aria-hidden="true">info_outline</mat-icon><span>{{ c.eligibility.eligible ? 'Eligible for a new loan.' : 'Loan context is read-only.' }} Context review only; no loan request can be submitted from this view.</span></div>
+  <div class="actions"><button mat-flat-button color="primary" class="primary-action" type="button" disabled>Submit</button><a mat-stroked-button class="outline-action" [routerLink]="['/contracts', c.contract.contractNumber]">Back to contract</a><span>Read-only context review</span></div>
+</ng-container>
+<a *ngIf="!context && !loading" mat-stroked-button class="outline-action" routerLink="/search">Back to search</a>

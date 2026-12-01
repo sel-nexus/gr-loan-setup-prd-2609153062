@@ -40,7 +40,8 @@ class NavigationTest {
         var context = mvc.perform(get("/api/contracts/GR1000001/loan-context").session(session));
         var submit = mvc.perform(post("/api/loans").session(session).with(csrf()));
         if (setup) {
-            context.andExpect(status().isOk()).andExpect(jsonPath("$.destination").value("context"));
+            context.andExpect(status().isOk()).andExpect(jsonPath("$.contract.contractNumber").value("GR1000001"))
+                .andExpect(jsonPath("$.quote.maximumAvailable").value(50000));
             submit.andExpect(status().isAccepted()).andExpect(jsonPath("$.destination").value("submit"));
         } else {
             context.andExpect(status().isForbidden()).andExpect(jsonPath("$.messages[0].code").value("MSG-02"))
@@ -86,8 +87,7 @@ class NavigationTest {
     }
     /** Expose no production resources or business behavior. */
     @RestController static class Probe {
-        /** Identify the allowed context destination. */
-        @GetMapping("/api/contracts/{number}/loan-context") Map<String,String> context() { return Map.of("destination", "context"); }
+
         /** Identify an allowed setup request. */
         @PostMapping("/api/loans") @ResponseStatus(org.springframework.http.HttpStatus.ACCEPTED)
         Map<String,String> submit() { return Map.of("destination", "submit"); }
