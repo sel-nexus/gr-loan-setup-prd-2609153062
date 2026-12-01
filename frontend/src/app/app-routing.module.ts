@@ -3,8 +3,9 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './shell/login.component';
 import { ShellComponent } from './shell/shell.component';
+import { SearchComponent } from './shell/search.component';
 import { AuthGuard } from './core/auth.guard';
 const routes: Routes = [{ path: '', redirectTo: 'login', pathMatch: 'full' }, { path: 'login', component: LoginComponent },
-  { path: '', component: ShellComponent, canActivate: [AuthGuard], canActivateChild: [AuthGuard], children: [] }];
+  { path: '', component: ShellComponent, canActivate: [AuthGuard], canActivateChild: [AuthGuard], children: [{ path: 'search', component: SearchComponent, data: { role: 'PORTAL_VIEW' } }] }];
 @NgModule({ imports: [RouterModule.forRoot(routes)], exports: [RouterModule] })
 export class AppRoutingModule {}

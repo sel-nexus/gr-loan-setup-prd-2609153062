@@ -13,6 +13,7 @@ import { ApiInterceptor } from './core/api.interceptor';
 import { ShellComponent } from './shell/shell.component';
 import { AppComponent } from './app.component';
 import { LoginComponent } from './shell/login.component';
+import { SearchComponent } from './shell/search.component';
 import { AppRoutingModule } from './app-routing.module';
-@NgModule({ declarations: [AppComponent, LoginComponent, ShellComponent], imports: [BrowserModule, BrowserAnimationsModule, HttpClientModule, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatIconModule, MatTooltipModule, AppRoutingModule], providers: [{ provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true }], bootstrap: [AppComponent] })
+@NgModule({ declarations: [AppComponent, LoginComponent, ShellComponent, SearchComponent], imports: [BrowserModule, BrowserAnimationsModule, HttpClientModule, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatIconModule, MatTooltipModule, AppRoutingModule], providers: [{ provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true }], bootstrap: [AppComponent] })
 export class AppModule {}

@@ -1,0 +1,35 @@
+<h1>Contract Search</h1>
+<p class="muted">Find a contract in the Group Retirement book.</p>
+<form class="search-bar" (submit)="$event.preventDefault(); search()">
+  <mat-form-field appearance="outline">
+    <mat-label>Contract Number</mat-label>
+    <input matInput id="contract-number" [formControl]="number" maxlength="9" required aria-required="true" autocomplete="off">
+    <mat-hint>9 alphanumeric characters, for example GR1000001</mat-hint>
+    <mat-error *ngIf="number.invalid">Enter a 9-character alphanumeric contract number.</mat-error>
+  </mat-form-field>
+  <button mat-flat-button color="primary" class="primary-action" type="submit" [disabled]="searching">
+    <mat-icon aria-hidden="true">search</mat-icon>{{ searching ? 'Searching…' : 'Search' }}
+  </button>
+</form>
+<p *ngIf="searchMessage" role="status" aria-live="polite">{{ searchMessage }}</p>
+<div class="helpers" aria-label="Canonical contract shortcuts">
+  <button mat-button type="button" *ngFor="let contract of helpers" (click)="choose(contract)" [attr.aria-label]="'Use ' + contract">{{ contract }}</button>
+</div>
+<div class="book-header"><h2>Contract book</h2><span role="status" aria-live="polite">{{ rows.length }} contracts shown</span></div>
+<mat-form-field appearance="outline" class="book-filter">
+  <mat-label>Filter by contract, owner or plan</mat-label>
+  <input matInput id="book-filter" [formControl]="filter" [readonly]="searching" autocomplete="off">
+  <mat-error *ngIf="filter.invalid">Filter must be 100 characters or fewer.</mat-error>
+</mat-form-field>
+<div *ngIf="error" class="alert error" role="alert"><mat-icon aria-hidden="true">error_outline</mat-icon><span>{{ error }}</span><button mat-button type="button" (click)="load()">Retry</button></div>
+<p *ngIf="loading" class="state" role="status" aria-live="polite">Loading contracts…</p>
+<p *ngIf="!loading && !error && !rows.length" class="state" role="status">No contracts match this filter.</p>
+<div *ngIf="!loading && !error && rows.length" class="table-scroll" [attr.aria-busy]="searching">
+  <table aria-label="Contract book">
+    <thead><tr><th scope="col">Contract</th><th scope="col">Owner</th><th scope="col">Annuitant</th><th scope="col">Plan</th><th scope="col">TPA</th><th scope="col">Status</th><th scope="col" class="number">Vested balance</th></tr></thead>
+    <tbody><tr *ngFor="let row of rows; trackBy: trackContract">
+      <td>{{ row.contractNumber }}</td><td>{{ row.ownerName }}</td><td>{{ row.annuitantName }}</td>
+      <td>{{ row.planName || 'Not applicable' }}</td><td>{{ row.tpaName || 'Not applicable' }}</td><td>{{ row.status }}</td><td class="number">{{ row.vestedBalance | currency:'USD':'symbol':'1.2-2' }}</td>
+    </tr></tbody>
+  </table>
+</div>

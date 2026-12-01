@@ -1,0 +1,368 @@
+{
+  "plans": [
+    {
+      "planId": "P-100",
+      "name": "Northwind Public Schools 403(b)",
+      "tpaName": "Northwind TPA",
+      "loanType": "ENHANCED",
+      "defaultInterestRate": "7.50",
+      "erisaIndicator": "Y",
+      "employerApprovalRequired": false,
+      "permitsLoans": true,
+      "maxLoans": 1,
+      "minimumLoanAmount": "1000.00"
+    },
+    {
+      "planId": "P-200",
+      "name": "Contoso Municipal 403(b)",
+      "tpaName": "Contoso Plan Services",
+      "loanType": "STANDARD",
+      "defaultInterestRate": "8.00",
+      "erisaIndicator": "N",
+      "employerApprovalRequired": false,
+      "permitsLoans": true,
+      "maxLoans": 1,
+      "minimumLoanAmount": "1000.00"
+    },
+    {
+      "planId": "P-300",
+      "name": "Fabrikam Hospital 403(b)",
+      "tpaName": "Fabrikam Retirement",
+      "loanType": "ENHANCED",
+      "defaultInterestRate": "7.50",
+      "erisaIndicator": "E",
+      "employerApprovalRequired": false,
+      "permitsLoans": true,
+      "maxLoans": 1,
+      "minimumLoanAmount": "1000.00"
+    },
+    {
+      "planId": "P-400",
+      "name": "Fabrikam Medical Group 403(b)",
+      "tpaName": "Fabrikam Retirement",
+      "loanType": "ENHANCED",
+      "defaultInterestRate": "7.50",
+      "erisaIndicator": "P",
+      "employerApprovalRequired": true,
+      "permitsLoans": true,
+      "maxLoans": 1,
+      "minimumLoanAmount": "1000.00"
+    },
+    {
+      "planId": "P-500",
+      "name": "Harborview Community College 403(b)",
+      "tpaName": "Northwind TPA",
+      "loanType": "ENHANCED",
+      "defaultInterestRate": "7.50",
+      "erisaIndicator": "Y",
+      "employerApprovalRequired": false,
+      "permitsLoans": true,
+      "maxLoans": 1,
+      "minimumLoanAmount": "1000.00"
+    },
+    {
+      "planId": "P-600",
+      "name": "Lakeside Nonprofit 403(b)",
+      "tpaName": "Contoso Plan Services",
+      "loanType": "STANDARD",
+      "defaultInterestRate": "8.00",
+      "erisaIndicator": "N",
+      "employerApprovalRequired": false,
+      "permitsLoans": true,
+      "maxLoans": 1,
+      "minimumLoanAmount": "1000.00"
+    },
+    {
+      "planId": "P-700",
+      "name": "Westbridge Charter 403(b)",
+      "tpaName": "Harbor Benefits",
+      "loanType": "ENHANCED",
+      "defaultInterestRate": "7.50",
+      "erisaIndicator": "N",
+      "employerApprovalRequired": false,
+      "permitsLoans": false,
+      "maxLoans": 1,
+      "minimumLoanAmount": "1000.00"
+    }
+  ],
+  "agents": [
+    {
+      "agentId": "AGT-1001",
+      "name": "Avery Whitfield"
+    },
+    {
+      "agentId": "AGT-1002",
+      "name": "Priya Nandakumar"
+    },
+    {
+      "agentId": "AGT-1003",
+      "name": "Chris Dalton"
+    }
+  ],
+  "contracts": [
+    {
+      "contractNumber": "GR1000001",
+      "ownerName": "Jordan Avery",
+      "annuitantName": "Jordan Avery",
+      "ssnLastFour": "4821",
+      "product": "403(b)",
+      "status": "ACTIVE",
+      "planId": "P-100",
+      "agentId": "AGT-1001",
+      "ownerAddress": {
+        "address1": "100 Main Street",
+        "address2": "Suite 200",
+        "city": "Hartford",
+        "state": "CT",
+        "zip": "06103",
+        "validAddress": true
+      },
+      "vestedBalance": "120000.00",
+      "outstandingLoanCount": 0,
+      "outstandingLoanBalance": "0.00",
+      "highestBalanceLast12Months": "0.00",
+      "loanInDefault": false,
+      "effectiveMaxLoans": 1
+    },
+    {
+      "contractNumber": "GR1000002",
+      "ownerName": "Casey Morgan",
+      "annuitantName": "Casey Morgan",
+      "ssnLastFour": "4102",
+      "product": "403(b)",
+      "status": "ACTIVE",
+      "planId": "P-200",
+      "agentId": "AGT-1002",
+      "ownerAddress": {
+        "address1": "18 Broad Street",
+        "address2": "",
+        "city": "Columbus",
+        "state": "OH",
+        "zip": "43215",
+        "validAddress": true
+      },
+      "vestedBalance": "18000.00",
+      "outstandingLoanCount": 0,
+      "outstandingLoanBalance": "0.00",
+      "highestBalanceLast12Months": "0.00",
+      "loanInDefault": false,
+      "effectiveMaxLoans": 1
+    },
+    {
+      "contractNumber": "GR1000004",
+      "ownerName": "Riley Chen",
+      "annuitantName": "Riley Chen",
+      "ssnLastFour": "4104",
+      "product": "403(b)",
+      "status": "ACTIVE",
+      "planId": "P-100",
+      "agentId": "AGT-1001",
+      "ownerAddress": {
+        "address1": "400 Park Avenue",
+        "address2": "",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78701",
+        "validAddress": false
+      },
+      "vestedBalance": "60000.00",
+      "outstandingLoanCount": 0,
+      "outstandingLoanBalance": "0.00",
+      "highestBalanceLast12Months": "0.00",
+      "loanInDefault": false,
+      "effectiveMaxLoans": 1
+    },
+    {
+      "contractNumber": "GR1000005",
+      "ownerName": "Taylor Brooks",
+      "annuitantName": "Taylor Brooks",
+      "ssnLastFour": "4105",
+      "product": "403(b)",
+      "status": "ACTIVE",
+      "planId": "P-200",
+      "agentId": "AGT-1002",
+      "ownerAddress": {
+        "address1": "22 King Street",
+        "address2": "",
+        "city": "Albany",
+        "state": "NY",
+        "zip": "12207",
+        "validAddress": true
+      },
+      "vestedBalance": "90000.00",
+      "outstandingLoanCount": 1,
+      "outstandingLoanBalance": "12000.00",
+      "highestBalanceLast12Months": "12000.00",
+      "loanInDefault": false,
+      "effectiveMaxLoans": 1
+    },
+    {
+      "contractNumber": "GR1000006",
+      "ownerName": "Morgan Patel",
+      "annuitantName": "Morgan Patel",
+      "ssnLastFour": "4106",
+      "product": "403(b)",
+      "status": "ACTIVE",
+      "planId": "P-100",
+      "agentId": "AGT-1003",
+      "ownerAddress": {
+        "address1": "55 State Street",
+        "address2": "",
+        "city": "Boston",
+        "state": "MA",
+        "zip": "02109",
+        "validAddress": true
+      },
+      "vestedBalance": "200000.00",
+      "outstandingLoanCount": 0,
+      "outstandingLoanBalance": "0.00",
+      "highestBalanceLast12Months": "20000.00",
+      "loanInDefault": false,
+      "effectiveMaxLoans": 1
+    },
+    {
+      "contractNumber": "GR1000007",
+      "ownerName": "Jamie Ortiz",
+      "annuitantName": "Jamie Ortiz",
+      "ssnLastFour": "4107",
+      "product": "403(b)",
+      "status": "ACTIVE",
+      "planId": "P-300",
+      "agentId": "AGT-1001",
+      "ownerAddress": {
+        "address1": "810 Lake Shore Drive",
+        "address2": "",
+        "city": "Chicago",
+        "state": "IL",
+        "zip": "60611",
+        "validAddress": true
+      },
+      "vestedBalance": "80000.00",
+      "outstandingLoanCount": 0,
+      "outstandingLoanBalance": "0.00",
+      "highestBalanceLast12Months": "0.00",
+      "loanInDefault": false,
+      "effectiveMaxLoans": 1
+    },
+    {
+      "contractNumber": "GR1000008",
+      "ownerName": "Alex Kim",
+      "annuitantName": "Alex Kim",
+      "ssnLastFour": "4108",
+      "product": "403(b)",
+      "status": "ACTIVE",
+      "planId": "P-400",
+      "agentId": "AGT-1002",
+      "ownerAddress": {
+        "address1": "90 Market Street",
+        "address2": "",
+        "city": "Philadelphia",
+        "state": "PA",
+        "zip": "19106",
+        "validAddress": true
+      },
+      "vestedBalance": "80000.00",
+      "outstandingLoanCount": 0,
+      "outstandingLoanBalance": "0.00",
+      "highestBalanceLast12Months": "0.00",
+      "loanInDefault": false,
+      "effectiveMaxLoans": 1
+    },
+    {
+      "contractNumber": "GR1000009",
+      "ownerName": "Drew Alvarez",
+      "annuitantName": "Drew Alvarez",
+      "ssnLastFour": "4109",
+      "product": "403(b)",
+      "status": "INACTIVE",
+      "planId": "P-100",
+      "agentId": "AGT-1003",
+      "ownerAddress": {
+        "address1": "64 Willow Street",
+        "address2": "",
+        "city": "Providence",
+        "state": "RI",
+        "zip": "02903",
+        "validAddress": true
+      },
+      "vestedBalance": "40000.00",
+      "outstandingLoanCount": 0,
+      "outstandingLoanBalance": "0.00",
+      "highestBalanceLast12Months": "0.00",
+      "loanInDefault": false,
+      "effectiveMaxLoans": 1
+    },
+    {
+      "contractNumber": "GR1000010",
+      "ownerName": "Quinn Harper",
+      "annuitantName": "Quinn Harper",
+      "ssnLastFour": "4110",
+      "product": "457(b)",
+      "status": "ACTIVE",
+      "planId": null,
+      "agentId": "AGT-1001",
+      "ownerAddress": {
+        "address1": "215 Aspen Avenue",
+        "address2": "",
+        "city": "Denver",
+        "state": "CO",
+        "zip": "80203",
+        "validAddress": true
+      },
+      "vestedBalance": "70000.00",
+      "outstandingLoanCount": 0,
+      "outstandingLoanBalance": "0.00",
+      "highestBalanceLast12Months": "0.00",
+      "loanInDefault": false,
+      "effectiveMaxLoans": 1
+    },
+    {
+      "contractNumber": "GR1000011",
+      "ownerName": "Skyler Nguyen",
+      "annuitantName": "Skyler Nguyen",
+      "ssnLastFour": "4111",
+      "product": "403(b)",
+      "status": "ACTIVE",
+      "planId": "P-700",
+      "agentId": "AGT-1002",
+      "ownerAddress": {
+        "address1": "73 Cedar Lane",
+        "address2": "",
+        "city": "Minneapolis",
+        "state": "MN",
+        "zip": "55401",
+        "validAddress": true
+      },
+      "vestedBalance": "55000.00",
+      "outstandingLoanCount": 0,
+      "outstandingLoanBalance": "0.00",
+      "highestBalanceLast12Months": "0.00",
+      "loanInDefault": false,
+      "effectiveMaxLoans": 1
+    },
+    {
+      "contractNumber": "GR1000012",
+      "ownerName": "Reese Okonkwo",
+      "annuitantName": "Reese Okonkwo",
+      "ssnLastFour": "4112",
+      "product": "403(b)",
+      "status": "ACTIVE",
+      "planId": "P-100",
+      "agentId": "AGT-1003",
+      "ownerAddress": {
+        "address1": "128 Birch Street",
+        "address2": "",
+        "city": "Hartford",
+        "state": "CT",
+        "zip": "06103",
+        "validAddress": true
+      },
+      "vestedBalance": "110000.00",
+      "outstandingLoanCount": 1,
+      "outstandingLoanBalance": "8000.00",
+      "highestBalanceLast12Months": "8000.00",
+      "loanInDefault": true,
+      "effectiveMaxLoans": 1
+    }
+  ]
+}

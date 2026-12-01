@@ -50,7 +50,7 @@ class NavigationTest {
                 .andExpect(status().isForbidden()).andExpect(jsonPath("$.messages[0].text").value(DENIED));
         }
         mvc.perform(get("/api/contracts/GR1000001").session(session))
-            .andExpect(status().isOk()).andExpect(jsonPath("$.destination").value("inquiry"));
+            .andExpect(status().isOk()).andExpect(jsonPath("$.contract.contractNumber").value("GR1000001"));
     }
     /** Restrict replay to support and status/audit to setup or support. */
     @ParameterizedTest
@@ -88,8 +88,6 @@ class NavigationTest {
     @RestController static class Probe {
         /** Identify the allowed context destination. */
         @GetMapping("/api/contracts/{number}/loan-context") Map<String,String> context() { return Map.of("destination", "context"); }
-        /** Identify the allowed inquiry destination. */
-        @GetMapping("/api/contracts/{number}") Map<String,String> inquiry() { return Map.of("destination", "inquiry"); }
         /** Identify an allowed setup request. */
         @PostMapping("/api/loans") @ResponseStatus(org.springframework.http.HttpStatus.ACCEPTED)
         Map<String,String> submit() { return Map.of("destination", "submit"); }
