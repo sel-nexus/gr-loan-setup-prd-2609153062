@@ -10,7 +10,7 @@ import java.util.*;
 import org.springframework.stereotype.Service;
 import static com.demo.grportal.model.MessageCode.*;
 
-/** Validate this core slice in screen order against fresh authoritative context and time. */
+/** Validate a complete good-order request in screen order against fresh authoritative context and time. */
 @Service
 public class LoanValidationService {
     public static final Set<String> REASONS = Set.of("Plan amendment","Rate error","Management approval","Other");
@@ -18,9 +18,9 @@ public class LoanValidationService {
     private final RepaymentService repayment;
     /** Inject the existing shared calendar and deterministic term derivation. */
     public LoanValidationService(BusinessCalendarService calendar, RepaymentService repayment) { this.calendar=calendar; this.repayment=repayment; }
-    /** Return ordered core errors without implementing later payee or approval policy.
+    /** Return ordered errors for every visible field and reject hidden-input tampering.
      * Args: context and state must be server-owned fresh snapshots, never client policy.
-     * Returns: Immutable messages ordered identity, eligibility, date, type, amount, rate, term.
+     * Returns: Immutable messages in screen order, including payee, controls and approvals.
      */
     public List<ApiError.Message> validate(LoanSubmitRequest r, LoanContextService.Context context, BusinessDateProvider.DateState state) {
         List<ApiError.Message> errors = new ArrayList<>();
@@ -52,6 +52,23 @@ public class LoanValidationService {
         try { repayment.termYears(r.loanUse(),r.years()); }
         catch (IllegalArgumentException error) { errors.add(MSG_09.message("OTHER".equals(r.loanUse()) ? "years" : "loanUse","")); }
         if (!Set.of("0","1","2").contains(r.confirmationHandling()==null ? "" : r.confirmationHandling())) errors.add(MSG_14.message("confirmationHandling","Confirmation Handling"));
+        if (context.owner()==null || !context.owner().validAddress()) errors.add(MSG_15.message("owner",""));
+        var deduction=r.otherDeduction();
+        if (deduction==null || deduction.apply()==null) errors.add(MSG_14.message("otherDeduction","Other Deduction Amount"));
+        else if (!deduction.apply()) {
+            if (deduction.amount()!=null) errors.add(MSG_21.message("otherDeductionAmount",""));
+        } else {
+            BigDecimal limit=Integer.valueOf(2).equals(r.type()) && context.quote()!=null ? context.quote().maximumAvailable() : r.loanAmount();
+            if (!decimal(deduction.amount()) || deduction.amount().signum()<0 || limit==null || deduction.amount().compareTo(limit)>=0)
+                errors.add(MSG_21.message("otherDeductionAmount",""));
+        }
+        if (!Set.of("PRINT","HOLD").contains(r.checkStatus()==null ? "" : r.checkStatus())) errors.add(MSG_14.message("checkStatus","Check Status"));
+        boolean spousal=context.planRules()!=null && "Y".equals(context.planRules().erisaIndicator());
+        boolean employer=context.planRules()!=null && context.planRules().employerApprovalRequired();
+        if (spousal ? !Boolean.TRUE.equals(r.spousalApprovalReceived()) : r.spousalApprovalReceived()!=null)
+            errors.add(MSG_10.message("spousalApprovalReceived",""));
+        if (employer ? !Boolean.TRUE.equals(r.employerApprovalReceived()) : r.employerApprovalReceived()!=null)
+            errors.add(MSG_11.message("employerApprovalReceived",""));
         return List.copyOf(errors);
     }
     /** Reject excess precision instead of rounding submitted decimals. */

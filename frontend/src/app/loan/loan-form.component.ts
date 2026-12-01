@@ -1,11 +1,13 @@
-/** Edit the core loan request using one parent-owned context snapshot. */
+/** Edit the complete loan request using one parent-owned context snapshot. */
 import { Component, Input, Output, EventEmitter, OnChanges, OnDestroy, ElementRef, Injectable } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
+import { Router } from '@angular/router';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 import { LoanContext } from '../shell/contract-api.service';
-import { ApiMessage } from '../core/messages';
+import { ApiMessage, LOAN_MESSAGES } from '../core/messages';
 import { LoanSubmitRequest } from './loan-api.service';
 import { cents, coreMessages, coreValidator, derive, OVERRIDE_REASONS, isoDate, daysInMonth, ordinal, validTradeDate } from './loan-validators';
 
@@ -85,6 +87,14 @@ export class TradeDateAdapter extends DateAdapter<string> {
   /** Read prefilled ISO values without converting timezone. */
   override deserialize(value: unknown): string | null { return this.parse(value); }
 }
+/** Confirm discard with Material keyboard trapping, Escape and trigger focus restoration. */
+@Component({selector:'gr-discard-loan-dialog',template:`
+  <h2 mat-dialog-title id="discard-loan-title">Discard this loan request?</h2>
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button class="outline-action" [mat-dialog-close]="false" cdkFocusInitial>Keep editing</button>
+    <button mat-flat-button color="primary" class="primary-action" style="width:auto;margin:0" [mat-dialog-close]="true">Discard</button>
+  </mat-dialog-actions>`})
+export class DiscardLoanDialogComponent {}
 @Component({ selector: 'gr-loan-form', templateUrl: './loan-form.component.html',
   providers: [{provide:DateAdapter,useClass:TradeDateAdapter},{provide:MAT_DATE_FORMATS,useValue:{parse:{dateInput:'input'},display:{dateInput:'input',monthYearLabel:'month',dateA11yLabel:'input',monthYearA11yLabel:'month'}}}],
   styles: [`
@@ -94,12 +104,16 @@ export class TradeDateAdapter extends DateAdapter<string> {
     mat-label, .radio-label { color:var(--primary); } mat-radio-button { margin-right:16px; }
     .actions { position:sticky; bottom:0; display:flex; align-items:center; gap:16px; padding:16px; background:var(--page); border-top:1px solid var(--divider); }
     .actions .primary-action { width:auto; margin:0; } .rail { align-self:start; } dl { margin:0; } dt { margin-top:16px; } dd { margin:0; font-weight:500; }
+    .status { display:inline-flex; align-items:center; gap:8px; padding:4px 8px; border:1px solid; }
+    .success { color:var(--success); background:var(--success-bg); border-color:var(--success-border); }
+    .invalid { color:var(--error); background:var(--error-bg); border-color:var(--error-border); }
     .field-error { color:var(--error); } .summary { color:var(--navy); }
   `] })
-/** Clear conditional inputs and emit only a core-valid draft; never pretend a loan was created. */
+/** Clear conditional inputs and emit only a good-order draft; never pretend a loan was created. */
 export class LoanFormComponent implements OnChanges, OnDestroy {
   @Input() context!: LoanContext;
   @Output() validatedRequest = new EventEmitter<LoanSubmitRequest>();
+  readonly addressMessage=LOAN_MESSAGES['MSG-15'];
   readonly reasons = OVERRIDE_REASONS;
   /** Let Material show shared group errors on the corresponding touched field. */
   readonly errorMatcher: ErrorStateMatcher = { isErrorState: control => {
@@ -110,34 +124,43 @@ export class LoanFormComponent implements OnChanges, OnDestroy {
   form = new FormGroup({
     tradeDate:new FormControl(''), type:new FormControl<number | null>(null), loanAmount:new FormControl(''), loanAmountConfirm:new FormControl(''),
     interestRate:new FormControl(''), interestOverrideReason:new FormControl(''), payrollDeduction:new FormControl(false), autoTransfer:new FormControl(true),
-    loanUse:new FormControl('FIVE_YEAR'), years:new FormControl(''), confirmationHandling:new FormControl('0')
+    loanUse:new FormControl('FIVE_YEAR'), years:new FormControl(''), confirmationHandling:new FormControl('0'),
+    otherDeduction:new FormControl(false), otherDeductionAmount:new FormControl(''), checkStatus:new FormControl('PRINT'),
+    spousalApprovalReceived:new FormControl(false), employerApprovalReceived:new FormControl(false)
   });
   attempted = false;
   draftValidated = false;
+  private initialValue = '';
+  private discardDialog?: MatDialogRef<DiscardLoanDialogComponent>;
   private subscription?: Subscription;
   /** Inject only local element focus and the civil-date adapter, never context HTTP. */
-  constructor(private readonly element: ElementRef<HTMLElement>, private readonly adapter: DateAdapter<string>) {}
+  constructor(private readonly element: ElementRef<HTMLElement>, private readonly adapter: DateAdapter<string>, private readonly router: Router, private readonly dialog: MatDialog) {}
   /** Reset the form when the parent supplies a different authoritative contract snapshot. */
   ngOnChanges(): void {
     this.subscription?.unsubscribe();
     (this.adapter as TradeDateAdapter).suppliedToday=this.context.businessDate;
     this.form.enable({emitEvent:false});
     this.form.reset({tradeDate:this.context.blackout.tradeDate,type:null,loanAmount:'',loanAmountConfirm:'',
-      interestRate:this.context.planRules?.defaultInterestRate.toFixed(2) ?? '',interestOverrideReason:'',payrollDeduction:false,autoTransfer:true,loanUse:'FIVE_YEAR',years:'',confirmationHandling:'0'}, {emitEvent:false});
+      interestRate:this.context.planRules?.defaultInterestRate.toFixed(2) ?? '',interestOverrideReason:'',payrollDeduction:false,autoTransfer:true,loanUse:'FIVE_YEAR',years:'',confirmationHandling:'0',otherDeduction:false,otherDeductionAmount:'',checkStatus:'PRINT',spousalApprovalReceived:false,employerApprovalReceived:false}, {emitEvent:false});
     this.form.setValidators(coreValidator(this.context));
     this.attempted=false; this.draftValidated=false;
     if (!this.context.eligibility.eligible || !this.context.planRules) this.form.disable({emitEvent:false});
     this.sync();
+    this.initialValue=JSON.stringify(this.form.getRawValue());
     this.subscription=this.form.valueChanges.subscribe(()=>{this.draftValidated=false;this.sync();});
   }
   /** Clear and disable every hidden input, preserving no stale amount, reason or years. */
   private sync(): void {
     const hidden: { [key: string]: boolean }={loanAmount:this.form.controls.type.value!==0,loanAmountConfirm:this.form.controls.type.value!==0,
-      interestOverrideReason:!this.changedRate,years:this.form.controls.loanUse.value!=='OTHER'};
+      interestOverrideReason:!this.changedRate,years:this.form.controls.loanUse.value!=='OTHER',
+      otherDeductionAmount:this.form.controls.otherDeduction.value!==true,spousalApprovalReceived:!this.spousalRequired,employerApprovalReceived:!this.employerRequired};
     for (const key of Object.keys(hidden)) {
       const control=this.form.get(key)!;
-      if (hidden[key]) {control.setValue('',{emitEvent:false});control.disable({emitEvent:false});}
-      else if(this.context.eligibility.eligible && this.context.planRules) control.enable({emitEvent:false});
+      if (hidden[key]) {control.setValue(key.endsWith('ApprovalReceived') ? false : '',{emitEvent:false});control.disable({emitEvent:false});}
+      else if(this.context.eligibility.eligible && this.context.planRules) {
+        if(key==='otherDeductionAmount' && control.disabled) control.setValue('35.00',{emitEvent:false});
+        control.enable({emitEvent:false});
+      }
     }
     this.form.updateValueAndValidity({emitEvent:false});
   }
@@ -151,7 +174,7 @@ export class LoanFormComponent implements OnChanges, OnDestroy {
   /** Return the shared screen-order validation messages. */
   get messages(): ApiMessage[] { return coreMessages(this.form,this.context); }
   /** Expose readiness honestly while full submission remains unavailable. */
-  get readiness(): string { return this.messages[0]?.text ?? 'Core fields ready. Submission is not available yet.'; }
+  get readiness(): string { return this.messages[0]?.text ?? 'Request ready. Submit validates this request only; no loan will be created.'; }
   /** Return only touched or submitted inline errors for a field. */
   error(field: string): string {
     return this.attempted || this.form.get(field)?.touched ? this.messages.find(m=>m.field===field)?.text ?? '' : '';
@@ -159,7 +182,7 @@ export class LoanFormComponent implements OnChanges, OnDestroy {
   /** Match Material calendar choices to the supplied date window. */
   dateFilter = (value: string | null): boolean => validTradeDate(value,this.context);
   /** Format accepted amount entry on blur without rounding invalid precision. */
-  blurAmount(field: 'loanAmount' | 'loanAmountConfirm'): void {
+  blurAmount(field: 'loanAmount' | 'loanAmountConfirm' | 'otherDeductionAmount'): void {
     const control=this.form.controls[field], value=cents(control.value);
     control.markAsTouched();
     if(value!==null) control.setValue(new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value/100));
@@ -172,17 +195,34 @@ export class LoanFormComponent implements OnChanges, OnDestroy {
     if(first) {this.element.nativeElement.querySelector<HTMLElement>(`[data-field="${first.field}"] input, [data-field="${first.field}"] mat-select, [data-field="${first.field}"] mat-radio-button input`)?.focus();return;}
     this.validatedRequest.emit(this.request()); this.draftValidated=true;
   }
-  /** Serialize conditional core inputs with the public API names and explicit UI defaults. */
+  /** Serialize conditional inputs with the public API names and explicit UI defaults. */
   request(): LoanSubmitRequest {
     const v=this.form.getRawValue();
     const request: LoanSubmitRequest={clientRequestId:this.clientRequestId,contractNumber:this.context.contract.contractNumber,
       tradeDate:v.tradeDate!,type:v.type as 0 | 2,interestRate:cents(v.interestRate)!/100,payrollDeduction:v.payrollDeduction!,autoTransfer:v.autoTransfer!,
-      loanUse:v.loanUse as LoanSubmitRequest['loanUse'],confirmationHandling:v.confirmationHandling!,otherDeduction:{apply:false},checkStatus:'PRINT'};
+      loanUse:v.loanUse as LoanSubmitRequest['loanUse'],confirmationHandling:v.confirmationHandling!,otherDeduction:{apply:v.otherDeduction!},checkStatus:v.checkStatus as 'PRINT' | 'HOLD'};
     if(v.type===0) {request.loanAmount=cents(v.loanAmount)!/100;request.loanAmountConfirm=cents(v.loanAmountConfirm)!/100;}
     if(this.changedRate) request.interestOverrideReason=v.interestOverrideReason!;
     if(v.loanUse==='OTHER') request.years=Number(v.years);
+    if(v.otherDeduction) request.otherDeduction.amount=cents(v.otherDeductionAmount)!/100;
+    if(this.spousalRequired) request.spousalApprovalReceived=v.spousalApprovalReceived!;
+    if(this.employerRequired) request.employerApprovalReceived=v.employerApprovalReceived!;
     return request;
   }
+  /** Show approval only when the authoritative plan requires analyst evidence. */
+  get spousalRequired(): boolean { return this.context.planRules?.erisaIndicator==='Y'; }
+  /** Show employer evidence only for a plan requiring it. */
+  get employerRequired(): boolean { return !!this.context.planRules?.employerApprovalRequired; }
+  /** Return directly for an unchanged request, otherwise ask before discarding it. */
+  cancel(): void {
+    if(this.discardDialog) return;
+    if(JSON.stringify(this.form.getRawValue())===this.initialValue) { void this.router.navigate(['/contracts',this.context.contract.contractNumber]); return; }
+    this.discardDialog=this.dialog.open(DiscardLoanDialogComponent,{ariaLabelledBy:'discard-loan-title',ariaModal:true,restoreFocus:true,autoFocus:'first-tabbable'});
+    this.discardDialog.afterClosed().subscribe(discard=>{
+      this.discardDialog=undefined;
+      if(discard===true) void this.router.navigate(['/contracts',this.context.contract.contractNumber]);
+    });
+  }
   /** Stop reactive work when the parent replaces the context or leaves Loan. */
-  ngOnDestroy(): void { this.subscription?.unsubscribe(); }
+  ngOnDestroy(): void { this.subscription?.unsubscribe(); this.discardDialog?.close(); }
 }

@@ -61,6 +61,7 @@ describe('Core Loan request rendered in actual parent context',()=>{
   });
   it('emits an exact core-valid Type Zero draft and clears all stale amounts when switching to Type Two',()=>{
     open();select('type','0 – Prorated across all available funds');input('loanAmount','10000.01');input('loanAmountConfirm','10000.01');
+    fixture.nativeElement.querySelector('[data-field="spousalApprovalReceived"] input').click();fixture.detectChanges();
     let request: LoanSubmitRequest | undefined;form.validatedRequest.subscribe(v=>request=v);submit();
     expect(request!.loanAmount).toBe(10000.01);expect(request!.loanAmountConfirm).toBe(10000.01);expect(request!.tradeDate).toBe('2026-11-17');expect(request!.type).toBe(0);
     expect(request!.payrollDeduction).toBeFalse();expect(request!.autoTransfer).toBeTrue();expect(request!.clientRequestId).toMatch(/^[0-9a-f-]{36}$/);
@@ -75,7 +76,7 @@ describe('Core Loan request rendered in actual parent context',()=>{
     input('loanAmount','1000.001');expect(form.readiness).toBe('Loan Amount ($) is required.');expect(fixture.nativeElement.querySelector('[data-field="loanAmount"] input').value).toBe('1000.001');
   });
   it('requires allowlisted override reason and clears it when returning to default',()=>{
-    open();select('type','2 – Maximum available');input('interestRate','8.00');expect(fixture.nativeElement.querySelector('[data-field="interestOverrideReason"]')).not.toBeNull();
+    open();fixture.nativeElement.querySelector('[data-field="spousalApprovalReceived"] input').click();fixture.detectChanges();select('type','2 – Maximum available');input('interestRate','8.00');expect(fixture.nativeElement.querySelector('[data-field="interestOverrideReason"]')).not.toBeNull();
     submit();expect(fixture.nativeElement.textContent).toContain('A reason is required when overriding the default.');
     for(const reason of ['Plan amendment','Rate error','Management approval','Other']) {select('interestOverrideReason',reason);expect(form.messages).toEqual([]);}
     input('interestRate','7.50');expect(fixture.nativeElement.querySelector('[data-field="interestOverrideReason"]')).toBeNull();expect(form.request().interestOverrideReason).toBeUndefined();

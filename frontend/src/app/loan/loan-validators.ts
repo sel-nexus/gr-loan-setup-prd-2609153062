@@ -1,4 +1,4 @@
-/** Share core loan rules across inline errors, readiness and submit. */
+/** Share complete loan rules across inline errors, readiness and submit. */
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { LoanContext } from '../shell/contract-api.service';
 import { ApiMessage, LOAN_MESSAGES } from '../core/messages';
@@ -46,14 +46,15 @@ export function derive(plan: string | undefined, use: unknown, years: unknown): 
   return { frequency: plan === 'ENHANCED' ? 'Monthly' : 'Quarterly', option: plan === 'ENHANCED' ? 1 : 2,
     years: term, payments: term * (plan === 'ENHANCED' ? 12 : 4) };
 }
-/** Return exact ordered core field messages, keeping payee-policy work out of this slice. */
+/** Return complete screen-order messages for inline errors, readiness and submit. */
 export function coreMessages(form: AbstractControl, context: LoanContext): ApiMessage[] {
   const v = form.getRawValue();
   const messages: ApiMessage[] = [];
   const add = (code: string, field: string, replacement = ''): void => {
-    messages.push({ code, field, text: LOAN_MESSAGES[code].replace('{Field}', replacement).replace('{max}', replacement).replace('{min}', replacement) });
+    messages.push({ code, field, text: LOAN_MESSAGES[code].replace('{Field}', replacement).replace('{max}', replacement).replace('{min}', replacement).replace('{reason}', replacement) });
   };
   const currency = (value: number): string => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
+  if (!context.eligibility.eligible) add('MSG-16','eligibility',context.eligibility.reason ?? '');
   if (!validTradeDate(v.tradeDate, context)) add('MSG-20', 'tradeDate');
   if (v.type !== 0 && v.type !== 2) add('MSG-14', 'type', 'Type');
   if (v.type === 0) {
@@ -72,6 +73,16 @@ export function coreMessages(form: AbstractControl, context: LoanContext): ApiMe
   if (typeof v.autoTransfer !== 'boolean') add('MSG-14', 'autoTransfer', 'Auto Transfer');
   if (!derive(context.planRules?.loanType, v.loanUse, v.years)) add('MSG-09', v.loanUse === 'OTHER' ? 'years' : 'loanUse');
   if (!['0', '1', '2'].includes(v.confirmationHandling)) add('MSG-14', 'confirmationHandling', 'Confirmation Handling');
+  if (!context.owner.validAddress) add('MSG-15', 'owner');
+  if (typeof v.otherDeduction !== 'boolean') add('MSG-14','otherDeduction','Other Deduction Amount');
+  if (v.otherDeduction === true) {
+    const amount=cents(v.otherDeductionAmount);
+    const limit=v.type===2 && context.quote ? Math.round(context.quote.maximumAvailable*100) : cents(v.loanAmount);
+    if (amount===null || amount<0 || limit===null || amount>=limit) add('MSG-21','otherDeductionAmount');
+  }
+  if (!['PRINT','HOLD'].includes(v.checkStatus)) add('MSG-14','checkStatus','Check Status');
+  if (context.planRules?.erisaIndicator==='Y' && v.spousalApprovalReceived!==true) add('MSG-10','spousalApprovalReceived');
+  if (context.planRules?.employerApprovalRequired && v.employerApprovalReceived!==true) add('MSG-11','employerApprovalReceived');
   return messages;
 }
 /** Bind the same ordered rules as a reactive group validator. */

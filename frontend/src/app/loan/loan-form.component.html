@@ -1,5 +1,5 @@
 <form [formGroup]="form" (ngSubmit)="submit()" novalidate aria-label="Loan request">
-  <div class="workspace"><section class="panel" aria-label="Loan fields"><h2>Loan fields</h2><div class="grid">
+  <div class="workspace"><div class="form-main"><section class="panel" aria-label="Loan fields"><h2>Loan fields</h2><div class="grid">
     <mat-form-field appearance="outline" data-field="tradeDate">
       <mat-label>Transaction Trade Date *</mat-label>
       <input matInput [errorStateMatcher]="errorMatcher" formControlName="tradeDate" aria-required="true" [attr.aria-invalid]="!!error('tradeDate')" aria-describedby="tradeDate-error" (blur)="form.controls.tradeDate.markAsTouched()" [matDatepicker]="tradePicker" [matDatepickerFilter]="dateFilter" [readonly]="context.blackout.active" (dateChange)="form.controls.tradeDate.markAsTouched()">
@@ -70,14 +70,39 @@
     <mat-form-field appearance="outline"><mat-label>Repay Option</mat-label><input matInput readonly [value]="repayment?.option ?? ''"></mat-form-field>
     <mat-form-field appearance="outline"><mat-label># of Payments</mat-label><input matInput readonly [value]="repayment?.payments ?? ''"></mat-form-field>
   </div></section></section>
+  <section class="panel" aria-label="Pay to Owner"><h2>Pay to Owner · Read-only</h2>
+    <p>Other Payee: 0 – Pay to Owner</p><strong>{{ context.owner.name }}</strong>
+    <p>{{ context.owner.address1 }}<br *ngIf="context.owner.address2">{{ context.owner.address2 }}<br>{{ context.owner.city }}, {{ context.owner.state }} {{ context.owner.zip }}</p>
+    <span class="status" [class.success]="context.owner.validAddress" [class.invalid]="!context.owner.validAddress"><mat-icon aria-hidden="true">{{ context.owner.validAddress ? 'check_circle' : 'error_outline' }}</mat-icon>Valid Address {{ context.owner.validAddress ? 'YES' : 'NO' }}</span>
+    <div *ngIf="!context.owner.validAddress" class="alert error" role="alert" aria-live="polite"><mat-icon aria-hidden="true">error_outline</mat-icon>{{ addressMessage }}</div>
+  </section>
+  <section class="panel" aria-label="Controls and approvals"><h2>Controls and approvals</h2><div class="grid">
+    <div data-field="otherDeduction"><p class="radio-label" id="deduction-label">Other Deduction Amount *</p>
+      <mat-radio-group formControlName="otherDeduction" aria-labelledby="deduction-label" aria-required="true"><mat-radio-button [value]="false">No</mat-radio-button><mat-radio-button [value]="true">Yes</mat-radio-button></mat-radio-group>
+    </div>
+    <mat-form-field appearance="outline" data-field="otherDeductionAmount" *ngIf="form.controls.otherDeduction.value">
+      <mat-label>Other Deduction Amount *</mat-label><input matInput formControlName="otherDeductionAmount" [errorStateMatcher]="errorMatcher" aria-required="true" [attr.aria-invalid]="!!error('otherDeductionAmount')" aria-describedby="deduction-error" (blur)="blurAmount('otherDeductionAmount')">
+      <mat-error id="deduction-error" *ngIf="error('otherDeductionAmount')" role="alert">{{ error('otherDeductionAmount') }}</mat-error>
+    </mat-form-field>
+    <div data-field="checkStatus"><p class="radio-label" id="check-label">Check Status *</p><mat-radio-group formControlName="checkStatus" aria-labelledby="check-label" aria-required="true"><mat-radio-button value="PRINT">Print</mat-radio-button><mat-radio-button value="HOLD">Hold</mat-radio-button></mat-radio-group></div>
+    <div data-field="spousalApprovalReceived" *ngIf="spousalRequired">
+      <mat-checkbox formControlName="spousalApprovalReceived" aria-required="true" [attr.aria-invalid]="!!error('spousalApprovalReceived')" aria-describedby="spousal-error" (change)="form.controls.spousalApprovalReceived.markAsTouched()">Spousal Approval Received? *</mat-checkbox>
+      <p id="spousal-error" class="field-error" *ngIf="error('spousalApprovalReceived')" role="alert" aria-live="polite">{{ error('spousalApprovalReceived') }}</p>
+    </div>
+    <div data-field="employerApprovalReceived" *ngIf="employerRequired">
+      <mat-checkbox formControlName="employerApprovalReceived" aria-required="true" [attr.aria-invalid]="!!error('employerApprovalReceived')" aria-describedby="employer-error" (change)="form.controls.employerApprovalReceived.markAsTouched()">Employer Approval Received? *</mat-checkbox>
+      <p id="employer-error" class="field-error" *ngIf="error('employerApprovalReceived')" role="alert" aria-live="polite">{{ error('employerApprovalReceived') }}</p>
+    </div>
+  </div><p *ngIf="context.planRules?.erisaIndicator === 'P'">Plan is responsible for spousal approval.</p></section></div>
   <aside class="panel rail" aria-label="Request summary"><h2>Request summary</h2><dl>
     <dt>Type</dt><dd>{{ form.controls.type.value === 0 ? '0 – Prorated' : form.controls.type.value === 2 ? '2 – Maximum available' : 'Select Type' }}</dd>
     <dt>Amount</dt><dd>{{ form.controls.type.value === 2 ? (context.quote?.maximumAvailable | currency) : (form.controls.loanAmount.value || 'Not entered') }}</dd>
     <dt>Rate</dt><dd>{{ form.controls.interestRate.value }}%</dd><dt>Term</dt><dd>{{ repayment?.years }} years</dd>
-    <dt>Payments</dt><dd>{{ repayment?.payments }} · {{ repayment?.frequency }}</dd><dt>Payee</dt><dd>Owner by check</dd><dt>Check Status</dt><dd>Print</dd><dt *ngIf="context.blackout.active">Hold</dt><dd *ngIf="context.blackout.active">Blackout hold</dd>
+    <dt>Payments</dt><dd>{{ repayment?.payments }} · {{ repayment?.frequency }}</dd><dt>Payee</dt><dd>Owner by check</dd><dt>Check Status</dt><dd>{{ form.controls.checkStatus.value === 'HOLD' ? 'Hold' : 'Print' }}</dd><dt *ngIf="context.blackout.active">Hold</dt><dd *ngIf="context.blackout.active">Blackout hold</dd>
   </dl></aside></div>
   <div class="actions"><button mat-flat-button color="primary" class="primary-action" type="submit" [disabled]="form.disabled || !context.owner.validAddress">Submit</button>
+    <button mat-stroked-button class="outline-action" type="button" (click)="cancel()">Cancel</button>
     <span aria-live="polite">{{ readiness }}</span>
   </div>
-  <p *ngIf="draftValidated" role="status" aria-live="polite">Core request validated only. No loan has been submitted or created.</p>
+  <p *ngIf="draftValidated" role="status" aria-live="polite">Request validated only. No loan has been submitted or created.</p>
 </form>

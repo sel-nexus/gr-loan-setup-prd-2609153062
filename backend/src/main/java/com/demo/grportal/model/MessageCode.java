@@ -12,6 +12,10 @@ public enum MessageCode {
     MSG_05("Loan amount is below the plan minimum of {min}."),
     MSG_08("Enter an interest rate between 0.01% and 25.00%. A reason is required when overriding the default."),
     MSG_09("Enter a whole number of years from 1 to 5. Choose 10 Year Loan (residential) for a longer term."),
+    MSG_10("Spousal approval is required for this plan."),
+    MSG_11("Employer approval is required for this plan."),
+    MSG_15("Owner address is not valid. This loan cannot be completed in the Portal. Process it through the standard mainframe procedure."),
+    MSG_21("Other deduction must be 0.00 or more and less than the loan amount."),
     MSG_14("{Field} is required."),
     MSG_16("This contract is not eligible for a new loan: {reason}."),
     MSG_20("Trade date must be a business day within 60 days before or 30 days after the business date.");

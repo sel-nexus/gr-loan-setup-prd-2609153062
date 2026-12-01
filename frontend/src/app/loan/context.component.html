@@ -43,17 +43,17 @@
         <dl><dt>Default Interest Rate (%)</dt><dd>{{ p.defaultInterestRate | number:'1.2-2' }}%</dd></dl>
         <dl><dt>ERISA Indicator</dt><dd>{{ p.erisaIndicator || 'Not specified' }}</dd></dl>
         <dl><dt>Employer Approval Required</dt><dd>{{ p.employerApprovalRequired ? 'YES' : 'NO' }}</dd></dl>
-        <p *ngIf="p.erisaIndicator === 'P'">Plan is responsible for spousal approval.</p>
+        <p *ngIf="p.erisaIndicator === 'P' && (!c.eligibility.eligible || !c.quote)">Plan is responsible for spousal approval.</p>
       </div>
       <ng-template #noPlan><p role="status">No applicable loan plan.</p></ng-template>
     </section>
-    <section class="panel" aria-label="Pay to Owner"><h2>Pay to Owner · Read-only</h2>
+    <section *ngIf="!c.eligibility.eligible || !c.planRules || !c.quote" class="panel" aria-label="Pay to Owner"><h2>Pay to Owner · Read-only</h2>
       <p>Other Payee: 0 – Pay to Owner</p><strong>{{ c.owner.name }}</strong>
       <p>{{ c.owner.address1 }}<br *ngIf="c.owner.address2">{{ c.owner.address2 }}<br>{{ c.owner.city }}, {{ c.owner.state }} {{ c.owner.zip }}</p>
       <span class="status" [class.success]="c.owner.validAddress" [class.invalid]="!c.owner.validAddress"><mat-icon aria-hidden="true">{{ c.owner.validAddress ? 'check_circle' : 'error_outline' }}</mat-icon>Valid Address {{ c.owner.validAddress ? 'YES' : 'NO' }}</span>
     </section>
   </div>
-  <div *ngIf="!c.owner.validAddress" class="alert error" role="alert" aria-live="polite"><mat-icon aria-hidden="true">error_outline</mat-icon><span>{{ invalidAddress }}</span></div>
+  <div *ngIf="!c.owner.validAddress && (!c.eligibility.eligible || !c.planRules || !c.quote)" class="alert error" role="alert" aria-live="polite"><mat-icon aria-hidden="true">error_outline</mat-icon><span>{{ invalidAddress }}</span></div>
   <gr-loan-form *ngIf="c.eligibility.eligible && c.planRules && c.quote" [context]="c"></gr-loan-form>
   <div *ngIf="!c.eligibility.eligible || !c.planRules || !c.quote" class="actions"><button mat-flat-button disabled>Submit</button><span>Read-only context review</span></div>
   <a mat-stroked-button class="outline-action" [routerLink]="['/contracts', c.contract.contractNumber]">Back to contract</a>

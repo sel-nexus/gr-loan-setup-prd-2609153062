@@ -89,7 +89,7 @@ describe('Loan context rendering', () => {
   });
   it('renders Standard rate and plan-responsible approval note from supplied rules', () => {
     flush({...data,planRules:{loanType:'STANDARD',defaultInterestRate:8,erisaIndicator:'P',employerApprovalRequired:true}});
-    const text=fixture.nativeElement.querySelector('[aria-label="Plan rules"]').textContent;
+    const text=fixture.nativeElement.textContent;
     for(const value of ['Standard','8.00%','YES','Plan is responsible for spousal approval.']) expect(text).toContain(value);
   });
   for(const status of [403,404,500]) {

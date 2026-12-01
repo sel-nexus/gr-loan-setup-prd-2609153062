@@ -77,7 +77,7 @@ class ValidationTest {
     /** Validate and map both plan repayment branches and both type fund branches. */
     @ParameterizedTest @CsvSource({"GR1000001,ENHANCED,E,M,1,60","GR1000002,STANDARD,S,Q,2,20"})
     void canonicalMapping(String number,String plan,String code,String frequency,int option,int payments) throws Exception {
-        var n=valid();n.put("contractNumber",number);n.put("interestRate",number.equals("GR1000001")?7.5:8.0);
+        var n=valid();n.put("contractNumber",number);if(number.equals("GR1000002")) n.remove("spousalApprovalReceived");n.put("interestRate",number.equals("GR1000001")?7.5:8.0);
         var c=contexts.context(number,"proof");var r=request(n);
         assertThat(validation.validate(r,c,dates.current())).isEmpty();
         var record=setup.map(r,c,dates.current());
@@ -142,7 +142,7 @@ class ValidationTest {
         clock.setOverride(Instant.parse("2026-11-25T21:05:00Z"));n.put("tradeDate","2026-12-01");assertThat(errors(n)).extracting(ApiError.Message::code).contains("MSG-20");
         n.put("tradeDate","2026-12-02");assertThat(errors(n)).isEmpty();assertThat(setup.map(request(n),contexts.context("GR1000001","proof"),dates.current()).holdIndicator()).isEqualTo("Y");
     }
-    /** Reject core-invalid mapping and preserve eligibility messages without later address rules. */
+    /** Reject core-invalid mapping and preserve eligibility messages alongside complete payee rules. */
     @Test void mappingGuardsAndEligibility() throws Exception {
         var n=valid();n.put("loanAmount",1);assertThatThrownBy(()->setup.map(request(n),contexts.context("GR1000001","proof"),dates.current())).isInstanceOf(IllegalArgumentException.class);
         var ineligible=valid();ineligible.put("contractNumber","GR1000005");assertThat(validation.validate(request(ineligible),contexts.context("GR1000005","proof"),dates.current())).extracting(ApiError.Message::code).contains("MSG-16");
