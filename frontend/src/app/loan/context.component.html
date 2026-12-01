@@ -54,7 +54,8 @@
     </section>
   </div>
   <div *ngIf="!c.owner.validAddress" class="alert error" role="alert" aria-live="polite"><mat-icon aria-hidden="true">error_outline</mat-icon><span>{{ invalidAddress }}</span></div>
-  <div class="alert info" role="status"><mat-icon aria-hidden="true">info_outline</mat-icon><span>{{ c.eligibility.eligible ? 'Eligible for a new loan.' : 'Loan context is read-only.' }} Context review only; no loan request can be submitted from this view.</span></div>
-  <div class="actions"><button mat-flat-button color="primary" class="primary-action" type="button" disabled>Submit</button><a mat-stroked-button class="outline-action" [routerLink]="['/contracts', c.contract.contractNumber]">Back to contract</a><span>Read-only context review</span></div>
+  <gr-loan-form *ngIf="c.eligibility.eligible && c.planRules && c.quote" [context]="c"></gr-loan-form>
+  <div *ngIf="!c.eligibility.eligible || !c.planRules || !c.quote" class="actions"><button mat-flat-button disabled>Submit</button><span>Read-only context review</span></div>
+  <a mat-stroked-button class="outline-action" [routerLink]="['/contracts', c.contract.contractNumber]">Back to contract</a>
 </ng-container>
 <a *ngIf="!context && !loading" mat-stroked-button class="outline-action" routerLink="/search">Back to search</a>

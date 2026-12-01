@@ -28,7 +28,7 @@ describe('Loan context rendering', () => {
   let params: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   beforeEach(async () => {
     params=new BehaviorSubject(convertToParamMap({contractNumber:'GR1000001'}));
-    await TestBed.configureTestingModule({declarations:[ContextComponent],imports:[HttpClientTestingModule,RouterTestingModule,NoopAnimationsModule,MatButtonModule,MatIconModule],providers:[{provide:ActivatedRoute,useValue:{paramMap:params}}]}).compileComponents();
+    await TestBed.configureTestingModule({imports:[AppModule,HttpClientTestingModule,RouterTestingModule,NoopAnimationsModule,MatButtonModule,MatIconModule],providers:[{provide:ActivatedRoute,useValue:{paramMap:params}}]}).compileComponents();
     http=TestBed.inject(HttpTestingController); fixture=TestBed.createComponent(ContextComponent); fixture.detectChanges();
   });
   afterEach(() => {fixture.destroy();// Resolve only the new calendar requests; all original HTTP checks remain strict.
@@ -50,9 +50,10 @@ describe('Loan context rendering', () => {
     for(const value of ['GR1000001','Jordan Avery','Northwind TPA','***-**-4821','$120,000.00','$50,000.00','$1,000.00','Outstanding loan count','Highest outstanding balance','7.50%','Enhanced','Suite 200','06103','11/25/2026']) expect(text).toContain(value);
     expect(fixture.nativeElement.querySelectorAll('.quote-grid dl').length).toBe(6);
     expect(fixture.nativeElement.querySelector('.status.success').textContent).toContain('Valid Address YES');
-    expect(fixture.nativeElement.querySelector('input,select,textarea,form')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.actions button').disabled).toBeTrue();
-    expect(fixture.nativeElement.querySelector('.actions a').getAttribute('href')).toBe('/contracts/GR1000001');
+    expect(fixture.nativeElement.querySelector('gr-loan-form form')).not.toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Derived from plan and term');
+    expect(fixture.nativeElement.querySelector('gr-loan-form input')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('a.outline-action').getAttribute('href')).toBe('/contracts/GR1000001');
     fixture.detectChanges();params.next(convertToParamMap({contractNumber:'GR1000001'}));http.expectNone('/api/contracts/GR1000001/loan-context');
     http.expectNone('/api/business-date');http.expectNone('/api/contracts/GR1000001');
   });

@@ -1,0 +1,83 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate aria-label="Loan request">
+  <div class="workspace"><section class="panel" aria-label="Loan fields"><h2>Loan fields</h2><div class="grid">
+    <mat-form-field appearance="outline" data-field="tradeDate">
+      <mat-label>Transaction Trade Date *</mat-label>
+      <input matInput [errorStateMatcher]="errorMatcher" formControlName="tradeDate" aria-required="true" [attr.aria-invalid]="!!error('tradeDate')" aria-describedby="tradeDate-error" (blur)="form.controls.tradeDate.markAsTouched()" [matDatepicker]="tradePicker" [matDatepickerFilter]="dateFilter" [readonly]="context.blackout.active" (dateChange)="form.controls.tradeDate.markAsTouched()">
+      <mat-datepicker-toggle matSuffix [for]="tradePicker" [disabled]="context.blackout.active || form.disabled"></mat-datepicker-toggle><mat-datepicker #tradePicker></mat-datepicker>
+      <mat-error id="tradeDate-error" *ngIf="error('tradeDate')" role="alert">{{ error('tradeDate') }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" data-field="type">
+      <mat-label>Type *</mat-label>
+      <mat-select [errorStateMatcher]="errorMatcher" formControlName="type" aria-required="true" (closed)="form.controls.type.markAsTouched()">
+        <mat-option [value]="null">Select Type</mat-option>
+        <mat-option [value]="0">0 – Prorated across all available funds</mat-option>
+        <mat-option [value]="2">2 – Maximum available</mat-option>
+      </mat-select>
+      <mat-error id="type-error" *ngIf="error('type')" role="alert">{{ error('type') }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" data-field="loanAmount" *ngIf="form.controls.type.value === 0">
+      <mat-label>Loan Amount ($) *</mat-label>
+      <input matInput [errorStateMatcher]="errorMatcher" formControlName="loanAmount" aria-required="true" [attr.aria-invalid]="!!error('loanAmount')" aria-describedby="loanAmount-error" (blur)="blurAmount('loanAmount')">
+      <mat-error id="loanAmount-error" *ngIf="error('loanAmount')" role="alert">{{ error('loanAmount') }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" data-field="loanAmountConfirm" *ngIf="form.controls.type.value === 0">
+      <mat-label>Confirm Loan Amount ($) *</mat-label>
+      <input matInput [errorStateMatcher]="errorMatcher" formControlName="loanAmountConfirm" aria-required="true" [attr.aria-invalid]="!!error('loanAmountConfirm')" aria-describedby="loanAmountConfirm-error" (blur)="blurAmount('loanAmountConfirm')" (paste)="$event.preventDefault()">
+      <mat-error id="loanAmountConfirm-error" *ngIf="error('loanAmountConfirm')" role="alert">{{ error('loanAmountConfirm') }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" data-field="interestRate">
+      <mat-label>Interest Rate (%) *</mat-label>
+      <input matInput [errorStateMatcher]="errorMatcher" formControlName="interestRate" aria-required="true" [attr.aria-invalid]="!!error('interestRate')" aria-describedby="interestRate-error" (blur)="form.controls.interestRate.markAsTouched()">
+      <mat-error id="interestRate-error" *ngIf="error('interestRate')" role="alert">{{ error('interestRate') }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" data-field="interestOverrideReason" *ngIf="changedRate">
+      <mat-label>Interest Override Reason *</mat-label>
+      <mat-select [errorStateMatcher]="errorMatcher" formControlName="interestOverrideReason" aria-required="true" (closed)="form.controls.interestOverrideReason.markAsTouched()">
+        <mat-option *ngFor="let reason of reasons" [value]="reason">{{ reason }}</mat-option>
+      </mat-select>
+      <mat-error id="interestOverrideReason-error" *ngIf="error('interestOverrideReason')" role="alert">{{ error('interestOverrideReason') }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" data-field="loanUse">
+      <mat-label>Loan Term *</mat-label>
+      <mat-select [errorStateMatcher]="errorMatcher" formControlName="loanUse" aria-required="true" (closed)="form.controls.loanUse.markAsTouched()">
+        <mat-select-trigger>{{ form.controls.loanUse.value === 'FIVE_YEAR' ? '5 Year Loan' : form.controls.loanUse.value === 'TEN_YEAR_RESIDENTIAL' ? '10 Year Loan (residential)' : 'Other' }}</mat-select-trigger>
+        <mat-option value="FIVE_YEAR">5 Year Loan</mat-option>
+        <mat-option value="TEN_YEAR_RESIDENTIAL">10 Year Loan (residential)</mat-option>
+        <mat-option value="OTHER">Other</mat-option>
+      </mat-select>
+      <mat-error id="loanUse-error" *ngIf="error('loanUse')" role="alert">{{ error('loanUse') }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" data-field="years" *ngIf="form.controls.loanUse.value === 'OTHER'">
+      <mat-label># of Years *</mat-label>
+      <input matInput [errorStateMatcher]="errorMatcher" formControlName="years" aria-required="true" [attr.aria-invalid]="!!error('years')" aria-describedby="years-error" (blur)="form.controls.years.markAsTouched()">
+      <mat-error id="years-error" *ngIf="error('years')" role="alert">{{ error('years') }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" data-field="confirmationHandling">
+      <mat-label>Confirmation Handling *</mat-label>
+      <mat-select [errorStateMatcher]="errorMatcher" formControlName="confirmationHandling" aria-required="true" (closed)="form.controls.confirmationHandling.markAsTouched()">
+        <mat-option value="0">0 – No Suppression / No Redirect</mat-option>
+        <mat-option value="1">1 – Suppress Confirmation</mat-option>
+        <mat-option value="2">2 – Redirect Confirmation to TPA</mat-option>
+      </mat-select>
+      <mat-error id="confirmationHandling-error" *ngIf="error('confirmationHandling')" role="alert">{{ error('confirmationHandling') }}</mat-error>
+    </mat-form-field>
+    <mat-form-field *ngIf="form.controls.type.value === 2" appearance="outline"><mat-label>Maximum Available</mat-label><input matInput readonly [value]="context.quote?.maximumAvailable | currency"></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>Loan Type</mat-label><mat-select [value]="context.planRules?.loanType" disabled><mat-option value="ENHANCED">Enhanced</mat-option><mat-option value="STANDARD">Standard</mat-option></mat-select></mat-form-field>
+    <div data-field="payrollDeduction"><p class="radio-label" id="payrollDeduction-label">Payroll Deduction *</p><mat-radio-group formControlName="payrollDeduction" aria-required="true" aria-labelledby="payrollDeduction-label"><mat-radio-button [value]="false">No</mat-radio-button><mat-radio-button [value]="true">Yes</mat-radio-button></mat-radio-group></div>
+    <div data-field="autoTransfer"><p class="radio-label" id="autoTransfer-label">Auto Transfer *</p><mat-radio-group formControlName="autoTransfer" aria-required="true" aria-labelledby="autoTransfer-label"><mat-radio-button [value]="false">No</mat-radio-button><mat-radio-button [value]="true">Yes</mat-radio-button></mat-radio-group></div>
+  </div><section class="inset" aria-label="Derived from plan and term"><h2>Derived from plan and term</h2><div class="grid">
+    <mat-form-field appearance="outline"><mat-label>Payment Frequency</mat-label><mat-select [value]="repayment?.frequency" disabled><mat-option value="Monthly">Monthly</mat-option><mat-option value="Quarterly">Quarterly</mat-option></mat-select></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>Repay Option</mat-label><input matInput readonly [value]="repayment?.option ?? ''"></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label># of Payments</mat-label><input matInput readonly [value]="repayment?.payments ?? ''"></mat-form-field>
+  </div></section></section>
+  <aside class="panel rail" aria-label="Request summary"><h2>Request summary</h2><dl>
+    <dt>Type</dt><dd>{{ form.controls.type.value === 0 ? '0 – Prorated' : form.controls.type.value === 2 ? '2 – Maximum available' : 'Select Type' }}</dd>
+    <dt>Amount</dt><dd>{{ form.controls.type.value === 2 ? (context.quote?.maximumAvailable | currency) : (form.controls.loanAmount.value || 'Not entered') }}</dd>
+    <dt>Rate</dt><dd>{{ form.controls.interestRate.value }}%</dd><dt>Term</dt><dd>{{ repayment?.years }} years</dd>
+    <dt>Payments</dt><dd>{{ repayment?.payments }} · {{ repayment?.frequency }}</dd><dt>Payee</dt><dd>Owner by check</dd><dt>Check Status</dt><dd>Print</dd><dt *ngIf="context.blackout.active">Hold</dt><dd *ngIf="context.blackout.active">Blackout hold</dd>
+  </dl></aside></div>
+  <div class="actions"><button mat-flat-button color="primary" class="primary-action" type="submit" [disabled]="form.disabled || !context.owner.validAddress">Submit</button>
+    <span aria-live="polite">{{ readiness }}</span>
+  </div>
+  <p *ngIf="draftValidated" role="status" aria-live="polite">Core request validated only. No loan has been submitted or created.</p>
+</form>
