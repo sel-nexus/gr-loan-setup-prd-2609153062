@@ -3,7 +3,7 @@ WORKDIR /build
 COPY pom.xml .
 COPY src src
 RUN mvn -B -DskipTests package
-FROM azul/zulu-openjdk-alpine:21
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 ENV TZ=UTC SERVER_PORT=8080
 COPY --from=build /build/target/gr-loan-portal-1.0.0.jar /app/app.jar
