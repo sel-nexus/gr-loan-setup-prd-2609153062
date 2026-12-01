@@ -24,7 +24,7 @@ Open `http://localhost:4200`. The development proxy forwards same-origin `/api` 
 ## Containers
 `docker compose up --build -d` builds separate frontend/backend services, with nginx proxying to `backend:8080`. Default ports are 4200/8080; override `FRONTEND_PORT`/`BACKEND_PORT`. Exactly one backend replica is configured. Health: `/api/health`; UI root and extensionless deep links return the app.
 
-Combined demo: `docker build -f Dockerfile.combined-demo -t gr-loan-demo .`, then `docker run --rm -p 8080:8080 gr-loan-demo`. This image embeds Angular assets into the Spring JAR. All containers use UTC; decisions use injected America/New_York time. AWS ALB/CloudFront/ECS deployment is a separate downstream step; do not enable backend autoscaling.
+The deployment uses separate frontend/backend images. All containers use UTC; decisions use injected America/New_York time. Do not enable backend autoscaling.
 
 ## Verification
 - Backend unit/API/coverage: `mvn -f backend/pom.xml verify` (JaCoCo service/stub line coverage >=80%).
