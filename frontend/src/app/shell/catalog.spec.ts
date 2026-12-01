@@ -1,6 +1,7 @@
 /** Verify rendered search events and HTTP result, validation, loading and failure states. */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -18,6 +19,8 @@ describe('Catalog search', () => {
     await TestBed.configureTestingModule({ declarations: [SearchComponent], imports: [HttpClientTestingModule,
       RouterTestingModule, NoopAnimationsModule, ReactiveFormsModule, MatInputModule, MatFormFieldModule, MatButtonModule, MatIconModule] }).compileComponents();
     http = TestBed.inject(HttpTestingController); fixture = TestBed.createComponent(SearchComponent); fixture.detectChanges();
+    spyOn(TestBed.inject(Router), 'navigate').and.returnValue(Promise.resolve(true));
+    http.expectOne('/api/activity').flush({ businessDate:'2026-11-25', zone:'America/New_York', seedInstant:'2026-11-25', metrics:{submittedOnBusinessDate:0,straightThroughPercent:0,openDisbursementFailures:0,heldForBlackout:0,staleCreated:0},blackout:{active:false,releaseDate:null,tradeDate:'2026-11-25'},recent:[],needsLook:[],triggeredCount:0,completedCount:0 });
   });
   afterEach(() => { fixture.destroy(); http.verify(); });
   /** Flush only the book request under test. */
@@ -34,9 +37,9 @@ describe('Catalog search', () => {
     expect(fixture.nativeElement.textContent).toContain('Loading contracts'); book();
     expect(fixture.nativeElement.querySelector('table').textContent).toContain('Jordan Avery');
     expect(fixture.nativeElement.querySelector('table').textContent).toContain('$120,000.00');
-    expect(fixture.nativeElement.querySelectorAll('th[scope="col"]').length).toBe(7);
+    expect(fixture.nativeElement.querySelector('table[aria-label="Contract book"]').querySelectorAll('th[scope="col"]').length).toBe(7);
     expect(fixture.nativeElement.textContent).not.toContain('4821');
-    expect(fixture.nativeElement.querySelectorAll('a').length).toBe(0);
+    expect(fixture.nativeElement.querySelector('a').getAttribute('href')).toBe('/contracts/GR1000001');
   });
   it('fills canonical helper without issuing search and only explicit Search resolves a number', () => {
     book(); fixture.nativeElement.querySelector('[aria-label="Use GR1000001"]').click(); fixture.detectChanges();
@@ -44,6 +47,7 @@ describe('Catalog search', () => {
     submit(); expect(fixture.nativeElement.querySelector('button[type="submit"]').disabled).toBeTrue();
     const request=http.expectOne('/api/contracts/GR1000001'); request.flush({ contract: jordan, correlationId: 'found' }); fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Contract GR1000001 found.');
+    expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(['/contracts','GR1000001']);
     expect(fixture.nativeElement.querySelector('button[type="submit"]').disabled).toBeFalse();
   });
   it('prevents duplicate exact searches and cancels an in-flight book load', () => {
@@ -87,6 +91,7 @@ describe('Catalog search', () => {
     expect(fixture.nativeElement.textContent).toContain('No contract found for GR9999999.'); expect(fixture.nativeElement.querySelector('table').textContent).toContain('Jordan Avery');
     input('#contract-number','GR1000001'); submit(); http.expectOne('/api/contracts/GR1000001').flush({contract:jordan}); fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Contract GR1000001 found.');
+    expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(['/contracts','GR1000001']);
   });
   it('renders safe network error on exact search without exposing arbitrary server content', () => {
     book(); input('#contract-number','GR1000001'); submit(); http.expectOne('/api/contracts/GR1000001').error(new ProgressEvent('error')); fixture.detectChanges();

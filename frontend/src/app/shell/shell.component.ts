@@ -53,6 +53,8 @@ export class ShellComponent implements OnInit, OnDestroy {
     this.contractNumber = contract && /^[A-Za-z0-9]{9}$/.test(contract) ? contract : null;
     this.message = this.route.snapshot.queryParamMap.get('message') === 'MSG-02' ? MSG_02 : '';
   }
+  /** Do not enable navigation to an unregistered future Loan screen. */
+  get loanRouteAvailable(): boolean { return this.router.config.some(r => r.children?.some(c => c.path === 'contracts/:contractNumber/loan' && !!(c.component || c.loadChildren))); }
   /** Retain identity on failed sign-out and prevent duplicate operations. */
   signOut(): void {
     if (this.busy) { return; }

@@ -3,24 +3,32 @@ package com.demo.grportal.api.contract;
 import com.demo.grportal.api.ApiError;
 import com.demo.grportal.config.CorrelationFilter;
 import com.demo.grportal.service.catalog.ContractQueryService;
+import com.demo.grportal.service.catalog.ContractInquiryService;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-/** Expose protected safe catalog reads; defer inquiry composition to its own slice. */
+/** Expose protected safe catalog reads; compose complete inquiry through its service. */
 @RestController
 @RequestMapping("/api/contracts")
 @PreAuthorize("hasRole('PORTAL_VIEW')")
 public class ContractController {
     private final ContractQueryService queries;
+    private final ContractInquiryService inquiries;
     /** Inject catalog behavior, keeping HTTP handlers thin. */
-    public ContractController(ContractQueryService queries) { this.queries = queries; }
+    public ContractController(ContractQueryService queries, ContractInquiryService inquiries) { this.queries = queries; this.inquiries = inquiries; }
     /** Carry a stable book and request correlation identity. */
     public record Book(String correlationId, List<ContractQueryService.Summary> contracts) {}
     /** Carry a safe exact summary and request correlation identity. */
-    public record Exact(String correlationId, ContractQueryService.Summary contract) {}
+    public record Exact(String correlationId, ContractQueryService.Summary contract, ContractInquiryService.Owner owner,
+        String annuitantName, SeedAgent servicingAgent, com.demo.grportal.service.context.QuoteService.Quote quote,
+        com.demo.grportal.service.context.EligibilityService.Eligibility eligibility,
+        List<com.demo.grportal.model.ActivityRecord.OutstandingLoan> outstandingLoans,
+        List<ContractInquiryService.Row> history, java.time.OffsetDateTime seedInstant) {}
+    /** Carry servicing identity at the read boundary. */
+    public record SeedAgent(String agentId, String name) {}
     /** Return the actual filtered book. */
     @GetMapping
     public Book search(@RequestParam(defaultValue = "") String q, HttpServletRequest request) {
@@ -29,7 +37,9 @@ public class ContractController {
     /** Resolve an exact contract without disclosing internal seed fields. */
     @GetMapping("/{contractNumber}")
     public Exact exact(@PathVariable String contractNumber, HttpServletRequest request) {
-        return new Exact((String) request.getAttribute(CorrelationFilter.ATTRIBUTE), queries.exact(contractNumber));
+        var i=inquiries.inquiry(contractNumber);
+        return new Exact((String) request.getAttribute(CorrelationFilter.ATTRIBUTE),i.contract(),i.owner(),i.annuitantName(),
+            new SeedAgent(i.servicingAgent().agentId(),i.servicingAgent().name()),i.quote(),i.eligibility(),i.outstandingLoans(),i.history(),i.seedInstant());
     }
     /** Map malformed filters and identifiers to a fixed safe validation response. */
     @ExceptionHandler(ContractQueryService.InvalidQuery.class)

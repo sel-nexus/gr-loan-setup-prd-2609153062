@@ -16,13 +16,16 @@ public class ContractRepository {
     private final Map<String, ContractRecord> contracts = new ConcurrentHashMap<>();
     private final Map<String, PlanRecord> plans = new ConcurrentHashMap<>();
     private final List<ContractRecord> ordered;
+    private final SeedLoader.Catalog catalog;
     /** Publish the validated snapshot once at application startup. */
     public ContractRepository(SeedLoader loader) {
-        var catalog = loader.load();
+        catalog = loader.load();
         catalog.contracts().forEach(c -> contracts.put(c.contractNumber(), c));
         catalog.plans().forEach(p -> plans.put(p.planId(), p));
         ordered = contracts.values().stream().sorted(Comparator.comparing(ContractRecord::contractNumber)).toList();
     }
+    /** Return immutable history and party evidence for inquiry composition. */
+    public SeedLoader.Catalog catalog() { return catalog; }
     /** Return the stable contract-number ordered immutable book. */
     public List<ContractRecord> all() { return ordered; }
     /** Distinguish unknown identifiers from found records without mutating state. */

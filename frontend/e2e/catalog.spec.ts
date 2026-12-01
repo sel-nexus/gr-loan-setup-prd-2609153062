@@ -15,13 +15,14 @@ test('viewer filters the seeded book, searches explicitly and navigates through 
   const filterPromise=page.waitForResponse(r=>new URL(r.url()).searchParams.get('q')==='Jordan');
   await page.getByLabel('Filter by contract, owner or plan').fill('Jordan');
   const filtered=await filterPromise; expect(filtered.status()).toBe(200); const data=await filtered.json(); expect(data.contracts).toHaveLength(1);
-  await expect(page.getByRole('table')).toContainText(data.contracts[0].ownerName);
+  await expect(page.getByRole('table',{name:'Contract book',exact:true})).toContainText(data.contracts[0].ownerName);
   let exactCalls=0; page.on('request',r=>{if(new URL(r.url()).pathname==='/api/contracts/GR1000001') exactCalls++;});
   await page.getByRole('button',{name:'Use GR1000001',exact:true}).click(); expect(exactCalls).toBe(0);
   const exactPromise=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/contracts/GR1000001');
   await page.getByRole('button',{name:'Search',exact:true}).click(); const exact=await exactPromise; expect(exact.status()).toBe(200);
-  const found=await exact.json(); await expect(page.getByRole('table')).toContainText(found.contract.ownerName);
-  await expect(page.getByText('Contract GR1000001 found.',{exact:true})).toBeVisible();
+  const found=await exact.json(); await expect(page.getByRole('region',{name:'Owner',exact:true})).toContainText(found.contract.ownerName);
+  await expect(page).toHaveURL(/\/contracts\/GR1000001$/);
+  await page.getByRole('link',{name:'Back to search',exact:true}).click();
   const emptyPromise=page.waitForResponse(r=>new URL(r.url()).searchParams.get('q')==='NoSuchOwner');
   await page.getByLabel('Filter by contract, owner or plan').fill('NoSuchOwner'); expect((await emptyPromise).status()).toBe(200);
   await expect(page.getByText('No contracts match this filter.',{exact:true})).toBeVisible();

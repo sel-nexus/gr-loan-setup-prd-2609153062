@@ -1,5 +1,23 @@
 <h1>Contract Search</h1>
 <p class="muted">Find a contract in the Group Retirement book.</p>
+<p *ngIf="activityLoading" role="status" aria-live="polite">Loading activity…</p>
+<div *ngIf="activityError" class="alert error" role="alert"><mat-icon aria-hidden="true">error_outline</mat-icon>{{ activityError }}<button mat-button (click)="loadActivity()">Retry activity</button></div>
+<ng-container *ngIf="activity as a">
+  <p class="muted">Business date {{ a.businessDate | date:'MM/dd/yyyy':'UTC' }} · {{ a.zone }}</p>
+  <p class="muted">Static historical baseline {{ a.seedInstant.slice(0,10) }}; daily counts use the current server date, not the seed date.</p>
+  <div class="tiles">
+    <section class="tile"><mat-icon aria-hidden="true">today</mat-icon>Submitted today<strong>{{ a.metrics.submittedOnBusinessDate }}</strong><span>{{ a.metrics.submittedOnBusinessDate }} submissions on {{ a.businessDate }}</span></section>
+    <section class="tile"><mat-icon aria-hidden="true">check_circle</mat-icon>Straight-through rate<strong>{{ a.metrics.straightThroughPercent | number:'1.1-1' }}%</strong><span>{{ a.triggeredCount }} triggered / {{ a.completedCount }} completed attempts</span></section>
+    <section class="tile"><mat-icon aria-hidden="true">warning</mat-icon>Open disbursement failures<strong>{{ a.metrics.openDisbursementFailures }}</strong><span>{{ a.metrics.openDisbursementFailures }} failed triggers require support</span></section>
+    <section class="tile"><mat-icon aria-hidden="true">schedule</mat-icon>Held for blackout<strong>{{ a.metrics.heldForBlackout }}</strong><span>{{ a.metrics.heldForBlackout }} requests awaiting external release</span></section>
+  </div>
+  <div *ngIf="a.blackout.active" class="alert warning" role="status"><mat-icon aria-hidden="true">warning</mat-icon>Blackout — releases {{ a.blackout.releaseDate | date:'MM/dd/yyyy':'UTC' }}. Trade date {{ a.blackout.tradeDate | date:'MM/dd/yyyy':'UTC' }}.</div>
+  <p role="status">{{ a.metrics.staleCreated }} created loans older than 30 minutes at the current server instant.</p>
+  <h2>Recent loan activity</h2><p *ngIf="!a.recent.length" role="status">No recent loan activity.</p>
+  <div class="table-scroll" *ngIf="a.recent.length"><table aria-label="Recent loan activity"><thead><tr><th scope="col">Time</th><th scope="col">Contract</th><th scope="col">Owner</th><th scope="col">Type</th><th scope="col" class="number">Amount</th><th scope="col">Status</th><th scope="col">Confirmation</th></tr></thead><tbody><tr *ngFor="let row of a.recent"><td>{{ row.time }}</td><td><a [routerLink]="['/contracts',row.contractNumber]">{{ row.contractNumber }}</a></td><td>{{ row.ownerName }}</td><td>{{ row.type === 0 ? '0 – Prorated' : '2 – Maximum available' }}</td><td class="number">{{ row.amount | currency }}</td><td><span class="status" [class.success]="row.status==='DISB_TRIGGERED'" [class.warning]="row.status==='DISB_FAILED' || row.status==='HELD_BLACKOUT'" [class.rejected]="row.status==='REJECTED'"><mat-icon aria-hidden="true">{{ row.status==='DISB_TRIGGERED' ? 'check_circle' : row.status==='REJECTED' ? 'error_outline' : 'schedule' }}</mat-icon>{{ row.status }}</span></td><td>{{ row.loanRef }}</td></tr></tbody></table></div>
+  <h2>Needs a look</h2><p *ngIf="!a.needsLook.length" role="status">No loans need a look.</p>
+  <div class="table-scroll" *ngIf="a.needsLook.length"><table aria-label="Needs a look"><thead><tr><th scope="col">Contract</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Reason</th><th scope="col">Confirmation</th></tr></thead><tbody><tr *ngFor="let row of a.needsLook"><td><a [routerLink]="['/contracts',row.contractNumber]">{{ row.contractNumber }}</a></td><td>{{ row.ownerName }}</td><td><span class="status" [class.warning]="row.status==='DISB_FAILED'" [class.rejected]="row.status==='REJECTED'"><mat-icon aria-hidden="true">{{ row.status==='DISB_FAILED' ? 'warning' : 'error_outline' }}</mat-icon>{{ row.status }}</span></td><td>{{ row.reason }}</td><td>{{ row.loanRef }}</td></tr></tbody></table></div>
+</ng-container>
 <form class="search-bar" (submit)="$event.preventDefault(); search()">
   <mat-form-field appearance="outline">
     <mat-label>Contract Number</mat-label>
@@ -28,7 +46,7 @@
   <table aria-label="Contract book">
     <thead><tr><th scope="col">Contract</th><th scope="col">Owner</th><th scope="col">Annuitant</th><th scope="col">Plan</th><th scope="col">TPA</th><th scope="col">Status</th><th scope="col" class="number">Vested balance</th></tr></thead>
     <tbody><tr *ngFor="let row of rows; trackBy: trackContract">
-      <td>{{ row.contractNumber }}</td><td>{{ row.ownerName }}</td><td>{{ row.annuitantName }}</td>
+      <td><a [routerLink]="['/contracts', row.contractNumber]">{{ row.contractNumber }}</a></td><td>{{ row.ownerName }}</td><td>{{ row.annuitantName }}</td>
       <td>{{ row.planName || 'Not applicable' }}</td><td>{{ row.tpaName || 'Not applicable' }}</td><td>{{ row.status }}</td><td class="number">{{ row.vestedBalance | currency:'USD':'symbol':'1.2-2' }}</td>
     </tr></tbody>
   </table>

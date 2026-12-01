@@ -19,7 +19,7 @@
         <button type="button" disabled><mat-icon aria-hidden="true">payments</mat-icon>Disbursements</button>
       </span>
       <ng-container *ngIf="user.roles.includes('LOAN_SETUP')">
-        <a *ngIf="contractNumber; else noLoan" [routerLink]="['/contracts', contractNumber, 'loan']"
+        <a *ngIf="contractNumber && loanRouteAvailable; else noLoan" [routerLink]="['/contracts', contractNumber, 'loan']"
            routerLinkActive="active" ariaCurrentWhenActive="page"><mat-icon aria-hidden="true">account_balance</mat-icon>Loan</a>
         <ng-template #noLoan>
           <span class="tooltip-target" tabindex="0" [matTooltip]="contextTooltip" aria-label="Loan requires a selected contract">

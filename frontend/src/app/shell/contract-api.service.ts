@@ -14,6 +14,25 @@ export interface ContractSummary {
 export interface ContractBook { contracts: ContractSummary[]; correlationId: string; }
 /** Carry an exact safe contract summary. */
 export interface ExactContract { contract: ContractSummary; correlationId: string; }
+/** Carry server-computed operational rows with New York display time. */
+export interface ActivityRow { loanRef: string; loanId: string | null; contractNumber: string; ownerName: string;
+  time: string; businessDate: string; type: number; amount: number; status: string; reason: string | null; }
+/** Carry authoritative quote fields without client calculation. */
+export interface Quote { vestedBalance: number; maximumAvailable: number; minimumLoanAmount: number;
+  outstandingLoanCount: number; outstandingLoanBalance: number; highestBalanceLast12Months: number; }
+/** Carry complete safe inquiry parties and historical rows. */
+export interface Inquiry extends ExactContract {
+  owner: { name: string; ownerSsnMasked: string; address: { address1: string; address2: string; city: string; state: string; zip: string; validAddress: boolean } };
+  annuitantName: string; servicingAgent: { agentId: string; name: string }; quote: Quote | null;
+  eligibility: { eligible: boolean; reason: string | null }; history: ActivityRow[]; seedInstant: string;
+  outstandingLoans: { loanId: string; issuedDate: string; originalAmount: number; balance: number; status: string }[];
+}
+/** Carry exact metric names and server blackout dates. */
+export interface Activity { businessDate: string; zone: string; seedInstant: string; correlationId: string;
+  blackout: { active: boolean; releaseDate: string | null; tradeDate: string };
+  metrics: { submittedOnBusinessDate: number; straightThroughPercent: number; openDisbursementFailures: number; heldForBlackout: number; staleCreated: number };
+  recent: ActivityRow[]; needsLook: ActivityRow[]; triggeredCount: number; completedCount: number;
+}
 /** Normalize failures for controlled UI rendering. */
 export interface CatalogFailure { status: number; correlationId?: string; }
 @Injectable({ providedIn: 'root' })
@@ -30,6 +49,14 @@ export class ContractApiService {
   exact(number: string): Observable<ExactContract> {
     return this.http.get<ExactContract>(`${environment.apiBase}/contracts/${encodeURIComponent(number)}`)
       .pipe(catchError(error => this.failure(error)));
+  }
+  /** Fetch inquiry from the same endpoint used for exact resolution. */
+  inquiry(number: string): Observable<Inquiry> {
+    return this.http.get<Inquiry>(`${environment.apiBase}/contracts/${encodeURIComponent(number)}`).pipe(catchError(error => this.failure(error)));
+  }
+  /** Fetch operational metrics without fabricating date or history in the browser. */
+  activity(): Observable<Activity> {
+    return this.http.get<Activity>(`${environment.apiBase}/activity`).pipe(catchError(error => this.failure(error)));
   }
   /** Discard arbitrary server text and retain only safe troubleshooting identity. */
   private failure(error: HttpErrorResponse | CatalogFailure): Observable<never> {

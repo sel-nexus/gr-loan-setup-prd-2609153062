@@ -1,0 +1,29 @@
+<h1>Contract inquiry</h1>
+<div *ngIf="loading" role="status" aria-live="polite">Loading inquiry…<div class="skeleton"></div><div class="skeleton"></div></div>
+<div *ngIf="error" class="alert error" role="alert"><mat-icon aria-hidden="true">error_outline</mat-icon><span>{{ error }}</span><button mat-button (click)="load()">Retry</button></div>
+<ng-container *ngIf="inquiry as i">
+  <section class="identity" aria-label="Contract identity"><strong>{{ i.contract.contractNumber }}</strong> · {{ i.contract.product }} · {{ i.contract.status }}<br>{{ i.contract.planName || 'No applicable plan' }} · {{ i.contract.tpaName || 'No applicable TPA' }}</section>
+  <div class="parties">
+    <section class="panel" aria-label="Owner"><h3>Owner</h3><strong>{{ i.owner.name }}</strong><p>{{ i.owner.ownerSsnMasked }}</p>
+      <p>{{ i.owner.address.address1 }}<br *ngIf="i.owner.address.address2">{{ i.owner.address.address2 }}<br>{{ i.owner.address.city }}, {{ i.owner.address.state }} {{ i.owner.address.zip }}</p>
+      <span class="valid" [class.success]="i.owner.address.validAddress" [class.invalid]="!i.owner.address.validAddress"><mat-icon aria-hidden="true">{{ i.owner.address.validAddress ? 'check_circle' : 'error_outline' }}</mat-icon>Valid Address {{ i.owner.address.validAddress ? 'YES' : 'NO' }}</span>
+    </section>
+    <section class="panel" aria-label="Annuitant"><h3>Annuitant</h3>{{ i.annuitantName }}</section>
+    <section class="panel" aria-label="Servicing agent"><h3>Servicing agent</h3>{{ i.servicingAgent.name }}<p class="muted">{{ i.servicingAgent.agentId }}</p></section>
+  </div>
+  <div class="quotes" *ngIf="i.quote as q; else noQuote">
+    <section class="tile"><mat-icon aria-hidden="true">account_balance_wallet</mat-icon>Vested<strong>{{ q.vestedBalance | currency }}</strong></section>
+    <section class="tile"><mat-icon aria-hidden="true">payments</mat-icon>Maximum available<strong>{{ q.maximumAvailable | currency }}</strong></section>
+    <section class="tile"><mat-icon aria-hidden="true">receipt_long</mat-icon>Outstanding<strong>{{ q.outstandingLoanBalance | currency }}</strong>{{ q.outstandingLoanCount }} open loans</section>
+    <section class="tile"><mat-icon aria-hidden="true">account_balance</mat-icon>Minimum<strong>{{ q.minimumLoanAmount | currency }}</strong></section>
+  </div>
+  <ng-template #noQuote><p role="status">No loan quote applies to this product.</p></ng-template>
+  <h2>Outstanding loans</h2>
+  <p *ngIf="!i.outstandingLoans.length" role="status">No outstanding loans.</p>
+  <table *ngIf="i.outstandingLoans.length" aria-label="Outstanding loans"><thead><tr><th scope="col">Loan ID</th><th scope="col">Issued date</th><th scope="col" class="number">Original amount</th><th scope="col" class="number">Balance</th><th scope="col">Status</th></tr></thead><tbody><tr *ngFor="let loan of i.outstandingLoans"><td>{{ loan.loanId }}</td><td>{{ loan.issuedDate | date:'MM/dd/yyyy':'UTC' }}</td><td class="number">{{ loan.originalAmount | currency }}</td><td class="number">{{ loan.balance | currency }}</td><td><mat-icon aria-hidden="true">{{ loan.status === 'DEFAULT' ? 'error_outline' : 'receipt_long' }}</mat-icon>{{ loan.status }}</td></tr></tbody></table>
+  <h2>Portal loan activity</h2><p class="muted">Packaged historical baseline: {{ i.seedInstant.slice(0,10) }}. History is immutable and is not current session activity.</p>
+  <p *ngIf="!i.history.length" role="status">No historical Portal loans for this contract.</p>
+  <table *ngIf="i.history.length" aria-label="Portal loan activity"><thead><tr><th scope="col">Time</th><th scope="col">Type</th><th scope="col" class="number">Amount</th><th scope="col">Status / reason</th><th scope="col">Confirmation</th></tr></thead><tbody><tr *ngFor="let row of i.history"><td>{{ row.time }}</td><td>{{ row.type === 0 ? '0 – Prorated' : '2 – Maximum available' }}</td><td class="number">{{ row.amount | currency }}</td><td><span class="status" [class.success]="row.status==='DISB_TRIGGERED'" [class.warning]="row.status==='DISB_FAILED' || row.status==='HELD_BLACKOUT'" [class.error-status]="row.status==='REJECTED'"><mat-icon aria-hidden="true">{{ row.status==='DISB_TRIGGERED' ? 'check_circle' : row.status==='REJECTED' ? 'error_outline' : 'schedule' }}</mat-icon>{{ row.status }}</span><p *ngIf="row.reason">{{ row.reason }}</p></td><td>{{ row.loanRef }}</td></tr></tbody></table>
+  <div class="actions"><ng-container *ngIf="user$ | async as user"><ng-container *ngIf="user.roles.includes('LOAN_SETUP')"><button mat-flat-button color="primary" class="primary-action" [disabled]="!i.eligibility.eligible || !loanRouteAvailable" (click)="setup()">Set up loan</button><span *ngIf="!i.eligibility.eligible" role="status">This contract is not eligible for a new loan: {{ i.eligibility.reason }}.</span><span *ngIf="i.eligibility.eligible && !loanRouteAvailable">Loan setup is not available in this feature slice.</span></ng-container></ng-container></div>
+</ng-container>
+<a mat-stroked-button class="outline-action" routerLink="/search">Back to search</a>
