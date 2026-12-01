@@ -34,7 +34,7 @@ public class LoanSubmissionService {
         this.disbursement=disbursement;this.mapper=mapper;this.stub=stub;this.window=Duration.ofMinutes(minutes);
     }
     /** Resolve same UUID before validation; wait for its original response outside registry locks. */
-    public LoanAggregate.Outcome submit(LoanSubmitRequest r,String actor,String correlation) {
+    public synchronized LoanAggregate.Outcome submit(LoanSubmitRequest r,String actor,String correlation) {
         var existing=repository.byRequest(r.clientRequestId());
         if(existing.isPresent()) return existing.get().original();
         if(r.contractNumber()==null || !r.contractNumber().matches("[A-Za-z0-9]{9}") || r.clientRequestId()==null)

@@ -20,6 +20,15 @@ public class ContractInquiryService {
     private final QuoteService quotes;
     private final EligibilityService eligibility;
     private final BusinessDateProvider dates;
+    private com.demo.grportal.repo.InMemoryLoanRepository loans;
+    private long staleMinutes=30;
+    /** Attach the authoritative lifecycle store while preserving standalone catalog construction. */
+    @org.springframework.beans.factory.annotation.Autowired
+    public void runtime(com.demo.grportal.repo.InMemoryLoanRepository loans,
+            @org.springframework.beans.factory.annotation.Value("${loan.stale-threshold-minutes:30}") long minutes) {
+        if(minutes<30) throw new IllegalArgumentException("Invalid stale threshold.");
+        this.loans=loans;this.staleMinutes=minutes;
+    }
     /** Inject catalog, quote, policy and time without creating session loan state. */
     public ContractInquiryService(ContractRepository repository, ContractQueryService queries, QuoteService quotes,
             EligibilityService eligibility, BusinessDateProvider dates) {
@@ -56,25 +65,30 @@ public class ContractInquiryService {
         var date=dates.current(); var history=orderedHistory();
         long triggered=count(history,"DISB_TRIGGERED"), failed=count(history,"DISB_FAILED"), completed=triggered+failed;
         var rate=completed==0 ? BigDecimal.ZERO.setScale(1) : BigDecimal.valueOf(triggered*100).divide(BigDecimal.valueOf(completed),1,RoundingMode.HALF_UP);
-        long stale=history.stream().filter(h -> h.status().equals("LOAN_CREATED") && h.createdAt().toInstant()
-            .isBefore(date.now().toInstant().minusSeconds(1800))).count();
-        var metrics=new Metrics(history.stream().filter(h -> h.businessDate().equals(date.businessDate())).count(),rate,failed,
+        long stale=history.stream().filter(h -> h.status().equals("LOAN_CREATED") && h.createdAt()!=null && h.createdAt().toInstant()
+            .isBefore(date.now().toInstant().minusSeconds(staleMinutes*60))).count();
+        var metrics=new Metrics(history.stream().filter(h -> h.submittedAt().toLocalDate().equals(date.businessDate())).count(),rate,failed,
             count(history,"HELD_BLACKOUT"),stale);
         return new Activity(date.businessDate(),date.zone(),date.blackout(),metrics,history.stream().limit(12).map(this::row).toList(),
             history.stream().filter(h -> Set.of("DISB_FAILED","REJECTED").contains(h.status())).map(this::row).toList(),
             repository.catalog().seedInstant(),triggered,completed);
     }
     /** Order by actual submission instant with a stable reference tie-breaker. */
-    private List<ActivityRecord> orderedHistory() {
-        return repository.catalog().history().stream().sorted(Comparator.comparing(ActivityRecord::submittedAt).reversed()
-            .thenComparing(ActivityRecord::loanRef)).toList();
+    private List<com.demo.grportal.repo.InMemoryLoanRepository.View> orderedHistory() {
+        if(loans!=null) return loans.views();
+        return repository.catalog().history().stream().map(h->new com.demo.grportal.repo.InMemoryLoanRepository.View(
+            h.loanRef(),h.loanId(),h.contractNumber(),h.submittedAt(),h.createdAt(),h.type(),h.amount(),h.status(),h.reason()))
+            .sorted(Comparator.comparing(com.demo.grportal.repo.InMemoryLoanRepository.View::submittedAt).reversed()
+            .thenComparing(com.demo.grportal.repo.InMemoryLoanRepository.View::loanRef)).toList();
     }
     /** Count status without relying on a fixture-specific constant. */
-    private static long count(List<ActivityRecord> rows, String status) { return rows.stream().filter(h -> h.status().equals(status)).count(); }
+    private static long count(List<com.demo.grportal.repo.InMemoryLoanRepository.View> rows, String status) {
+        return rows.stream().filter(h -> h.status().equals(status)).count();
+    }
     /** Format New York activity time on the server, avoiding browser-local reinterpretation. */
-    private Row row(ActivityRecord h) {
+    private Row row(com.demo.grportal.repo.InMemoryLoanRepository.View h) {
         return new Row(h.loanRef(),h.loanId(),h.contractNumber(),repository.find(h.contractNumber()).orElseThrow().ownerName(),
             h.submittedAt().atZoneSameInstant(BusinessDateProvider.ZONE).format(java.time.format.DateTimeFormatter.ofPattern("MM/dd/yyyy HH:mm z")),
-            h.businessDate(),h.type(),h.amount(),h.status(),h.reason());
+            h.submittedAt().toLocalDate(),h.type(),h.amount(),h.status(),h.reason());
     }
 }

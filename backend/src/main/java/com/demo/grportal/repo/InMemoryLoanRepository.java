@@ -18,7 +18,11 @@ public class InMemoryLoanRepository {
     private ContractRepository catalog;
     /** Attach immutable baseline for lazy read-through without coupling standalone runtime tests to seeding. */
     @org.springframework.beans.factory.annotation.Autowired
-    public void seedCatalog(ContractRepository catalog) { this.catalog=catalog; }
+    public synchronized void seedCatalog(ContractRepository catalog) {
+        this.catalog=catalog;
+        sequence=Math.max(sequence,catalog.catalog().history().stream()
+            .mapToLong(h->Long.parseLong(h.loanRef().substring(h.loanRef().length()-6))).max().orElse(0));
+    }
     /** Describe reservation ownership or an existing matching request. */
     public record Reservation(LoanAggregate loan, boolean owner, String duplicateRef) {}
     /** Read an already reserved UUID before authoritative validation, including an in-flight result. */
@@ -51,6 +55,25 @@ public class InMemoryLoanRepository {
     }
     /** Expose immutable aggregate inventory for later metrics and deterministic tests. */
     public synchronized List<LoanAggregate> all() { return List.copyOf(loans.values()); }
+    /** Carry one coherent display and metric snapshot without leaking setup or audit details. */
+    public record View(String loanRef,String loanId,String contractNumber,OffsetDateTime submittedAt,
+            OffsetDateTime createdAt,int type,java.math.BigDecimal amount,String status,String reason) {}
+    /** Merge immutable baseline with current aggregates by reference; lazy reads never add a second row. */
+    public synchronized List<View> views() {
+        Map<String,View> merged=new HashMap<>();
+        if(catalog!=null) catalog.catalog().history().forEach(h->merged.put(h.loanRef(),new View(h.loanRef(),h.loanId(),
+            h.contractNumber(),h.submittedAt(),h.createdAt(),h.type(),h.amount(),h.status(),h.reason())));
+        loans.values().forEach(l->{
+            var receipt=l.snapshot(l.correlation(),List.of());var baseline=merged.get(l.loanRef);
+            String number=l.setupRecord==null?(baseline==null?null:baseline.contractNumber()):l.setupRecord.contractNumber();
+            var created=baseline==null?l.events().stream().filter(e->"LOAN_CREATED".equals(e.after()))
+                .map(LoanAggregate.Event::timestamp).findFirst().orElse(null):baseline.createdAt();
+            String reason=l.events().stream().map(LoanAggregate.Event::reason).filter(Objects::nonNull).reduce((a,b)->b)
+                .orElse(baseline==null?null:baseline.reason());
+            merged.put(l.loanRef,new View(l.loanRef,receipt.loanId(),number,l.submittedAt,created,receipt.type(),receipt.amount(),receipt.status().name(),reason));
+        });
+        return merged.values().stream().sorted(Comparator.comparing(View::submittedAt).reversed().thenComparing(View::loanRef)).toList();
+    }
     /** Invalidate old operations and clear runtime registries; sequences remain monotonic to avoid aliasing. */
     public synchronized void clearRuntime() { generation++;loans.clear();requests.clear();duplicates.clear(); }
     /** Read the reset epoch for later worker guards. */

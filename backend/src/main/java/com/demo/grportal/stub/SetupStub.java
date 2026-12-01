@@ -13,6 +13,13 @@ public class SetupStub {
     public record Result(String loanId,String reason) {}
     private volatile Mode mode=Mode.SUCCESS;
     private final AtomicInteger sequence=new AtomicInteger(7000000);
+    /** Reserve packaged identities so runtime acceptance keys cannot alias historical disbursements. */
+    @org.springframework.beans.factory.annotation.Autowired
+    public void baseline(com.demo.grportal.repo.ContractRepository catalog) {
+        int highest=catalog.catalog().history().stream().map(com.demo.grportal.model.ActivityRecord::loanId)
+            .filter(java.util.Objects::nonNull).mapToInt(id->Integer.parseInt(id.substring(2))).max().orElse(7000000);
+        sequence.accumulateAndGet(highest,Math::max);
+    }
     /** Apply a mode to later calls; ongoing calls retain their selected outcome. */
     public void setMode(Mode value) { mode=java.util.Objects.requireNonNull(value); }
     /** Restore deterministic success without reusing already issued identities. */

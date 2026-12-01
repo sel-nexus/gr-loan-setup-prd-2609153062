@@ -61,6 +61,10 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/loans/*/disbursement/replay").hasRole("LOAN_SUPPORT")
                 .requestMatchers(HttpMethod.GET, "/api/loans/*", "/api/loans/*/audit").hasAnyRole("LOAN_SETUP", "LOAN_SUPPORT")
                 .requestMatchers(HttpMethod.GET, "/api/contracts", "/api/contracts/*", "/api/activity").hasRole("PORTAL_VIEW")
+                .requestMatchers(HttpMethod.GET, "/actuator/info").hasRole("PORTAL_VIEW")
+                .requestMatchers(HttpMethod.GET, "/actuator/metrics", "/actuator/metrics/loan.status.count",
+                    "/actuator/metrics/loan.disbursement.trigger.latency", "/actuator/metrics/loan.disbursement.failed",
+                    "/actuator/metrics/loan.created.stale.count").hasAnyRole("LOAN_SETUP", "LOAN_SUPPORT")
                 .requestMatchers("/api/**", "/actuator/**").denyAll()
                 .anyRequest().permitAll())
             .exceptionHandling(e -> e

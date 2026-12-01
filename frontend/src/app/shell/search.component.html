@@ -4,7 +4,7 @@
 <div *ngIf="activityError" class="alert error" role="alert"><mat-icon aria-hidden="true">error_outline</mat-icon>{{ activityError }}<button mat-button (click)="loadActivity()">Retry activity</button></div>
 <ng-container *ngIf="activity as a">
   <p class="muted">Business date {{ a.businessDate | date:'MM/dd/yyyy':'UTC' }} · {{ a.zone }}</p>
-  <p class="muted">Static historical baseline {{ a.seedInstant.slice(0,10) }}; daily counts use the current server date, not the seed date.</p>
+  <p class="muted">Historical baseline {{ a.seedInstant.slice(0,10) }} merged with current session activity; daily counts use the current server date, not the seed date.</p>
   <div class="tiles">
     <section class="tile"><mat-icon aria-hidden="true">today</mat-icon>Submitted today<strong>{{ a.metrics.submittedOnBusinessDate }}</strong><span>{{ a.metrics.submittedOnBusinessDate }} submissions on {{ a.businessDate }}</span></section>
     <section class="tile"><mat-icon aria-hidden="true">check_circle</mat-icon>Straight-through rate<strong>{{ a.metrics.straightThroughPercent | number:'1.1-1' }}%</strong><span>{{ a.triggeredCount }} triggered / {{ a.completedCount }} completed attempts</span></section>
