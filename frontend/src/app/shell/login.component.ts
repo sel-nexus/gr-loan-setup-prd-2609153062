@@ -1,7 +1,7 @@
 /** Provide a deliberate selectable-demo sign-in entry without creating other feature pages. */
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, Routes } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { AuthFailure, AuthService, AuthUser } from '../core/auth.service';
@@ -44,9 +44,13 @@ export class LoginComponent implements OnInit, OnDestroy {
   }
   /** Navigate to the real search route when a later slice registers it; never invent a placeholder. */
   private openSearchIfAvailable(): void {
-    if (this.router.config.some(route => route.path === 'search')) {
+    if (this.hasSearch(this.router.config)) {
       void this.router.navigate(['/search']).catch(() => { this.error = 'Unable to open Contract Search. Please try again.'; });
     }
+  }
+  /** Recognize real search children when the shell owns future feature routes. */
+  private hasSearch(routes: Routes): boolean {
+    return routes.some(route => route.path === 'search' || (!!route.children && this.hasSearch(route.children)));
   }
   /** Cancel pending subscriptions when navigation destroys the entry screen. */
   ngOnDestroy(): void { this.destroyed.next(); this.destroyed.complete(); }

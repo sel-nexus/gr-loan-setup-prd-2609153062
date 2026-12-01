@@ -1,0 +1,38 @@
+<ng-container *ngIf="user$ | async as user">
+  <header>
+    <strong>GR Service Center Portal</strong>
+    <span>{{ user.displayName }}</span>
+    <button mat-button type="button" [disabled]="busy" (click)="signOut()">Sign out</button>
+  </header>
+  <div class="workspace">
+    <nav aria-label="Portal navigation">
+      <a routerLink="/search" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <mat-icon aria-hidden="true">search</mat-icon>Contract Search
+      </a>
+      <a *ngIf="contractNumber; else noInquiry" [routerLink]="['/contracts', contractNumber]"
+         routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+        <mat-icon aria-hidden="true">description</mat-icon>Inquiry
+      </a>
+      <ng-template #noInquiry><button type="button" disabled><mat-icon aria-hidden="true">description</mat-icon>Inquiry</button></ng-template>
+      <p class="transactions">Transactions</p>
+      <span class="tooltip-target" tabindex="0" [matTooltip]="disbursementsTooltip" aria-label="Disbursements unavailable">
+        <button type="button" disabled><mat-icon aria-hidden="true">payments</mat-icon>Disbursements</button>
+      </span>
+      <ng-container *ngIf="user.roles.includes('LOAN_SETUP')">
+        <a *ngIf="contractNumber; else noLoan" [routerLink]="['/contracts', contractNumber, 'loan']"
+           routerLinkActive="active" ariaCurrentWhenActive="page"><mat-icon aria-hidden="true">account_balance</mat-icon>Loan</a>
+        <ng-template #noLoan>
+          <span class="tooltip-target" tabindex="0" [matTooltip]="contextTooltip" aria-label="Loan requires a selected contract">
+            <button type="button" disabled><mat-icon aria-hidden="true">account_balance</mat-icon>Loan</button>
+          </span>
+        </ng-template>
+      </ng-container>
+    </nav>
+    <main id="portal-content">
+      <div *ngIf="message || error" class="alert error" role="alert" aria-live="polite">
+        <mat-icon aria-hidden="true">error_outline</mat-icon><span>{{ message || error }}</span>
+      </div>
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</ng-container>

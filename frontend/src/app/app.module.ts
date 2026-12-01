@@ -2,14 +2,17 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { ApiInterceptor } from './core/api.interceptor';
+import { ShellComponent } from './shell/shell.component';
 import { AppComponent } from './app.component';
 import { LoginComponent } from './shell/login.component';
 import { AppRoutingModule } from './app-routing.module';
-@NgModule({ declarations: [AppComponent, LoginComponent], imports: [BrowserModule, BrowserAnimationsModule, HttpClientModule, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatIconModule, AppRoutingModule], bootstrap: [AppComponent] })
+@NgModule({ declarations: [AppComponent, LoginComponent, ShellComponent], imports: [BrowserModule, BrowserAnimationsModule, HttpClientModule, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatIconModule, MatTooltipModule, AppRoutingModule], providers: [{ provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true }], bootstrap: [AppComponent] })
 export class AppModule {}

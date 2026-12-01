@@ -43,6 +43,13 @@ export class AuthService {
       { headers: this.headers() })), tap(() => this.identity.next(null)),
       catchError(error => this.failure(error)));
   }
+  /** Read the current identity for entitlement checks without storing credentials. */
+  get currentUser(): AuthUser | null { return this.identity.value; }
+  /** Clear expired identity only if the failing request belongs to the same session identity. */
+  expire(expected: AuthUser | null): boolean {
+    if (this.identity.value !== expected) { return false; }
+    this.identity.next(null); return true;
+  }
   /** Add a nonsecret request identifier without replacing Angular's XSRF interceptor. */
   private headers(): HttpHeaders { return new HttpHeaders({ 'X-Correlation-Id': crypto.randomUUID() }); }
   /** Normalize network and API errors without rendering arbitrary server or HTML content. */

@@ -18,6 +18,7 @@ import org.springframework.security.web.authentication.session.SessionAuthentica
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.security.web.csrf.CsrfAuthenticationStrategy;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
@@ -64,7 +65,13 @@ public class SecurityConfig {
                 .anyRequest().permitAll())
             .exceptionHandling(e -> e
                 .authenticationEntryPoint((r, s, ex) -> write(mapper, r, s, 401, "AUTH_REQUIRED", "Authentication required."))
-                .accessDeniedHandler((r, s, ex) -> write(mapper, r, s, 403, "ACCESS_DENIED", "Access denied.")))
+                .accessDeniedHandler((r, s, ex) -> {
+                    boolean loan = !(ex instanceof CsrfException)
+                            && (r.getRequestURI().substring(r.getContextPath().length()).startsWith("/api/loans")
+                                || r.getRequestURI().substring(r.getContextPath().length()).matches("/api/contracts/[^/]+/loan-context"));
+                    write(mapper, r, s, 403, loan ? "MSG-02" : "ACCESS_DENIED",
+                            loan ? "You do not have access to Loan transactions. Contact your team lead." : "Access denied.");
+                }))
             .formLogin(f -> f.disable()).httpBasic(b -> b.disable()).logout(l -> l.disable());
         return http.build();
     }

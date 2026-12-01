@@ -2,6 +2,9 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './shell/login.component';
-const routes: Routes = [{ path: '', redirectTo: 'login', pathMatch: 'full' }, { path: 'login', component: LoginComponent }];
+import { ShellComponent } from './shell/shell.component';
+import { AuthGuard } from './core/auth.guard';
+const routes: Routes = [{ path: '', redirectTo: 'login', pathMatch: 'full' }, { path: 'login', component: LoginComponent },
+  { path: '', component: ShellComponent, canActivate: [AuthGuard], canActivateChild: [AuthGuard], children: [] }];
 @NgModule({ imports: [RouterModule.forRoot(routes)], exports: [RouterModule] })
 export class AppRoutingModule {}
