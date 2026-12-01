@@ -10,6 +10,12 @@ import java.time.*;
 import java.util.*;
 import java.util.concurrent.*;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.*;
+import java.util.stream.Stream;
+import org.springframework.boot.test.mock.mockito.SpyBean;
+import org.springframework.beans.factory.annotation.Value;
+import static org.mockito.Mockito.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -18,7 +24,6 @@ import org.springframework.test.web.servlet.*;
 import static org.assertj.core.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 /** Exercise production submission HTTP, real session/CSRF, concurrency and guarded runtime evidence. */
 @SpringBootTest(classes=com.demo.grportal.Application.class) @AutoConfigureMockMvc
@@ -26,18 +31,27 @@ class SubmissionTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
     @Autowired MutableClock clock;
-    @Autowired SetupStub stub;
+    @SpyBean SetupStub stub;
+    @Value("${request.max-bytes}") int maxRequestBytes;
     @Autowired com.demo.grportal.stub.DisbursementStub trigger;
     @Autowired InMemoryLoanRepository repository;
     MockHttpSession analyst;
     @BeforeEach void prepare() throws Exception {
         repository.clearRuntime();stub.reset();trigger.reset();trigger.setMode(com.demo.grportal.stub.DisbursementStub.Mode.FAIL_ALWAYS,0);clock.setOverride(Instant.parse("2026-11-17T17:00:00Z"));analyst=login("ana.analyst");
     }
-    @AfterEach void clean() {clock.clearOverride();stub.reset();repository.clearRuntime();}
+    @AfterEach void clean() {clock.clearOverride();reset(stub);stub.reset();repository.clearRuntime();}
     /** Authenticate through the real login endpoint, not a mocked principal. */
     MockHttpSession login(String id) throws Exception {
-        return (MockHttpSession)mvc.perform(post("/api/auth/login").with(csrf()).contentType("application/json")
+        var bootstrap=mvc.perform(get("/api/auth/csrf")).andExpect(status().isOk()).andReturn();
+        var token=new jakarta.servlet.http.Cookie("XSRF-TOKEN",json.readTree(bootstrap.getResponse().getContentAsString()).get("token").asText());
+        return (MockHttpSession)mvc.perform(post("/api/auth/login").cookie(token).header("X-XSRF-TOKEN",token.getValue()).contentType("application/json")
             .content("{\"userId\":\""+id+"\",\"password\":\"demo\"}")).andExpect(status().isOk()).andReturn().getRequest().getSession(false);
+    }
+    /** Obtain actual cookie/header CSRF credentials without replacing the production repository. */
+    org.springframework.test.web.servlet.request.RequestPostProcessor realCsrf() throws Exception {
+        var bootstrap=mvc.perform(get("/api/auth/csrf")).andExpect(status().isOk()).andReturn();
+        String value=json.readTree(bootstrap.getResponse().getContentAsString()).get("token").asText();
+        return r->{r.setCookies(new jakarta.servlet.http.Cookie("XSRF-TOKEN",value));r.addHeader("X-XSRF-TOKEN",value);return r;};
     }
     /** Build the exact public DTO with unique identity. */
     ObjectNode valid() throws Exception {
@@ -49,7 +63,153 @@ class SubmissionTest {
     }
     /** Submit actual HTTP and preserve response bytes and original correlation evidence. */
     MvcResult submit(ObjectNode n,String correlation) throws Exception {
-        return mvc.perform(post("/api/loans").session(analyst).with(csrf()).contentType("application/json").content(n.toString()).header("X-Correlation-Id",correlation)).andReturn();
+        return submitRaw(n.toString(),correlation,false);
+    }
+    /** Bootstrap the actual readable CSRF cookie for the authenticated session. */
+    MvcResult submitRaw(String body,String correlation,boolean unknownLength) throws Exception {
+        var bootstrap=mvc.perform(get("/api/auth/csrf").session(analyst)).andExpect(status().isOk()).andReturn();
+        var token=new jakarta.servlet.http.Cookie("XSRF-TOKEN",json.readTree(bootstrap.getResponse().getContentAsString()).get("token").asText());
+        var request=post("/api/loans").session(analyst).cookie(token).header("X-XSRF-TOKEN",token.getValue())
+            .contentType("application/json").content(body).header("X-Correlation-Id",correlation);
+        if(unknownLength) request.header("Transfer-Encoding","chunked").with(r->{
+            var streamed=spy(r);doReturn(-1).when(streamed).getContentLength();doReturn(-1L).when(streamed).getContentLengthLong();return streamed;
+        });
+        return mvc.perform(request).andReturn();
+    }
+    /** Inventory every base omission and its independently enabled conditional field. */
+    static Stream<Arguments> requiredFields() {
+        return Stream.of("clientRequestId","contractNumber","tradeDate","type","interestRate","payrollDeduction","autoTransfer","loanUse","confirmationHandling","otherDeduction","checkStatus","loanAmount","loanAmountConfirm","otherDeduction.apply","otherDeduction.amount","years","interestOverrideReason","spousalApprovalReceived","employerApprovalReceived")
+            .flatMap(field->Stream.of(Arguments.of(field,false),Arguments.of(field,true)));
+    }
+    @ParameterizedTest(name="{0} missing/null={1}") @MethodSource("requiredFields")
+    void requiredFieldsRejectThroughProductionControllerWithoutWrites(String field,boolean explicitNull) throws Exception {
+        var n=valid();
+        if(field.equals("otherDeduction.amount")) ((ObjectNode)n.get("otherDeduction")).put("apply",true).put("amount",100);
+        if(field.equals("years")) n.put("loanUse","OTHER").put("years",3);
+        if(field.equals("interestOverrideReason")) n.put("interestRate",8).put("interestOverrideReason","Rate error");
+        if(field.equals("employerApprovalReceived")) {n.put("contractNumber","GR1000008");n.remove("spousalApprovalReceived");n.put("employerApprovalReceived",true);}
+        ObjectNode parent=n;String key=field;
+        if(field.startsWith("otherDeduction.")) {parent=(ObjectNode)n.get("otherDeduction");key=field.substring(field.indexOf('.')+1);}
+        if(explicitNull) parent.putNull(key);else parent.remove(key);
+        var result=submit(n,"required-field");assertSafeFailure(result,400,"required-field");
+        var messages=json.readTree(result.getResponse().getContentAsString()).get("messages");
+        if(field.equals("clientRequestId") || field.equals("contractNumber")) {
+            assertThat(messages.get(0).get("code").asText()).isEqualTo("MSG-14");
+            assertThat(messages.get(0).get("text").asText()).isEqualTo("Required request identity is missing or invalid.");
+        } else {
+            String expectedField=field.equals("otherDeduction.apply")?"otherDeduction":field.equals("otherDeduction.amount")?"otherDeductionAmount":field;
+            if(field.equals("loanAmount")) assertThat(messages.findValuesAsText("field")).containsExactly("loanAmount","loanAmountConfirm");
+            else assertThat(messages.findValuesAsText("field")).containsExactly(expectedField);
+        }
+        assertNoWrites();
+    }
+    /** Invalid token types cover all public fields, including nested elections and amounts. */
+    @ParameterizedTest @ValueSource(strings={"clientRequestId","contractNumber","tradeDate","type","loanAmount","loanAmountConfirm","interestRate","interestOverrideReason","payrollDeduction","autoTransfer","loanUse","years","confirmationHandling","otherDeduction","checkStatus","spousalApprovalReceived","employerApprovalReceived","otherDeduction.apply","otherDeduction.amount"})
+    void everyFieldRejectsWrongJsonType(String field) throws Exception {
+        var n=valid();ObjectNode parent=n;String key=field;
+        if(field.startsWith("otherDeduction.")) {parent=(ObjectNode)n.get("otherDeduction");key=field.substring(field.indexOf('.')+1);}
+        parent.set(key,json.createArrayNode().add("private-input"));
+        var result=submit(n,"wrong-type");assertSafeFailure(result,400,"wrong-type");
+        assertThat(json.readTree(result.getResponse().getContentAsString()).at("/messages/0/code").asText()).isEqualTo("INVALID_REQUEST");assertNoWrites();
+    }
+    @ParameterizedTest @CsvSource({"contractNumber,MSG-14","loanUse,MSG-09","confirmationHandling,MSG-14","checkStatus,MSG-14","interestOverrideReason,MSG-08"})
+    void string80ReachesBusinessValidationAnd81RejectsAtReader(String field,String businessCode) throws Exception {
+        var n=valid();n.put(field,"x".repeat(80));
+        if(field.equals("interestOverrideReason")) n.put("interestRate",8);
+        var at=submit(n,"string-at");assertSafeFailure(at,400,"string-at");
+        assertThat(at.getResponse().getContentAsString()).contains(businessCode).doesNotContain("INVALID_REQUEST");assertNoWrites();
+        n.put(field,"x".repeat(81));var beyond=submit(n,"string-beyond");assertSafeFailure(beyond,400,"string-beyond");
+        assertThat(json.readTree(beyond.getResponse().getContentAsString()).at("/messages/0/code").asText()).isEqualTo("INVALID_REQUEST");assertNoWrites();
+    }
+    @ParameterizedTest @ValueSource(strings={"clientRequestId","tradeDate"})
+    void fixedFormatStringsReject80And81WithoutReflectingInput(String field) throws Exception {
+        for(int size:List.of(80,81)) {
+            var n=valid();n.put(field,"x".repeat(size));var result=submit(n,"fixed-string");
+            assertSafeFailure(result,400,"fixed-string");assertThat(result.getResponse().getContentAsString()).contains("INVALID_REQUEST").doesNotContain("x".repeat(size));assertNoWrites();
+        }
+    }
+    @ParameterizedTest @ValueSource(strings={"type","years"})
+    void integerTokens32And33RejectRatherThanOverflowOrTruncate(String field) throws Exception {
+        for(int size:List.of(32,33)) {
+            var n=valid();if(field.equals("years")) n.put("loanUse","OTHER");n.put(field,"TOKEN");
+            var result=submitRaw(n.toString().replace("\"TOKEN\"","9".repeat(size)),"integer-token",false);
+            assertSafeFailure(result,400,"integer-token");assertThat(result.getResponse().getContentAsString()).contains("INVALID_REQUEST");assertNoWrites();
+        }
+    }
+    /** Numeric exponent padding distinguishes token length from value precision without rounding. */
+    @ParameterizedTest @ValueSource(strings={"loanAmount","loanAmountConfirm","interestRate","otherDeduction.amount"})
+    void numericToken32IsParsedBut33IsRejected(String field) throws Exception {
+        var n=valid();String base=field.equals("interestRate")?"8":field.equals("otherDeduction.amount")?"100":"10000";
+        if(field.equals("interestRate")) n.put("interestOverrideReason","Rate error");
+        if(field.equals("otherDeduction.amount")) ((ObjectNode)n.get("otherDeduction")).put("apply",true);
+        ObjectNode parent=field.contains(".")?(ObjectNode)n.get("otherDeduction"):n;
+        String key=field.contains(".")?"amount":field;parent.put(key,"TOKEN");
+        String token=base+"e+"+"0".repeat(32-base.length()-2);assertThat(token).hasSize(32);
+        var at=submitRaw(n.toString().replace("\"TOKEN\"",token),"numeric-at",false);
+        assertThat(at.getResponse().getStatus()).isEqualTo(202);
+        var loan=repository.all().getFirst();awaitFailed(loan);assertThat(loan.snapshot("x",List.of()).amount()).isEqualByComparingTo("10000");
+        repository.clearRuntime();trigger.reset();clearInvocations(stub);
+        var beyond=submitRaw(n.toString().replace("\"TOKEN\"",token+"0"),"numeric-beyond",false);
+        assertSafeFailure(beyond,400,"numeric-beyond");assertThat(beyond.getResponse().getContentAsString()).contains("INVALID_REQUEST");assertNoWrites();
+    }
+    @ParameterizedTest @CsvSource({"loanAmount,MSG-04,MSG-14","loanAmountConfirm,MSG-03,MSG-03","interestRate,MSG-08,MSG-08","otherDeduction.amount,MSG-21,MSG-21"})
+    void precision16And17NeverRoundOrWrite(String field,String atCode,String beyondCode) throws Exception {
+        for(int precision:List.of(16,17)) {
+            var n=valid();ObjectNode parent=n;String key=field;
+            if(field.contains(".")) {parent=(ObjectNode)n.get("otherDeduction");parent.put("apply",true);key="amount";}
+            parent.put(key,new java.math.BigDecimal("9".repeat(precision-2)+".99"));
+            var result=submit(n,"precision");assertSafeFailure(result,400,"precision");
+            assertThat(result.getResponse().getContentAsString()).contains(precision==16?atCode:beyondCode).doesNotContain("INVALID_REQUEST");assertNoWrites();
+        }
+    }
+    @ParameterizedTest @ValueSource(booleans={false,true})
+    void transportLimitIncludesExactBytesAndRejectsOneBeyondEvenWithoutLength(boolean unknownLength) throws Exception {
+        String body=valid().toString();String at=body+" ".repeat(maxRequestBytes-body.getBytes(java.nio.charset.StandardCharsets.UTF_8).length);
+        assertThat(at.getBytes(java.nio.charset.StandardCharsets.UTF_8)).hasSize(maxRequestBytes);
+        var accepted=submitRaw(at,"transport-at",unknownLength);assertThat(accepted.getResponse().getStatus()).isEqualTo(202);
+        awaitFailed(repository.all().getFirst());repository.clearRuntime();trigger.reset();clearInvocations(stub);
+        var rejected=submitRaw(at+" ","transport-beyond",unknownLength);assertSafeFailure(rejected,413,"transport-beyond");
+        assertThat(json.readTree(rejected.getResponse().getContentAsString()).at("/messages/0/code").asText()).isEqualTo("REQUEST_TOO_LARGE");
+        assertThat(json.readTree(rejected.getResponse().getContentAsString()).at("/messages/0/text").asText()).isEqualTo("Request body is too large.");assertNoWrites();
+    }
+    @ParameterizedTest @ValueSource(booleans={false,true})
+    void invalidBodyAtTransportLimitIs400WithNoWritesAndBeyondIs413(boolean unknownLength) throws Exception {
+        String at="{}"+" ".repeat(maxRequestBytes-2);
+        var invalid=submitRaw(at,"invalid-at",unknownLength);assertSafeFailure(invalid,400,"invalid-at");assertNoWrites();
+        var beyond=submitRaw(at+" ","invalid-beyond",unknownLength);assertSafeFailure(beyond,413,"invalid-beyond");
+        assertThat(beyond.getResponse().getContentAsString()).contains("REQUEST_TOO_LARGE");assertNoWrites();
+    }
+    @Test void unexpectedSetupFailureRetainsSafe500AndOriginalRetryWithoutCreation() throws Exception {
+        doThrow(new IllegalStateException("private-host Jordan 4821")).when(stub).setup(any());
+        var n=valid();var result=submit(n,"setup-error");assertSafeFailure(result,500,"setup-error");
+        var loan=repository.all().getFirst();assertThat(loan.status()).isEqualTo(LoanAggregate.Status.REJECTED);
+        assertThat(loan.snapshot("x",List.of()).loanId()).isNull();assertThat(loan.idempotencyKey()).isNull();assertThat(loan.attempts()).isZero();
+        assertThat(loan.events()).extracting(LoanAggregate.Event::after).doesNotContain("LOAN_CREATED","DISB_TRIGGERED");
+        assertThat(result.getResponse().getContentAsString()).contains("INTERNAL_ERROR","Unable to complete request.").doesNotContain("private-host","Jordan","4821","IllegalStateException");
+        doCallRealMethod().when(stub).setup(any());n.put("tradeDate","2020-01-01");
+        var retry=submit(n,"new-error-correlation");assertThat(retry.getResponse().getStatus()).isEqualTo(500);
+        assertThat(retry.getResponse().getContentAsString()).isEqualTo(result.getResponse().getContentAsString());
+        assertThat(retry.getResponse().getHeader("X-Correlation-Id")).isEqualTo("setup-error");
+        assertThat(repository.all()).containsExactly(loan);assertThat(trigger.list(null)).isEmpty();assertThat(loan.attempts()).isZero();
+    }
+    @Test void resetDuringSetupReturnsControlledConflictAndCannotCreateOrTrigger() throws Exception {
+        doAnswer(call->{repository.clearRuntime();return new SetupStub.Result("LN7000999",null);}).when(stub).setup(any());
+        var response=submit(valid(),"reset-setup");assertSafeFailure(response,409,"reset-setup");
+        assertThat(response.getResponse().getContentAsString()).contains("DEMO_RESET").doesNotContain("LOAN_CREATED");
+        assertThat(repository.all()).isEmpty();assertThat(trigger.list(null)).isEmpty();
+    }
+    /** Assert public status, correlation, cache policy and nonempty safe messages. */
+    void assertSafeFailure(MvcResult result,int status,String correlation) throws Exception {
+        var response=result.getResponse();assertThat(response.getStatus()).isEqualTo(status);
+        assertThat(response.getHeader("X-Correlation-Id")).isEqualTo(correlation);assertThat(response.getHeader("Cache-Control")).isEqualTo("no-store, private");
+        var body=json.readTree(response.getContentAsString());assertThat(body.get("correlationId").asText()).isEqualTo(correlation);
+        assertThat(body.get("messages").isArray()).isTrue();assertThat(body.get("messages").size()).isPositive();
+        for(var message:body.get("messages")) {assertThat(message.get("code").asText()).isNotBlank();assertThat(message.get("text").asText()).isNotBlank();}
+        assertThat(response.getContentAsString()).doesNotContain("private-input","com.demo","stackTrace","Exception","Jordan","4821");
+    }
+    /** Inspect real state and supplement it with proof the setup dependency was not invoked. */
+    void assertNoWrites() {
+        assertThat(repository.all()).isEmpty();assertThat(trigger.list(null)).isEmpty();verify(stub,never()).setup(any());
     }
     @Test void createsOneLoanWithSafeStatusAndImmutableOriginalResponse() throws Exception {
         var n=valid();var result=submit(n,"original");assertThat(result.getResponse().getStatus()).isEqualTo(202);
@@ -130,9 +290,9 @@ class SubmissionTest {
         } finally {pool.shutdownNow();}
     }
     @Test void sessionCsrfAndRolesDenyBeforeProtectedLookup() throws Exception {
-        mvc.perform(post("/api/loans").with(csrf()).contentType("application/json").content("{}")).andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/loans").with(realCsrf()).contentType("application/json").content("{}")).andExpect(status().isUnauthorized());
         mvc.perform(post("/api/loans").session(analyst).contentType("application/json").content(valid().toString())).andExpect(status().isForbidden());
-        for(String id:List.of("sam.support","vic.viewer")) mvc.perform(post("/api/loans").session(login(id)).with(csrf()).contentType("application/json").content("{}")).andExpect(status().isForbidden());
+        for(String id:List.of("sam.support","vic.viewer")) mvc.perform(post("/api/loans").session(login(id)).with(realCsrf()).contentType("application/json").content("{}")).andExpect(status().isForbidden());
         mvc.perform(get("/api/loans/unknown").session(analyst)).andExpect(status().isNotFound()).andExpect(jsonPath("$.messages[0].text").value("Loan not found."));
         mvc.perform(get("/api/loans/unknown").session(login("vic.viewer"))).andExpect(status().isForbidden());assertThat(repository.all()).isEmpty();
     }

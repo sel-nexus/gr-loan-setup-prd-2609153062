@@ -1,11 +1,9 @@
 /** Exercise real login, both inquiry entry points, server evidence and Back navigation without mocks. */
 import { test, expect } from '@playwright/test';
+import { captureConsoleErrors } from './console-errors';
 for (const user of ['Vic Viewer','Ana Analyst','Sam Support']) {
   test(`${user} opens real inquiry from the book and exact search`, async ({page}) => {
-    const errors: string[]=[];
-    page.on('pageerror',error=>errors.push(error.message));
-    // Anonymous session discovery is an expected auth response before sign-in.
-    page.on('console',message=>{if(message.type()==='error' && !message.text().includes('401 (Unauthorized)')) errors.push(message.text());});
+    const errors=captureConsoleErrors(page);
     await page.goto('/login');
     await page.getByRole('button',{name:`Select ${user}`,exact:true}).click();
     const activityResponse=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/activity');
@@ -38,6 +36,6 @@ for (const user of ['Vic Viewer','Ana Analyst','Sam Support']) {
     expect(jordan.history).toHaveLength(0);await expect(page.getByText('No historical Portal loans for this contract.',{exact:true})).toBeVisible();
     await page.getByRole('link',{name:'Back to search',exact:true}).click();
     await expect(page.getByRole('table',{name:'Contract book',exact:true})).toContainText(selected.ownerName);
-    expect(errors).toEqual([]);
+    expect(errors()).toEqual([]);
   });
 }

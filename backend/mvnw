@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run the pinned Maven distribution without workspace symlinks.
+set -eu
+VERSION=3.9.9
+HOME_DIR="${MAVEN_USER_HOME:-$HOME/.m2}/wrapper/dists/apache-maven-$VERSION"
+if [ ! -x "$HOME_DIR/bin/mvn" ]; then
+  mkdir -p "$HOME_DIR"
+  ARCHIVE="${TMPDIR:-/tmp}/apache-maven-$VERSION-$$.tar.gz"
+  curl -fSL "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$VERSION/apache-maven-$VERSION-bin.tar.gz" -o "$ARCHIVE"
+  tar -xzf "$ARCHIVE" --strip-components=1 -C "$HOME_DIR"
+  rm "$ARCHIVE"
+fi
+exec "$HOME_DIR/bin/mvn" "$@"

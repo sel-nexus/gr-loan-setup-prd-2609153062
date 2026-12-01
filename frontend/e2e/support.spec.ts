@@ -32,6 +32,7 @@ test('support API replay updates analyst receipt without a replay screen',async(
     // Establish the real analyst session before navigation to avoid an expected anonymous /me console error.
     const anaLogin=await mutate(page.request,'/api/auth/login','POST',{userId:'ana.analyst',password:'demo'});
     expect(anaLogin.status()).toBe(200);
+    await csrf(page.request);
     await page.goto('/search');
     await page.getByRole('button',{name:'Use GR1000001',exact:true}).click();
     await page.getByRole('button',{name:'Search',exact:true}).click();
@@ -43,7 +44,7 @@ test('support API replay updates analyst receipt without a replay screen',async(
     await page.getByRole('option',{name:'0 – Prorated across all available funds',exact:true}).click();
     await form.locator('[data-field="loanAmount"] input').fill('10000');
     await form.locator('[data-field="loanAmountConfirm"] input').fill('10000');
-    await form.locator('[data-field="spousalApprovalReceived"] input').check();
+    { const approval=form.locator('[data-field="spousalApprovalReceived"] input'); await expect(approval).toBeEnabled(); await expect(approval).not.toBeChecked(); await approval.focus(); await expect(approval).toBeFocused(); await approval.press('Space'); await expect(approval).toBeChecked(); }
     const submitted=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/loans' && r.request().method()==='POST');
     await form.getByRole('button',{name:'Submit',exact:true}).click();
     const response=await submitted;expect(response.status()).toBe(202);
@@ -55,7 +56,7 @@ test('support API replay updates analyst receipt without a replay screen',async(
     await expect(region).toContainText('Support has been alerted');
     await expect(page.getByRole('button',{name:/replay/i})).toHaveCount(0);
     const before=await sam.get('/api/demo/disbursements?loanId='+receipt.loanId);
-    expect(before.status()).toBe(200);expect(await before.json()).toEqual([]);
+    expect(before.status()).toBe(200);const empty=await before.json();expect(empty.items).toEqual([]);expect(empty.correlationId).toBe(before.headers()['x-correlation-id']);
     const analystDenied=await mutate(page.request,'/api/loans/'+receipt.loanRef+'/disbursement/replay','POST');
     expect(analystDenied.status()).toBe(403);
     const forbiddenSetup=await mutate(sam,'/api/loans','POST',{});expect(forbiddenSetup.status()).toBe(403);
@@ -76,7 +77,8 @@ test('support API replay updates analyst receipt without a replay screen',async(
     const again=await mutate(sam,'/api/loans/'+receipt.loanRef+'/disbursement/replay','POST');expect(again.status()).toBe(409);
     expect((await again.json()).messages[0].text).toBe('Replay allowed only for DISB_FAILED loans.');
     const proof=await sam.get('/api/demo/disbursements?loanId='+receipt.loanId);expect(proof.status()).toBe(200);
-    const accepted=await proof.json();expect(accepted).toHaveLength(1);
+    const envelope=await proof.json();expect(envelope.correlationId).toBe(proof.headers()['x-correlation-id']);
+    const accepted=envelope.items;expect(accepted).toHaveLength(1);
     expect(accepted[0].idempotencyKey).toBe(receipt.loanId+'-DISB');expect(accepted[0].amount).toBe(receipt.amount);
     expect(errors).toEqual([]);
   } finally {await sam.dispose();}

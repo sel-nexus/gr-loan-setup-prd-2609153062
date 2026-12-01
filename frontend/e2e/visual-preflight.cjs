@@ -1,0 +1,61 @@
+/** Capture representative actual UI states for human visual review, not a second journey suite. */
+const { chromium } = require('@playwright/test');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+(async () => {
+  const browser = await chromium.launch({ channel: 'chromium' });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const directory = path.resolve('../verification');
+  await fs.mkdir(directory, { recursive: true });
+  const captures = [];
+  /** Save screenshot, accessibility representation, computed styling and actual HTML together. */
+  async function capture(name) {
+    const accessibility = await page.locator('body').ariaSnapshot();
+    const styles = await page.evaluate(() => ({ font: getComputedStyle(document.body).fontFamily, width: document.documentElement.scrollWidth, viewport: innerWidth }));
+    await page.screenshot({ path: path.join(directory, `${name}.png`), fullPage: true });
+    captures.push(`STATE ${name}\nACCESSIBILITY\n${accessibility}\nSTYLES\n${JSON.stringify(styles)}\nHTML\n${await page.content()}`);
+  }
+  await page.goto(process.env.E2E_BASE_URL || 'http://localhost:4200');
+  await page.getByRole('button', { name: /Ana Analyst/ }).waitFor();
+  await capture('login-desktop');
+  await page.getByRole('button', { name: /Ana Analyst/ }).click();
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await page.getByRole('heading', { name: 'Contract Search', exact: true }).waitFor();
+  const csrf = (await page.request.get((process.env.E2E_BASE_URL || 'http://localhost:4200') + '/api/auth/csrf')).json();
+  const token = (await csrf).token;
+  await page.request.post((process.env.E2E_BASE_URL || 'http://localhost:4200') + '/api/demo/reset', { headers: { 'X-XSRF-TOKEN': token } });
+  await capture('search-desktop');
+  await page.locator('a[href="/contracts/GR1000001"]').first().click();
+  await page.getByRole('button', { name: 'Set up loan', exact: true }).waitFor();
+  await capture('inquiry-desktop');
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route('**/loan-context', async route => { await gate; await route.continue(); });
+  await page.getByRole('button', { name: 'Set up loan', exact: true }).click();
+  await page.getByRole('status', { name: 'Loading Loan context' }).waitFor();
+  await capture('context-loading');
+  release();
+  await page.locator('gr-loan-form').waitFor();
+  await page.unroute('**/loan-context');
+  await capture('loan-desktop');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await capture('loan-narrow-desktop-boundary');
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.getByRole('button', { name: 'Submit', exact: true }).click();
+  await capture('loan-validation-error');
+  await page.getByRole('combobox', { name: 'Type', exact: false }).first().click();
+  await page.getByRole('option', { name: /0.*Prorated/ }).click();
+  await page.getByLabel('Loan Amount ($)', { exact: false }).first().fill('10000.00');
+  await page.getByLabel('Confirm Loan Amount ($)', { exact: false }).fill('10000.00');
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await page.getByRole('dialog').waitFor();
+  await capture('discard-dialog');
+  await page.keyboard.press('Escape');
+  await page.getByRole('checkbox', { name: /Spousal Approval/ }).focus();
+  await page.keyboard.press('Space');
+  await page.getByRole('button', { name: 'Submit', exact: true }).click();
+  await page.locator('gr-loan-receipt').waitFor();
+  await capture('loan-receipt');
+  await fs.writeFile(path.join(directory, 'visual-preflight.txt'), captures.join('\n\n'), 'utf8');
+  await browser.close();
+})().catch(error => { console.error(error); process.exitCode = 1; });

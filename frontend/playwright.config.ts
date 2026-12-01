@@ -1,3 +1,3 @@
 /** Configure later live journeys with full Chromium; run this runner under Node twenty-four. */
 import { defineConfig } from '@playwright/test';
-export default defineConfig({ testDir: './e2e', fullyParallel: false, timeout: 30000, use: { baseURL: process.env['E2E_BASE_URL'] || 'http://localhost:4200', channel: 'chromium', viewport: { width: 1440, height: 1000 }, trace: 'retain-on-failure' }, reporter: [['list']] });
+export default defineConfig({ testDir: './e2e', fullyParallel: false, timeout: 30000, use: { baseURL: process.env['E2E_BASE_URL'] || 'http://localhost:4200', channel: 'chromium', viewport: { width: 1440, height: 1000 }, trace: 'retain-on-failure' }, workers: 1, webServer: process.env['E2E_EXTERNAL_SERVER'] === 'true' ? undefined : { command: 'node e2e/start-servers.cjs', url: process.env['E2E_BASE_URL'] || 'http://localhost:4200', reuseExistingServer: true, timeout: 120000 }, reporter: [['list']] });

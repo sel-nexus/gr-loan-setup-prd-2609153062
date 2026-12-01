@@ -12,6 +12,8 @@ import java.time.*;
 import java.util.*;
 import java.util.concurrent.*;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import static org.assertj.core.api.Assertions.*;
 import static com.demo.grportal.model.LoanAggregate.Status.*;
@@ -32,6 +34,20 @@ class TriggerTest {
         service=new DisbursementService(repository,stub,dates,executor,metrics,3,20,60);
     }
     @AfterEach void cleanup() {repository.clearRuntime();stub.reset();executor.shutdown();metrics.close();}
+    @ParameterizedTest(name="reject retry settings attempts={0}, backoff={1}, timeout={2}")
+    @CsvSource({"0,20,60", "-1,20,60", "4,20,60", "3,-1,60", "3,20,0", "3,20,-1"})
+    void invalidRetrySettingsFailBeforeAnyWork(int attempts,long backoff,long timeout) {
+        var dates=new BusinessDateProvider(new MutableClock(),new com.demo.grportal.service.calendar.BusinessCalendarService());
+        assertThatThrownBy(()->new DisbursementService(repository,stub,dates,executor,metrics,attempts,backoff,timeout))
+            .isInstanceOf(IllegalArgumentException.class).hasMessage("Invalid retry settings.");
+        assertThat(repository.all()).isEmpty();assertThat(stub.list(null)).isEmpty();
+    }
+    @Test void minimumRetrySettingsStillTriggerExactlyOnce() throws Exception {
+        var dates=new BusinessDateProvider(new MutableClock(),new com.demo.grportal.service.calendar.BusinessCalendarService());
+        var minimum=new DisbursementService(repository,stub,dates,executor,metrics,1,0,1);
+        stub.setMode(DisbursementStub.Mode.FAIL_ALWAYS,0);var loan=created();minimum.enqueue(loan);
+        terminal(loan,DISB_FAILED);assertThat(loan.attempts()).isEqualTo(1);assertThat(stub.list(null)).isEmpty();
+    }
     /** Reserve a real aggregate and record setup creation before dispatch. */
     LoanAggregate created() {
         var now=OffsetDateTime.now(ZoneId.of("America/New_York"));var id=UUID.randomUUID();

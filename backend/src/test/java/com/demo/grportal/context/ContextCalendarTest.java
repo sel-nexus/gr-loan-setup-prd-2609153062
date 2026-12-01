@@ -23,12 +23,20 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.*;
 
 /** Verify inclusive calendar policy, immutable seed, advancing clock and real protected sessions. */
-@SpringBootTest @AutoConfigureMockMvc
+@SpringBootTest(properties="test.security.cookie-contract=ContextCalendarTest") @AutoConfigureMockMvc
 class ContextCalendarTest {
     @Autowired MutableClock clock;
     @Autowired BusinessDateProvider dates;
     @Autowired BusinessCalendarService calendar;
     @Autowired MockMvc mvc;
+    /** Bootstrap production cookie/header credentials without mutating the cached CSRF repository. */
+    private org.springframework.test.web.servlet.request.RequestPostProcessor realCsrf() throws Exception {
+        var bootstrap = mvc.perform(get("/api/auth/csrf")).andExpect(status().isOk())
+            .andExpect(cookie().exists("XSRF-TOKEN")).andReturn();
+        var token = bootstrap.getResponse().getCookie("XSRF-TOKEN");
+        return request -> { request.setCookies(token); request.addHeader("X-XSRF-TOKEN", token.getValue()); return request; };
+    }
+
     @Autowired ObjectMapper mapper;
     /** Restore real time after each isolated override. */
     @AfterEach void restore() { clock.clearOverride(); }
@@ -167,7 +175,7 @@ class ContextCalendarTest {
     @ParameterizedTest @ValueSource(strings={"ana.analyst","tom.lead","sam.support","vic.viewer"})
     void exactApiAllSessions(String id) throws Exception {
         clock.setOverride(Instant.parse("2026-11-25T21:05:00Z"));
-        var session=(MockHttpSession)mvc.perform(post("/api/auth/login").with(csrf()).contentType("application/json")
+        var session=(MockHttpSession)mvc.perform(post("/api/auth/login").with(realCsrf()).contentType("application/json")
             .content("{\"userId\":\""+id+"\",\"password\":\"demo\"}")).andExpect(status().isOk()).andReturn().getRequest().getSession(false);
         var response=mvc.perform(get("/api/business-date").session(session).header("X-Correlation-Id","calendar-proof"))
             .andExpect(status().isOk()).andExpect(header().string("X-Correlation-Id","calendar-proof"))
@@ -185,7 +193,7 @@ class ContextCalendarTest {
             .andExpect(jsonPath("$.businessDate").value("2026-12-02")).andExpect(jsonPath("$.blackoutActive").value(false))
             .andExpect(jsonPath("$.blackoutReleaseDate").isEmpty()).andReturn().getResponse();
         assertThat(mapper.readTree(outside.getContentAsString()).get("correlationId").asText()).isEqualTo(outside.getHeader("X-Correlation-Id"));
-        mvc.perform(post("/api/auth/logout").session(session).with(csrf())).andExpect(status().isOk());
+        mvc.perform(post("/api/auth/logout").session(session).with(realCsrf())).andExpect(status().isOk());
         mvc.perform(get("/api/business-date").session(session)).andExpect(status().isUnauthorized());
     }
     /** Deny anonymous calendar, expose only safe login date via CSRF and preserve cookie bootstrap. */

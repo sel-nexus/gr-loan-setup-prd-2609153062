@@ -1,16 +1,8 @@
 /** Specify real future shell journeys; run after search, inquiry and loan slices exist. */
 import { test, expect, Page } from '@playwright/test';
+import { captureConsoleErrors } from './console-errors';
 const deniedText = 'You do not have access to Loan transactions. Contact your team lead.';
 
-/** Capture application failures, allowing only the expected anonymous session bootstrap. */
-function errorsOn(page: Page): string[] {
-  const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
-  page.on('console', message => {
-    if (message.type() === 'error' && !message.text().includes('401 (Unauthorized)')) { errors.push(message.text()); }
-  });
-  return errors;
-}
 /** Sign in by selecting a real demonstration row and waiting for the real response. */
 async function signIn(page: Page, name: string): Promise<void> {
   await page.getByRole('button', { name: `Select ${name}`, exact: true }).click();
@@ -21,13 +13,13 @@ async function signIn(page: Page, name: string): Promise<void> {
 }
 for (const name of ['Ana Analyst', 'Tom Lead', 'Sam Support', 'Vic Viewer']) {
   test(`${name} uses real search and contextual role navigation`, async ({ page, context }) => {
-    const errors = errorsOn(page); await page.goto('/login'); await signIn(page, name);
+    const errors = captureConsoleErrors(page); await page.goto('/login'); await signIn(page, name);
     const nav = page.getByRole('navigation', { name: 'Portal navigation' });
     await expect(nav.getByRole('button', { name: 'Disbursements', exact: true })).toBeDisabled();
     const setup = name === 'Ana Analyst' || name === 'Tom Lead';
     if (setup) { await expect(nav.getByRole('button', { name: 'Loan', exact: true })).toBeDisabled(); }
     else { await expect(nav.getByRole('link', { name: 'Loan', exact: true })).toHaveCount(0); }
-    await page.getByLabel('Contract Number', { exact: true }).fill('GR1000001');
+    await page.locator('#contract-number').fill('GR1000001');
     const inquiryResponse = page.waitForResponse(result => result.url().endsWith('/api/contracts/GR1000001'));
     await page.getByRole('button', { name: 'Search', exact: true }).click();
     const inquiry = await inquiryResponse; expect(inquiry.status()).toBe(200);
@@ -52,7 +44,7 @@ for (const name of ['Ana Analyst', 'Tom Lead', 'Sam Support', 'Vic Viewer']) {
     await expect(page).toHaveURL(/\/search$/);
     await page.getByRole('button', { name: 'Sign out', exact: true }).click();
     await expect(page).toHaveURL(/\/login$/); expect((await context.request.get('/api/auth/me')).status()).toBe(401);
-    expect(errors).toEqual([]);
+    expect(errors()).toEqual([]);
   });
 }
 for (const account of [{ id: 'vic.viewer', name: 'Vic Viewer' }, { id: 'sam.support', name: 'Sam Support' }]) {
@@ -60,17 +52,17 @@ for (const account of [{ id: 'vic.viewer', name: 'Vic Viewer' }, { id: 'sam.supp
     const csrf = await context.request.get('/api/auth/csrf'); expect(csrf.status()).toBe(200);
     const login = await context.request.post('/api/auth/login', { headers: { 'X-XSRF-TOKEN': (await csrf.json()).token }, data: { userId: account.id, password: 'demo' } });
     expect(login.status()).toBe(200);
-    const errors = errorsOn(page);
+    const errors = captureConsoleErrors(page, false);
     // Initial entry intentionally exercises a direct bookmarked route, not an internal journey shortcut.
     await page.goto('/contracts/GR1000001/loan');
     await expect(page).toHaveURL(/\/search\?message=MSG-02$/);
     await expect(page.getByRole('alert')).toContainText(deniedText);
     await expect(page.getByRole('navigation').getByRole('link', { name: 'Loan', exact: true })).toHaveCount(0);
-    expect(errors).toEqual([]);
+    expect(errors()).toEqual([]);
   });
 }
 test('anonymous bookmarked Loan requires login', async ({ page }) => {
-  const errors = errorsOn(page); await page.goto('/contracts/GR1000001/loan');
+  const errors = captureConsoleErrors(page); await page.goto('/contracts/GR1000001/loan');
   await expect(page).toHaveURL(/\/login$/); await expect(page.getByLabel('User ID')).toBeVisible();
-  expect(errors).toEqual([]);
+  expect(errors()).toEqual([]);
 });

@@ -4,6 +4,8 @@ spring:
   jackson:
     deserialization:
       fail-on-unknown-properties: true
+request:
+  max-bytes: ${MAX_REQUEST_BYTES:65536}
 loan:
   disbursement:
     max-attempts: ${LOAN_DISBURSEMENT_MAX_ATTEMPTS:3}

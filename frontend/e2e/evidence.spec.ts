@@ -22,7 +22,7 @@ test('created loan appears on revisited search then API reset restores book and 
   const form=page.getByRole('form',{name:'Loan request'});await form.locator('[data-field="type"] mat-select').click();
   await page.getByRole('option',{name:'0 – Prorated across all available funds',exact:true}).click();
   await form.locator('[data-field="loanAmount"] input').fill('10000');await form.locator('[data-field="loanAmountConfirm"] input').fill('10000');
-  await form.locator('[data-field="spousalApprovalReceived"] input').check();
+  { const approval=form.locator('[data-field="spousalApprovalReceived"] input'); await expect(approval).toBeEnabled(); await expect(approval).not.toBeChecked(); await approval.focus(); await expect(approval).toBeFocused(); await approval.press('Space'); await expect(approval).toBeChecked(); }
   const submitted=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/loans' && r.request().method()==='POST');
   await form.getByRole('button',{name:'Submit',exact:true}).click();const response=await submitted;expect(response.status()).toBe(202);const receipt=await response.json();
   await expect(page.getByRole('region',{name:'Loan receipt'})).toContainText('DISB_TRIGGERED',{timeout:15000});

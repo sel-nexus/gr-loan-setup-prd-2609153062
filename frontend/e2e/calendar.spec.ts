@@ -1,15 +1,9 @@
 /** Run later against live tiers after the demo-control slice supplies clock APIs; never mock responses. */
 import { test, expect, Page } from '@playwright/test';
+import { captureConsoleErrors } from './console-errors';
 
 /** Format a server date for display assertions without computing a clock or blackout. */
 function display(iso: string): string { const [year,month,day]=iso.split('-');return `${month}/${day}/${year}`; }
-/** Capture all browser failures except the expected anonymous session probe. */
-function capture(page: Page): string[] {
-  const errors: string[]=[];
-  page.on('pageerror',error=>errors.push(error.message));
-  page.on('console',message=>{if(message.type()==='error'&&!message.text().includes('401 (Unauthorized)')) errors.push(message.text());});
-  return errors;
-}
 /** Authenticate deliberately through selectable credentials, not an injected session. */
 async function login(page: Page): Promise<void> {
   const bootstrap=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/auth/csrf');
@@ -38,7 +32,7 @@ const cases=[
 ];
 for(const value of cases) {
   test(`real login/search/Loan uses server calendar at ${value.now}`,async({page})=>{
-    const errors=capture(page);await login(page);
+    const errors=captureConsoleErrors(page);await login(page);
     try {
       await clock(page,value.now);
       const authoritative=await page.request.get('/api/business-date',{headers:{'X-Correlation-Id':'calendar-e2e-proof'}});
@@ -62,6 +56,6 @@ for(const value of cases) {
       } else {await expect(page.locator('.blackout-chip')).toHaveCount(0);await expect(page.locator('gr-loan-context .alert.warning')).toHaveCount(0);}
       await page.getByRole('button',{name:'Collapse quote',exact:true}).click();await page.getByRole('button',{name:'Expand quote',exact:true}).click();expect(calls).toHaveLength(1);page.off('request',track);
     } finally {await clock(page,null);}
-    expect(errors).toEqual([]);
+    expect(errors()).toEqual([]);
   });
 }

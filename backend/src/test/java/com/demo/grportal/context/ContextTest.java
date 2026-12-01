@@ -16,24 +16,34 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import com.demo.grportal.config.MutableClock;
+import org.junit.jupiter.api.AfterEach;
 import org.springframework.test.web.servlet.MockMvc;
 import static org.assertj.core.api.Assertions.*;
-import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.*;
 
 /** Exercise real catalog context, every policy branch, decimal edges and protected HTTP shape. */
-@SpringBootTest @AutoConfigureMockMvc
+@SpringBootTest(properties="test.security.cookie-contract=ContextTest") @AutoConfigureMockMvc
 class ContextTest {
     @Autowired ContractRepository repo;
     @Autowired ContractQueryService queries;
     @Autowired QuoteService quotes;
     @Autowired EligibilityService eligibility;
     @Autowired MockMvc mvc;
+    /** Bootstrap production cookie/header credentials without mutating the cached CSRF repository. */
+    private org.springframework.test.web.servlet.request.RequestPostProcessor realCsrf() throws Exception {
+        var bootstrap = mvc.perform(get("/api/auth/csrf")).andExpect(status().isOk())
+            .andExpect(cookie().exists("XSRF-TOKEN")).andReturn();
+        var token = bootstrap.getResponse().getCookie("XSRF-TOKEN");
+        return request -> { request.setCookies(token); request.addHeader("X-XSRF-TOKEN", token.getValue()); return request; };
+    }
+
     @Autowired ObjectMapper mapper;
-    @MockBean Clock clock;
+    @Autowired MutableClock clock;
+    /** Restore the authoritative clock after each HTTP case. */
+    @AfterEach void restoreClock() { clock.clearOverride(); }
     /** Read exact JSON keys using the pinned Jackson API. */
     private static List<String> keys(com.fasterxml.jackson.databind.JsonNode node) {
         var keys = new ArrayList<String>(); node.fieldNames().forEachRemaining(keys::add); return keys;
@@ -88,7 +98,7 @@ class ContextTest {
     /** Prove the context preserves release versus trade date and outside state from the existing provider. */
     @ParameterizedTest @CsvSource({"2026-11-25T20:59:59Z,false,,2026-11-25","2026-11-25T21:00:00Z,true,2026-12-01,2026-12-02"})
     void exactHttpShapeAndDates(String instant, boolean active, String release, String trade) throws Exception {
-        when(clock.instant()).thenReturn(Instant.parse(instant));
+        clock.setOverride(Instant.parse(instant));
         var response=mvc.perform(get("/api/contracts/GR1000001/loan-context").with(user("analyst").roles("LOAN_SETUP"))
             .header("X-Correlation-Id","context-proof")).andExpect(status().isOk())
             .andExpect(header().string("X-Correlation-Id","context-proof"))
@@ -113,8 +123,8 @@ class ContextTest {
     /** Test configured account sessions rather than assuming their roles. */
     @ParameterizedTest @ValueSource(strings={"ana.analyst","tom.lead","sam.support","vic.viewer"})
     void sessionRoleMatrix(String id) throws Exception {
-        when(clock.instant()).thenReturn(Instant.parse("2026-11-25T20:00:00Z"));
-        var session=(org.springframework.mock.web.MockHttpSession)mvc.perform(post("/api/auth/login").with(csrf()).contentType("application/json")
+        clock.setOverride(Instant.parse("2026-11-25T20:00:00Z"));
+        var session=(org.springframework.mock.web.MockHttpSession)mvc.perform(post("/api/auth/login").with(realCsrf()).contentType("application/json")
             .content("{\"userId\":\""+id+"\",\"password\":\"demo\"}")).andExpect(status().isOk()).andReturn().getRequest().getSession(false);
         var result=mvc.perform(get("/api/contracts/GR1000001/loan-context").session(session));
         if(id.equals("ana.analyst")||id.equals("tom.lead")) result.andExpect(status().isOk()).andExpect(jsonPath("$.quote.maximumAvailable").value(50000));
@@ -137,7 +147,7 @@ class ContextTest {
         }
         for(var number:List.of("bad!","1234567890","<script>")) mvc.perform(get("/api/contracts/"+number+"/loan-context")
             .with(user("analyst").roles("LOAN_SETUP"))).andExpect(status().isBadRequest());
-        when(clock.instant()).thenReturn(Instant.parse("2026-11-25T20:00:00Z"));
+        clock.setOverride(Instant.parse("2026-11-25T20:00:00Z"));
         mvc.perform(get("/api/contracts/GR1000010/loan-context").with(user("analyst").roles("LOAN_SETUP")))
             .andExpect(status().isOk()).andExpect(jsonPath("$.quote").isEmpty()).andExpect(jsonPath("$.planRules").isEmpty());
     }

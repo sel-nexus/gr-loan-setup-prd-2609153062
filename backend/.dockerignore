@@ -1,0 +1,10 @@
+.git
+.engine
+node_modules
+dist
+target
+.angular
+.env
+.env.*
+!.env.example
+verification

@@ -102,7 +102,7 @@ export class DiscardLoanDialogComponent {}
     .panel, .inset { border:1px solid var(--divider); padding:24px; margin:20px 0; background:var(--page); }
     .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; } h2 { font:500 20px Roboto,Arial,sans-serif; }
     mat-label, .radio-label { color:var(--primary); } mat-radio-button { margin-right:16px; }
-    .actions { position:sticky; bottom:0; display:flex; align-items:center; gap:16px; padding:16px; background:var(--page); border-top:1px solid var(--divider); }
+    .workspace { padding-bottom:88px; } .actions { position:fixed; bottom:0; left:300px; right:0; z-index:5; display:flex; align-items:center; gap:16px; padding:16px; background:var(--page); border-top:1px solid var(--divider); }
     .actions .primary-action { width:auto; margin:0; } .rail { align-self:start; } dl { margin:0; } dt { margin-top:16px; } dd { margin:0; font-weight:500; }
     .status { display:inline-flex; align-items:center; gap:8px; padding:4px 8px; border:1px solid; }
     .success { color:var(--success); background:var(--success-bg); border-color:var(--success-border); }

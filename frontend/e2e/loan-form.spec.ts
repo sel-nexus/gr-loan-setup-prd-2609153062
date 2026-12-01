@@ -1,9 +1,8 @@
 /** Prove the live core form journey with invalid no-write proof and an explicit final valid submission. */
 import { test, expect } from '@playwright/test';
+import { captureConsoleErrors } from './console-errors';
 test('analyst logs in, searches, opens Loan and validates type, rate and term against backend context', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
-  page.on('console', message => { if (message.type() === 'error' && !message.text().includes('401 (Unauthorized)')) errors.push(message.text()); });
+  const errors=captureConsoleErrors(page);
   await page.goto('/login');
   await page.getByRole('button', { name: 'Select Ana Analyst', exact: true }).click();
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
@@ -42,7 +41,7 @@ test('analyst logs in, searches, opens Loan and validates type, rate and term ag
   await form.locator('[data-field="interestOverrideReason"] mat-select').click();
   await page.getByRole('option', { name: 'Plan amendment', exact: true }).click();
   await form.locator('[data-field="loanUse"] mat-select').click();
-  await page.getByRole('option', { name: 'Other', exact: true }).click();
+  await page.getByRole('listbox', { name: 'Loan Term *', exact: true }).and(page.locator(':visible')).getByRole('option', { name: 'Other', exact: true }).click();
   await form.locator('[data-field="years"] input').fill('6');
   await form.getByRole('button', { name: 'Submit', exact: true }).click();
   await expect(form).toContainText('Enter a whole number of years from 1 to 5.');
@@ -53,10 +52,10 @@ test('analyst logs in, searches, opens Loan and validates type, rate and term ag
   await expect(form.locator('[data-field="loanAmount"]')).toHaveCount(0);
   await expect(form.locator('[data-field="loanAmountConfirm"]')).toHaveCount(0);
   expect(writes).toBe(0);
-  await form.locator('[data-field="spousalApprovalReceived"] input').check();
+  { const approval=form.locator('[data-field="spousalApprovalReceived"] input'); await expect(approval).toBeEnabled(); await expect(approval).not.toBeChecked(); await approval.focus(); await expect(approval).toBeFocused(); await approval.press('Space'); await expect(approval).toBeChecked(); }
   const submission=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/loans' && response.request().method()==='POST');
   await form.getByRole('button', { name: 'Submit', exact: true }).click();
   const accepted=await submission;expect(accepted.status()).toBe(202);const receipt=await accepted.json();
   await expect(page.getByRole('region',{name:'Loan receipt'})).toContainText(receipt.loanRef);
-  expect(contextCalls).toBe(1); expect(writes).toBe(1); expect(errors).toEqual([]);
+  expect(contextCalls).toBe(1); expect(writes).toBe(1); expect(errors()).toEqual([]);
 });

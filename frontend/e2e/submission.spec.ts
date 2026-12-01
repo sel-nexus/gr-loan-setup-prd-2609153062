@@ -1,16 +1,16 @@
 /** Exercise live setup with real session, CSRF, controls and server status proof; execute in the parent E2E phase. */
 import { test, expect, Page } from '@playwright/test';
+import { captureConsoleErrors } from './console-errors';
 import { randomUUID } from 'crypto';
 test.describe('Atomic setup and receipt',()=>{
   test.describe.configure({mode:'serial'});
-  let errors:string[];
+  let errors: ReturnType<typeof captureConsoleErrors>;
   test.beforeEach(async({page})=>{
-    errors=[];page.on('pageerror',e=>errors.push(e.message));
-    page.on('console',m=>{if(m.type()==='error' && !m.text().includes('401 (Unauthorized)') && !m.text().includes('422 (Unprocessable Entity)'))errors.push(m.text());});
+    errors=captureConsoleErrors(page);
     await page.goto('/login');await page.getByRole('button',{name:'Select Ana Analyst',exact:true}).click();await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page).toHaveURL(/\/search$/);
     await control(page,'POST','/api/demo/reset');await control(page,'PUT','/api/demo/clock',{now:'2026-11-17T12:00:00-05:00'});
   });
-  test.afterEach(()=>expect(errors).toEqual([]));
+  test.afterEach(()=>expect(errors()).toEqual([]));
   /** Send authenticated controls/requests using the actual browser cookie contract, never route interception. */
   async function control(page:Page,method:string,path:string,data?:unknown) {
     const token=(await page.context().cookies()).find(c=>c.name==='XSRF-TOKEN')?.value;
@@ -26,7 +26,7 @@ test.describe('Atomic setup and receipt',()=>{
   /** Complete the real Type Zero fields and mandatory spousal evidence. */
   async function ready(page:Page) {
     const form=page.getByRole('form',{name:'Loan request'});await form.locator('[data-field="type"] mat-select').click();await page.getByRole('option',{name:'0 – Prorated across all available funds',exact:true}).click();
-    await form.locator('[data-field="loanAmount"] input').fill('10000');await form.locator('[data-field="loanAmountConfirm"] input').fill('10000');await form.locator('[data-field="spousalApprovalReceived"] input').check();return form;
+    await form.locator('[data-field="loanAmount"] input').fill('10000');await form.locator('[data-field="loanAmountConfirm"] input').fill('10000');{ const approval=form.locator('[data-field="spousalApprovalReceived"] input'); await expect(approval).toBeEnabled(); await expect(approval).not.toBeChecked(); await approval.focus(); await expect(approval).toBeFocused(); await approval.press('Space'); await expect(approval).toBeChecked(); }return form;
   }
   test('valid click creates one pending receipt and retry returns exact original',async({page})=>{
     const context=await open(page);const form=await ready(page);let submitted:any;
@@ -47,6 +47,7 @@ test.describe('Atomic setup and receipt',()=>{
   });
   test('rejected setup preserves editable values and correlation',async({page})=>{
     await control(page,'PUT','/api/demo/stub-mode',{setup:'REJECT',trigger:'SUCCESS',triggerLatencyMs:0});await open(page);const form=await ready(page);
+    errors.expectResponse({path:'/api/loans',method:'POST',status:422});
     const pending=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/loans');await form.getByRole('button',{name:'Submit',exact:true}).click();const response=await pending;expect(response.status()).toBe(422);const body=await response.json();
     await expect(form).toBeVisible();await expect(form.getByRole('button',{name:'Submit',exact:true})).toBeEnabled();await expect(page.getByRole('alert')).toContainText(body.correlationId);
     const proof=await page.request.get('/api/loans/'+body.loanRef);expect((await proof.json()).status).toBe('REJECTED');

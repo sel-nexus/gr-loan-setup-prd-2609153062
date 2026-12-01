@@ -8,7 +8,7 @@ import { BusinessDateService } from '../core/business-date.service';
 import { MSG_02 } from '../core/messages';
 
 @Component({ selector: 'gr-loan-context', templateUrl: './context.component.html', styles: [`
-  :host { display:block; } h1 { font-size:32px; margin:0 0 16px; } h2 { font:500 20px Roboto,Arial,sans-serif; margin:0 0 16px; }
+  :host { display:block; padding-bottom:100px; } h1 { font-size:32px; margin:0 0 16px; } h2 { font:500 20px Roboto,Arial,sans-serif; margin:0 0 16px; }
   .banner { background:var(--navy); color:var(--page); padding:24px; margin-bottom:20px; }
   .banner h1 { margin-bottom:20px; } .identity { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
   dl { margin:0; } dt { font-size:14px; margin-bottom:4px; } dd { margin:0; font-weight:500; overflow-wrap:anywhere; }

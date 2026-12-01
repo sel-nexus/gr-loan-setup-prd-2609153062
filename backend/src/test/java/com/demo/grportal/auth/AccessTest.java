@@ -31,10 +31,18 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.*;
 
 /** Exercise real configured authentication, session persistence and fail-closed security boundaries. */
-@SpringBootTest
+@SpringBootTest(properties="test.security.cookie-contract=AccessTest")
 @AutoConfigureMockMvc
 class AccessTest {
     @Autowired MockMvc mvc;
+    /** Bootstrap production cookie/header credentials without mutating the cached CSRF repository. */
+    private org.springframework.test.web.servlet.request.RequestPostProcessor realCsrf() throws Exception {
+        var bootstrap = mvc.perform(get("/api/auth/csrf")).andExpect(status().isOk())
+            .andExpect(cookie().exists("XSRF-TOKEN")).andReturn();
+        var token = bootstrap.getResponse().getCookie("XSRF-TOKEN");
+        return request -> { request.setCookies(token); request.addHeader("X-XSRF-TOKEN", token.getValue()); return request; };
+    }
+
     @Autowired AuthService service;
     @Autowired ObjectMapper mapper;
 
@@ -46,7 +54,7 @@ class AccessTest {
     @CsvSource({"ana.analyst,Ana Analyst,LOAN_SETUP", "tom.lead,Tom Lead,LOAN_SETUP",
                 "sam.support,Sam Support,LOAN_SUPPORT", "vic.viewer,Vic Viewer,NONE"})
     void allAccountsLoginAndRestore(String id, String name, String extra) throws Exception {
-        var result = mvc.perform(post("/api/auth/login").with(csrf()).contentType("application/json")
+        var result = mvc.perform(post("/api/auth/login").with(realCsrf()).contentType("application/json")
                 .header("X-Correlation-Id", "access-case").content(mapper.writeValueAsString(new LoginRequest(id, "demo"))))
             .andExpect(status().isOk()).andExpect(jsonPath("$.userId").value(id))
             .andExpect(jsonPath("$.displayName").value(name)).andExpect(jsonPath("$.user").doesNotExist())
@@ -66,7 +74,7 @@ class AccessTest {
     @ParameterizedTest
     @CsvSource({"ana.analyst,wrong", "unknown,demo", "ANA.ANALYST,demo", "ana.analyst,' demo'"})
     void invalidCredentialsAreGeneric(String id, String password) throws Exception {
-        var result = mvc.perform(post("/api/auth/login").with(csrf()).contentType("application/json")
+        var result = mvc.perform(post("/api/auth/login").with(realCsrf()).contentType("application/json")
                 .content(mapper.writeValueAsString(new LoginRequest(id, password))))
             .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.messages[0].text").value("Invalid user ID or password."))
             .andExpect(jsonPath("$.correlationId").isNotEmpty()).andReturn();
@@ -79,14 +87,14 @@ class AccessTest {
     @ValueSource(strings = {"{}", "{\"userId\":null,\"password\":\"demo\"}", "{\"userId\":\"ana.analyst\",\"password\":\"\"}",
         "{\"userId\":\"ana.analyst\",\"password\":\"demo\",\"roles\":[\"LOAN_SUPPORT\"]}", "not-json"})
     void malformedInputHasSafeBadRequest(String body) throws Exception {
-        mvc.perform(post("/api/auth/login").with(csrf()).contentType("application/json").content(body))
+        mvc.perform(post("/api/auth/login").with(realCsrf()).contentType("application/json").content(body))
             .andExpect(status().isBadRequest()).andExpect(jsonPath("$.messages[0].text").value("Invalid request."))
             .andExpect(jsonPath("$.exception").doesNotExist());
     }
     /** Reject credential inputs above both transport bounds. */
     @Test void oversizedInputIsBounded() throws Exception {
         for (var body : List.of(new LoginRequest("a".repeat(81), "demo"), new LoginRequest("ana.analyst", "a".repeat(129)))) {
-            mvc.perform(post("/api/auth/login").with(csrf()).contentType("application/json").content(mapper.writeValueAsString(body)))
+            mvc.perform(post("/api/auth/login").with(realCsrf()).contentType("application/json").content(mapper.writeValueAsString(body)))
                 .andExpect(status().isBadRequest());
         }
     }
@@ -114,19 +122,19 @@ class AccessTest {
     }
     /** End the authenticated session and prove it cannot authorize a subsequent request. */
     @Test void logoutInvalidatesAndAnonymousMeIsUnauthorized() throws Exception {
-        var logged = mvc.perform(post("/api/auth/login").with(csrf()).contentType("application/json")
+        var logged = mvc.perform(post("/api/auth/login").with(realCsrf()).contentType("application/json")
             .content("{\"userId\":\"ana.analyst\",\"password\":\"demo\"}")).andReturn();
         var session = (MockHttpSession) logged.getRequest().getSession(false);
-        mvc.perform(post("/api/auth/logout").session(session).with(csrf()))
+        mvc.perform(post("/api/auth/logout").session(session).with(realCsrf()))
             .andExpect(status().isOk()).andExpect(jsonPath("$.correlationId").isNotEmpty());
         assertThat(session.isInvalid()).isTrue();
         mvc.perform(get("/api/auth/me")).andExpect(status().isUnauthorized());
-        mvc.perform(post("/api/auth/logout").with(csrf())).andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/auth/logout").with(realCsrf())).andExpect(status().isUnauthorized());
     }
     /** Rotate a pre-existing session identifier before retaining authentication. */
     @Test void loginPreventsSessionFixation() throws Exception {
         var session = new MockHttpSession(); String old = session.getId();
-        mvc.perform(post("/api/auth/login").session(session).with(csrf()).contentType("application/json")
+        mvc.perform(post("/api/auth/login").session(session).with(realCsrf()).contentType("application/json")
             .content("{\"userId\":\"vic.viewer\",\"password\":\"demo\"}")).andExpect(status().isOk());
         assertThat(session.getId()).isNotEqualTo(old);
     }
@@ -137,15 +145,20 @@ class AccessTest {
         mvc.perform(get(path)).andExpect(status().isUnauthorized())
             .andExpect(jsonPath("$.messages[0].text").value("Authentication required."));
     }
-    /** Restrict setup and replay and deny unlisted API and Actuator routes. */
+    /** Restrict setup/replay and unlisted routes while allowing approved operational metrics roles. */
     @Test void futureRoleMatrixFailsClosed() throws Exception {
         mvc.perform(get("/api/contracts/X/loan-context").with(user("vic.viewer").roles("PORTAL_VIEW"))) .andExpect(status().isForbidden());
-        mvc.perform(post("/api/loans").with(csrf()).with(user("sam.support").roles("PORTAL_VIEW", "LOAN_SUPPORT"))) .andExpect(status().isForbidden());
-        mvc.perform(post("/api/loans/X/disbursement/replay").with(csrf()).with(user("ana.analyst").roles("LOAN_SETUP"))) .andExpect(status().isForbidden());
+        mvc.perform(post("/api/loans").with(realCsrf()).with(user("sam.support").roles("PORTAL_VIEW", "LOAN_SUPPORT"))) .andExpect(status().isForbidden());
+        mvc.perform(post("/api/loans/X/disbursement/replay").with(realCsrf()).with(user("ana.analyst").roles("LOAN_SETUP"))) .andExpect(status().isForbidden());
         mvc.perform(get("/api/loans/X/audit").with(user("vic.viewer").roles("PORTAL_VIEW"))) .andExpect(status().isForbidden());
         mvc.perform(get("/api/contracts").with(user("other").roles("LOAN_SUPPORT"))) .andExpect(status().isForbidden());
         mvc.perform(get("/api/unlisted").with(user("ana.analyst").roles("LOAN_SETUP"))) .andExpect(status().isForbidden());
-        mvc.perform(get("/actuator/metrics").with(user("ana.analyst").roles("LOAN_SETUP"))) .andExpect(status().isForbidden());
+        for (String role : List.of("LOAN_SETUP", "LOAN_SUPPORT")) {
+            mvc.perform(get("/actuator/metrics").with(user("operator").roles(role)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.names").isArray());
+        }
+        mvc.perform(get("/actuator/metrics").with(user("vic.viewer").roles("PORTAL_VIEW")))
+            .andExpect(status().isForbidden());
     }
     /** Echo valid correlation, generate absent or unsafe correlation, and never leave MDC behind. */
     @Test void correlationsAndCachesAreSafe() throws Exception {

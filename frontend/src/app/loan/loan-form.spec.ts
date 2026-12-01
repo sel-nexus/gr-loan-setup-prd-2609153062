@@ -117,4 +117,28 @@ describe('Core decimal, civil date and repayment negative boundaries',()=>{
     expect(adapter.addCalendarDays('2026-12-31',1)).toBe('2027-01-01');expect(adapter.addCalendarDays('2027-01-01',-1)).toBe('2026-12-31');
     expect(adapter.addCalendarYears('2024-02-29',1)).toBe('2025-02-28');expect(adapter.format('2026-11-17','input')).toBe('11/17/2026');
   });
+  it('supplies exact long, short and narrow month and weekday labels',()=>{
+    const adapter=new TradeDateAdapter();
+    expect(adapter.getMonthNames('long')).toEqual(['January','February','March','April','May','June','July','August','September','October','November','December']);
+    expect(adapter.getMonthNames('short')).toEqual(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']);
+    expect(adapter.getMonthNames('narrow')).toEqual(['J','F','M','A','M','J','J','A','S','O','N','D']);
+    expect(adapter.getDayOfWeekNames('long')).toEqual(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']);
+    expect(adapter.getDayOfWeekNames('short')).toEqual(['Sun','Mon','Tue','Wed','Thu','Fri','Sat']);
+    expect(adapter.getDayOfWeekNames('narrow')).toEqual(['S','M','T','W','T','F','S']);
+    expect(adapter.format('2026-11-17','month')).toBe('November 2026');
+  });
+  it('constructs valid civil dates and throws for invalid year, month and day',()=>{
+    const adapter=new TradeDateAdapter();
+    expect(adapter.createDate(2024,1,29)).toBe('2024-02-29');expect(adapter.createDate(1,0,1)).toBe('0001-01-01');
+    for(const [year,month,day] of [[2026,1,29],[2026,-1,1],[2026,12,1],[2026,0,0],[2026,3,31],[0,0,1],[10000,0,1]]) {
+      expect(()=>adapter.createDate(year,month,day)).toThrowError('Invalid trade date.');
+    }
+  });
+  it('parses ISO and display dates but rejects nonstrings, malformed display and impossible days',()=>{
+    const adapter=new TradeDateAdapter();
+    expect(adapter.parse('2024-02-29')).toBe('2024-02-29');expect(adapter.parse('02/29/2024')).toBe('2024-02-29');
+    for(const value of [null,undefined,20261117,false,{},[],new Date(2026,10,17),'','1/17/2026','11/17/26','2026-02-29','02/29/2026','13/01/2026','11/00/2026','11/17/2026 extra']) {
+      expect(adapter.parse(value)).withContext(String(value)).toBeNull();
+    }
+  });
 });
