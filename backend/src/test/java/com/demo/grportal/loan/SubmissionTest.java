@@ -27,10 +27,11 @@ class SubmissionTest {
     @Autowired ObjectMapper json;
     @Autowired MutableClock clock;
     @Autowired SetupStub stub;
+    @Autowired com.demo.grportal.stub.DisbursementStub trigger;
     @Autowired InMemoryLoanRepository repository;
     MockHttpSession analyst;
     @BeforeEach void prepare() throws Exception {
-        repository.clearRuntime();stub.reset();clock.setOverride(Instant.parse("2026-11-17T17:00:00Z"));analyst=login("ana.analyst");
+        repository.clearRuntime();stub.reset();trigger.reset();trigger.setMode(com.demo.grportal.stub.DisbursementStub.Mode.FAIL_ALWAYS,0);clock.setOverride(Instant.parse("2026-11-17T17:00:00Z"));analyst=login("ana.analyst");
     }
     @AfterEach void clean() {clock.clearOverride();stub.reset();repository.clearRuntime();}
     /** Authenticate through the real login endpoint, not a mocked principal. */
@@ -56,13 +57,27 @@ class SubmissionTest {
         assertThat(ref).matches("GRL-20261117-[0-9]{6}");assertThat(body.get("loanId").asText()).matches("LN[0-9]{7}");
         var loan=repository.findByRef(ref).orElseThrow();assertThat(loan.setupRecord.fundFlag()).isEqualTo(1);assertThat(loan.setupRecord.tradeDate()).isEqualTo("11172026");
         assertThat(loan.idempotencyKey()).isEqualTo(body.get("loanId").asText()+"-DISB");
-        repository.mutate(loan,l->l.transition(LoanAggregate.Status.LOAN_CREATED,LoanAggregate.Status.DISB_FAILED,null,clock.instant().atZone(clock.getZone()).toOffsetDateTime()));
+        awaitFailed(loan);
         n.put("loanAmount",20000);n.put("loanAmountConfirm",20000);n.put("tradeDate","2020-01-01");
         var retry=submit(n,"retry");assertThat(retry.getResponse().getStatus()).isEqualTo(202);assertThat(retry.getResponse().getContentAsString()).isEqualTo(result.getResponse().getContentAsString());
         assertThat(retry.getResponse().getHeader("X-Correlation-Id")).isEqualTo("original");
         mvc.perform(get("/api/loans/"+ref).session(login("sam.support"))).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("DISB_FAILED"))
           .andExpect(jsonPath("$.contractNumber").doesNotExist()).andExpect(jsonPath("$.owner").doesNotExist()).andExpect(header().string("Cache-Control","no-store, private"));
         assertThat(repository.all()).hasSize(1);
+    }
+    @Test void automaticApiSuccessRetainsCreatedPostAndCurrentStatusWithOneRecord() throws Exception {
+        trigger.setMode(com.demo.grportal.stub.DisbursementStub.Mode.SUCCESS,0);
+        var request=valid();var response=submit(request,"success");
+        assertThat(response.getResponse().getStatus()).isEqualTo(202);
+        var body=json.readTree(response.getResponse().getContentAsString());assertThat(body.get("status").asText()).isEqualTo("LOAN_CREATED");
+        var loan=repository.findByRef(body.get("loanRef").asText()).orElseThrow();
+        long deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(3);while(loan.status()==LoanAggregate.Status.LOAN_CREATED && System.nanoTime()<deadline)Thread.sleep(5);
+        assertThat(loan.status()).isEqualTo(LoanAggregate.Status.DISB_TRIGGERED);assertThat(loan.attempts()).isEqualTo(1);
+        assertThat(trigger.list(body.get("loanId").asText())).hasSize(1);
+        assertThat(submit(request,"retry").getResponse().getContentAsString()).isEqualTo(response.getResponse().getContentAsString());
+        mvc.perform(get("/api/loans/"+loan.loanRef).session(analyst)).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("DISB_TRIGGERED"));
+        mvc.perform(get("/api/loans/"+loan.loanRef).session(login("vic.viewer"))).andExpect(status().isForbidden());
+        mvc.perform(get("/api/loans/"+loan.loanRef)).andExpect(status().isUnauthorized());
     }
     @Test void holdBypassesRejectAndTimeoutStubAndCreatesNoIdentity() throws Exception {
         clock.setOverride(Instant.parse("2026-11-25T21:05:00Z"));stub.setMode(SetupStub.Mode.TIMEOUT);
@@ -121,12 +136,19 @@ class SubmissionTest {
         mvc.perform(get("/api/loans/unknown").session(analyst)).andExpect(status().isNotFound()).andExpect(jsonPath("$.messages[0].text").value("Loan not found."));
         mvc.perform(get("/api/loans/unknown").session(login("vic.viewer"))).andExpect(status().isForbidden());assertThat(repository.all()).isEmpty();
     }
+    /** Await real worker convergence instead of racing an artificial status mutation. */
+    void awaitFailed(LoanAggregate loan) throws Exception {
+        long deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(5);
+        while(loan.status()==LoanAggregate.Status.LOAN_CREATED && System.nanoTime()<deadline) Thread.sleep(10);
+        assertThat(loan.status()).isEqualTo(LoanAggregate.Status.DISB_FAILED);
+    }
     @Test void resetGenerationAndLegalTransitionGuardsAndAuditEvidence() throws Exception {
         var n=valid();n.put("interestRate",6.25);n.put("interestOverrideReason","Rate error");submit(n,"audit");var loan=repository.all().getFirst();
-        assertThat(loan.events()).extracting(LoanAggregate.Event::event).containsExactly("LOAN_SUBMITTED","INTEREST_OVERRIDE","SPOUSAL_APPROVAL","STATUS_TRANSITION");
+        awaitFailed(loan);
+        assertThat(loan.events().subList(0,4)).extracting(LoanAggregate.Event::event).containsExactly("LOAN_SUBMITTED","INTEREST_OVERRIDE","SPOUSAL_APPROVAL","STATUS_TRANSITION");
         assertThat(json.writeValueAsString(loan.events())).doesNotContain("Jordan","100 Main","GR1000001","4821");
         assertThat(loan.transition(LoanAggregate.Status.SUBMITTED,LoanAggregate.Status.REJECTED,null,loan.submittedAt)).isFalse();
-        assertThatThrownBy(()->loan.transition(LoanAggregate.Status.LOAN_CREATED,LoanAggregate.Status.HELD_BLACKOUT,null,loan.submittedAt)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(()->loan.transition(LoanAggregate.Status.DISB_FAILED,LoanAggregate.Status.HELD_BLACKOUT,null,loan.submittedAt)).isInstanceOf(IllegalArgumentException.class);
         long generation=repository.generation();repository.clearRuntime();assertThat(repository.generation()).isGreaterThan(generation);
         assertThat(repository.mutate(loan,l->l.transition(LoanAggregate.Status.LOAN_CREATED,LoanAggregate.Status.DISB_TRIGGERED,null,loan.submittedAt))).isFalse();assertThat(repository.findByRef(loan.loanRef)).isEmpty();
     }

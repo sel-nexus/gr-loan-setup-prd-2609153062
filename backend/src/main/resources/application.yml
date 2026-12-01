@@ -4,6 +4,13 @@ spring:
   jackson:
     deserialization:
       fail-on-unknown-properties: true
+loan:
+  disbursement:
+    max-attempts: ${LOAN_DISBURSEMENT_MAX_ATTEMPTS:3}
+    initial-backoff-ms: ${LOAN_DISBURSEMENT_INITIAL_BACKOFF_MS:500}
+    timeout-ms: ${LOAN_DISBURSEMENT_TIMEOUT_MS:2000}
+    pool-size: ${LOAN_DISBURSEMENT_POOL_SIZE:4}
+    queue-capacity: ${LOAN_DISBURSEMENT_QUEUE_CAPACITY:64}
 server:
   port: ${SERVER_PORT:8080}
   servlet:

@@ -1,11 +1,15 @@
 <div class="workspace">
   <section class="panel" aria-label="Loan receipt">
     <h2 tabindex="-1">Loan confirmation</h2>
-    <div class="alert" [class.warning]="receipt.status === 'HELD_BLACKOUT'" [class.info]="receipt.status !== 'HELD_BLACKOUT'" role="status" aria-live="polite">
-      <mat-icon aria-hidden="true">schedule</mat-icon>
-      <span *ngIf="receipt.status === 'LOAN_CREATED'">Loan {{ receipt.loanId }} created. Disbursement is pending. Confirmation # {{ receipt.loanRef }}.</span>
+    <div class="alert" [class.warning]="receipt.status === 'HELD_BLACKOUT' || receipt.status === 'DISB_FAILED'" [class.success]="receipt.status === 'DISB_TRIGGERED'" [class.info]="receipt.status === 'LOAN_CREATED'" role="status" aria-live="polite">
+      <mat-icon aria-hidden="true">{{ receipt.status === 'DISB_TRIGGERED' ? 'check_circle' : receipt.status === 'DISB_FAILED' ? 'warning' : 'schedule' }}</mat-icon>
+      <span *ngIf="receipt.status === 'LOAN_CREATED'">Loan {{ receipt.loanId }} created. {{ expired ? 'Disbursement is in progress.' : 'Disbursement is pending.' }} Confirmation # {{ receipt.loanRef }}.</span>
       <span *ngIf="receipt.status === 'HELD_BLACKOUT'">Loan request {{ receipt.loanRef }} accepted and held for blackout. It will be processed on {{ receipt.releaseDate | date:'MM/dd/yyyy':'UTC' }}. The Portal does not release held loans.</span>
+      <span *ngIf="receipt.status === 'DISB_TRIGGERED'">Loan {{ receipt.loanId }} created. Disbursement has been initiated. Confirmation # {{ receipt.loanRef }}.</span>
+      <span *ngIf="receipt.status === 'DISB_FAILED'">Loan {{ receipt.loanId }} was created but the disbursement could not be initiated. Support has been alerted. Confirmation # {{ receipt.loanRef }}.</span>
     </div>
+    <p *ngIf="refreshError" role="status">Unable to refresh status. Disbursement outcome is not yet confirmed. Try Refresh status.</p>
+    <button *ngIf="expired && receipt.status === 'LOAN_CREATED'" mat-stroked-button class="outline-action" (click)="refresh()" [disabled]="refreshing">Refresh status</button>
     <dl>
       <div><dt>Confirmation #</dt><dd>{{ receipt.loanRef }}</dd></div>
       <div><dt>Loan ID</dt><dd>{{ receipt.loanId || 'Not issued — held request' }}</dd></div>

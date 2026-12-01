@@ -31,6 +31,8 @@ public final class LoanAggregate {
     private final int type;
     private Status status=Status.SUBMITTED;
     private String loanId;
+    private boolean triggerClaimed;
+    private int attempts;
     private OffsetDateTime updatedAt;
     private final List<Event> events=new ArrayList<>();
     private final CompletableFuture<Outcome> original=new CompletableFuture<>();
@@ -53,6 +55,10 @@ public final class LoanAggregate {
      * Raises: IllegalArgumentException for illegal lifecycle edges or missing creation identity.
      */
     public synchronized boolean transition(Status expected,Status next,String id,OffsetDateTime now) {
+        return transition(expected,next,id,now,null);
+    }
+    /** Attach a controlled failure reason to an atomic lifecycle audit. */
+    public synchronized boolean transition(Status expected,Status next,String id,OffsetDateTime now,String reason) {
         if(status!=expected) return false;
         boolean legal=switch(expected) {
             case SUBMITTED -> Set.of(Status.LOAN_CREATED,Status.HELD_BLACKOUT,Status.REJECTED).contains(next);
@@ -63,8 +69,21 @@ public final class LoanAggregate {
         if(!legal || (next==Status.LOAN_CREATED && (id==null || !id.matches("LN[0-9]{7}"))))
             throw new IllegalArgumentException("Invalid lifecycle transition.");
         if(next==Status.LOAN_CREATED) loanId=id;
-        status=next;updatedAt=now;evidence("STATUS_TRANSITION",expected.name(),next.name(),null,now);return true;
+        status=next;updatedAt=now;evidence("STATUS_TRANSITION",expected.name(),next.name(),reason,now);return true;
     }
+    /** Claim automatic work once, only for a created loan. */
+    public synchronized boolean claimTrigger() {
+        if(status!=Status.LOAN_CREATED || triggerClaimed) return false;
+        triggerClaimed=true;return true;
+    }
+    /** Retain actual attempt count for operational evidence. */
+    public synchronized void attemptStarted() {attempts++;}
+    /** Read the number of attempts started. */
+    public synchronized int attempts() {return attempts;}
+    /** Read current lifecycle without a transport snapshot. */
+    public synchronized Status status() {return status;}
+    /** Read safe submission correlation for worker diagnostics. */
+    public String correlation() {return correlation;}
     /** Read a coherent public snapshot with no contract or party PII. */
     public synchronized Receipt snapshot(String responseCorrelation,List<ApiError.Message> messages) {
         return new Receipt(loanRef,loanId,status,tradeDate,amount,type,releaseDate,responseCorrelation,messages);

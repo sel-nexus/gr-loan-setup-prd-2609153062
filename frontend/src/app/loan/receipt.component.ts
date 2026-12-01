@@ -1,7 +1,9 @@
 /** Present setup evidence using authorized local context rather than adding party data to status APIs. */
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy } from '@angular/core';
 import { LoanContext } from '../shell/contract-api.service';
-import { LoanReceipt, LoanSubmitRequest } from './loan-api.service';
+import { LoanReceipt, LoanSubmitRequest, LoanApiService } from './loan-api.service';
+import { Subscription, timer } from 'rxjs';
+import { exhaustMap, takeUntil } from 'rxjs/operators';
 import { derive } from './loan-validators';
 @Component({selector:'gr-loan-receipt',templateUrl:'./receipt.component.html',styles:[`
   .workspace { display:grid; grid-template-columns:minmax(0,1fr) 32%; gap:24px; }
@@ -11,7 +13,34 @@ import { derive } from './loan-validators';
   .actions { display:flex; gap:16px; padding:16px 0; } .rail { align-self:start; }
 `]})
 /** Display pending creation or terminal blackout honestly; never claim disbursement success. */
-export class ReceiptComponent {
+export class ReceiptComponent implements OnChanges, OnDestroy {
+  private polling?: Subscription;
+  private refreshRequest?: Subscription;
+  expired = false;
+  refreshError = false;
+  refreshing = false;
+  /** Inject the established status transport. */
+  constructor(private readonly api: LoanApiService) {}
+  /** Restart only when the parent supplies a new receipt; terminal receipts need no polling. */
+  ngOnChanges(): void {
+    this.polling?.unsubscribe(); this.refreshRequest?.unsubscribe(); this.expired=false;
+    if(this.receipt?.status!=='LOAN_CREATED') return;
+    this.polling=timer(1000,1000).pipe(exhaustMap(()=>this.api.status(this.receipt.loanRef)),takeUntil(timer(15000))).subscribe({
+      next: status=>{ this.receipt={...status,correlationId:this.receipt.correlationId}; if(status.status!=='LOAN_CREATED') this.polling?.unsubscribe(); },
+      error: ()=>{this.expired=true;this.refreshError=true;},
+      complete: ()=>{this.expired=this.receipt.status==='LOAN_CREATED';}
+    });
+  }
+  /** Read later authoritative state without restarting the bounded automatic polling window. */
+  refresh(): void {
+    if(this.refreshing) return; this.refreshing=true;this.refreshError=false;
+    this.refreshRequest=this.api.status(this.receipt.loanRef).subscribe({
+      next: status=>{this.receipt={...status,correlationId:this.receipt.correlationId};this.refreshing=false;},
+      error: ()=>{this.refreshError=true;this.refreshing=false;}
+    });
+  }
+  /** Cancel timers and in-flight requests when navigation removes the receipt. */
+  ngOnDestroy(): void {this.polling?.unsubscribe();this.refreshRequest?.unsubscribe();}
   @Input() receipt!: LoanReceipt;
   @Input() context!: LoanContext;
   @Input() request!: LoanSubmitRequest;

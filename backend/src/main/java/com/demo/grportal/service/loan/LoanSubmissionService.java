@@ -24,12 +24,14 @@ public class LoanSubmissionService {
     private final SetupRecordMapper mapper;
     private final SetupStub stub;
     private final Duration window;
-    /** Inject only real process-local policy and state; no disbursement implementation is present here. */
+    private final com.demo.grportal.service.disbursement.DisbursementService disbursement;
+    /** Inject only real process-local policy and state; background trigger scheduling remains outside setup work. */
     public LoanSubmissionService(InMemoryLoanRepository repository,LoanContextService contexts,BusinessDateProvider dates,
             LoanValidationService validation,SetupRecordMapper mapper,SetupStub stub,
-            @Value("${loan.duplicate-window-minutes:10}") long minutes) {
+            @Value("${loan.duplicate-window-minutes:10}") long minutes,
+            com.demo.grportal.service.disbursement.DisbursementService disbursement) {
         this.repository=repository;this.contexts=contexts;this.dates=dates;this.validation=validation;
-        this.mapper=mapper;this.stub=stub;this.window=Duration.ofMinutes(minutes);
+        this.disbursement=disbursement;this.mapper=mapper;this.stub=stub;this.window=Duration.ofMinutes(minutes);
     }
     /** Resolve same UUID before validation; wait for its original response outside registry locks. */
     public LoanAggregate.Outcome submit(LoanSubmitRequest r,String actor,String correlation) {
@@ -82,6 +84,7 @@ public class LoanSubmissionService {
         }
         var outcome=new LoanAggregate.Outcome(http,loan.snapshot(correlation,messages));
         loan.complete(outcome);
+        if(outcome.body().status()==LOAN_CREATED) disbursement.enqueue(loan);
         return outcome;
     }
     /** Return PII-free current status, leaving original submit evidence unchanged. */
