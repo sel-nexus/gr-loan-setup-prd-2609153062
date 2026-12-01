@@ -1,4 +1,9 @@
-<form [formGroup]="form" (ngSubmit)="submit()" novalidate aria-label="Loan request">
+<gr-loan-receipt *ngIf="receipt && submittedRequest" [receipt]="receipt" [context]="context" [request]="submittedRequest"></gr-loan-receipt>
+<div *ngIf="writeFailure" class="alert error" role="alert" aria-live="polite">
+  <mat-icon aria-hidden="true">error_outline</mat-icon><div><p *ngFor="let message of writeFailure.messages">{{ message.text }}</p>
+  <p>Correlation ID: {{ writeFailure.correlationId || 'Unavailable' }}</p><p>A retry uses this same request identity. A rejected request requires a new form instance.</p></div>
+</div>
+<form *ngIf="!receipt" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-label="Loan request">
   <div class="workspace"><div class="form-main"><section class="panel" aria-label="Loan fields"><h2>Loan fields</h2><div class="grid">
     <mat-form-field appearance="outline" data-field="tradeDate">
       <mat-label>Transaction Trade Date *</mat-label>
@@ -100,9 +105,9 @@
     <dt>Rate</dt><dd>{{ form.controls.interestRate.value }}%</dd><dt>Term</dt><dd>{{ repayment?.years }} years</dd>
     <dt>Payments</dt><dd>{{ repayment?.payments }} · {{ repayment?.frequency }}</dd><dt>Payee</dt><dd>Owner by check</dd><dt>Check Status</dt><dd>{{ form.controls.checkStatus.value === 'HOLD' ? 'Hold' : 'Print' }}</dd><dt *ngIf="context.blackout.active">Hold</dt><dd *ngIf="context.blackout.active">Blackout hold</dd>
   </dl></aside></div>
-  <div class="actions"><button mat-flat-button color="primary" class="primary-action" type="submit" [disabled]="form.disabled || !context.owner.validAddress">Submit</button>
-    <button mat-stroked-button class="outline-action" type="button" (click)="cancel()">Cancel</button>
+  <div class="actions"><button mat-flat-button color="primary" class="primary-action" type="submit" [disabled]="pending || form.disabled || !context.owner.validAddress">{{ pending ? 'Submitting…' : 'Submit' }}</button>
+    <button mat-stroked-button class="outline-action" type="button" [disabled]="pending" (click)="cancel()">Cancel</button>
     <span aria-live="polite">{{ readiness }}</span>
   </div>
-  <p *ngIf="draftValidated" role="status" aria-live="polite">Request validated only. No loan has been submitted or created.</p>
+  <span *ngIf="pending" role="status" aria-live="polite"><mat-icon aria-hidden="true">hourglass_top</mat-icon>Submitting loan request…</span>
 </form>

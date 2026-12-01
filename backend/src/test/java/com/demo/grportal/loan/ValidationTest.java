@@ -41,6 +41,10 @@ class ValidationTest {
     @Autowired SetupRecordMapper setup;
     /** Register a controller only in this test context to exercise the future request boundary. */
     @TestConfiguration static class BoundaryConfig {
+        /** Preserve isolated validation proof without a colliding production submission endpoint. */
+        @Bean static org.springframework.beans.factory.config.BeanFactoryPostProcessor isolateBoundary() {
+            return factory -> ((org.springframework.beans.factory.support.BeanDefinitionRegistry)factory).removeBeanDefinition("loanController");
+        }
         /** Bind the real services to the isolated HTTP proof. */
         @Bean Boundary boundary(LoanValidationService v, LoanContextService c, BusinessDateProvider d) {return new Boundary(v,c,d);}
     }

@@ -1,0 +1,33 @@
+<div class="workspace">
+  <section class="panel" aria-label="Loan receipt">
+    <h2 tabindex="-1">Loan confirmation</h2>
+    <div class="alert" [class.warning]="receipt.status === 'HELD_BLACKOUT'" [class.info]="receipt.status !== 'HELD_BLACKOUT'" role="status" aria-live="polite">
+      <mat-icon aria-hidden="true">schedule</mat-icon>
+      <span *ngIf="receipt.status === 'LOAN_CREATED'">Loan {{ receipt.loanId }} created. Disbursement is pending. Confirmation # {{ receipt.loanRef }}.</span>
+      <span *ngIf="receipt.status === 'HELD_BLACKOUT'">Loan request {{ receipt.loanRef }} accepted and held for blackout. It will be processed on {{ receipt.releaseDate | date:'MM/dd/yyyy':'UTC' }}. The Portal does not release held loans.</span>
+    </div>
+    <dl>
+      <div><dt>Confirmation #</dt><dd>{{ receipt.loanRef }}</dd></div>
+      <div><dt>Loan ID</dt><dd>{{ receipt.loanId || 'Not issued — held request' }}</dd></div>
+      <div><dt>Contract</dt><dd>{{ context.contract.contractNumber }}</dd></div>
+      <div><dt>Owner</dt><dd>{{ context.contract.ownerName }}</dd></div>
+      <div><dt>Amount</dt><dd><span *ngIf="receipt.type === 2">Maximum available · </span>{{ receipt.amount | currency }}</dd></div>
+      <div><dt>Trade Date</dt><dd>{{ receipt.tradeDate | date:'MM/dd/yyyy':'UTC' }}</dd></div>
+      <div><dt>Status</dt><dd>{{ receipt.status }}</dd></div>
+      <div><dt>Correlation ID</dt><dd>{{ receipt.correlationId }}</dd></div>
+    </dl>
+    <div class="actions">
+      <a mat-stroked-button class="outline-action" [routerLink]="['/contracts', context.contract.contractNumber]">Back to contract</a>
+      <a mat-stroked-button class="outline-action" routerLink="/search">New loan for another contract</a>
+    </div>
+  </section>
+  <aside class="panel rail" aria-label="Request summary"><h2>Request summary</h2><dl>
+    <div><dt>Type</dt><dd>{{ receipt.type === 2 ? '2 – Maximum available' : '0 – Prorated' }}</dd></div>
+    <div><dt>Amount</dt><dd>{{ receipt.amount | currency }}</dd></div>
+    <div><dt>Rate</dt><dd>{{ request.interestRate | number:'1.2-2' }}%</dd></div>
+    <div><dt>Term</dt><dd>{{ repayment?.years }} years</dd></div>
+    <div><dt>Payments</dt><dd>{{ repayment?.payments }} · {{ repayment?.frequency }}</dd></div>
+    <div><dt>Payee</dt><dd>Owner by check</dd></div>
+    <div><dt>Check Status</dt><dd>{{ request.checkStatus === 'HOLD' ? 'Hold' : 'Print' }}</dd></div>
+  </dl></aside>
+</div>

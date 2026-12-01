@@ -1,4 +1,4 @@
-/** Prove the live core form journey without invoking the future setup endpoint. */
+/** Prove the live core form journey with invalid no-write proof and an explicit final valid submission. */
 import { test, expect } from '@playwright/test';
 test('analyst logs in, searches, opens Loan and validates type, rate and term against backend context', async ({ page }) => {
   const errors: string[] = [];
@@ -52,7 +52,11 @@ test('analyst logs in, searches, opens Loan and validates type, rate and term ag
   await page.getByRole('option', { name: '2 – Maximum available', exact: true }).click();
   await expect(form.locator('[data-field="loanAmount"]')).toHaveCount(0);
   await expect(form.locator('[data-field="loanAmountConfirm"]')).toHaveCount(0);
+  expect(writes).toBe(0);
+  await form.locator('[data-field="spousalApprovalReceived"] input').check();
+  const submission=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/loans' && response.request().method()==='POST');
   await form.getByRole('button', { name: 'Submit', exact: true }).click();
-  await expect(form).toContainText('No loan has been submitted or created.');
-  expect(contextCalls).toBe(1); expect(writes).toBe(0); expect(errors).toEqual([]);
+  const accepted=await submission;expect(accepted.status()).toBe(202);const receipt=await accepted.json();
+  await expect(page.getByRole('region',{name:'Loan receipt'})).toContainText(receipt.loanRef);
+  expect(contextCalls).toBe(1); expect(writes).toBe(1); expect(errors).toEqual([]);
 });

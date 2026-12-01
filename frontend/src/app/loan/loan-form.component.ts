@@ -7,8 +7,8 @@ import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 import { LoanContext } from '../shell/contract-api.service';
-import { ApiMessage, LOAN_MESSAGES } from '../core/messages';
-import { LoanSubmitRequest } from './loan-api.service';
+import { ApiFailure, ApiMessage, LOAN_MESSAGES } from '../core/messages';
+import { LoanSubmitRequest, LoanReceipt, LoanApiService } from './loan-api.service';
 import { cents, coreMessages, coreValidator, derive, OVERRIDE_REASONS, isoDate, daysInMonth, ordinal, validTradeDate } from './loan-validators';
 
 @Injectable()
@@ -109,7 +109,7 @@ export class DiscardLoanDialogComponent {}
     .invalid { color:var(--error); background:var(--error-bg); border-color:var(--error-border); }
     .field-error { color:var(--error); } .summary { color:var(--navy); }
   `] })
-/** Clear conditional inputs and emit only a good-order draft; never pretend a loan was created. */
+/** Clear conditional inputs and submit only a good-order request; never pretend a loan was created. */
 export class LoanFormComponent implements OnChanges, OnDestroy {
   @Input() context!: LoanContext;
   @Output() validatedRequest = new EventEmitter<LoanSubmitRequest>();
@@ -129,25 +129,30 @@ export class LoanFormComponent implements OnChanges, OnDestroy {
     spousalApprovalReceived:new FormControl(false), employerApprovalReceived:new FormControl(false)
   });
   attempted = false;
-  draftValidated = false;
+  pending = false;
+  receipt: LoanReceipt | null = null;
+  submittedRequest: LoanSubmitRequest | null = null;
+  writeFailure: ApiFailure | null = null;
+  private writeSubscription?: Subscription;
   private initialValue = '';
   private discardDialog?: MatDialogRef<DiscardLoanDialogComponent>;
   private subscription?: Subscription;
   /** Inject only local element focus and the civil-date adapter, never context HTTP. */
-  constructor(private readonly element: ElementRef<HTMLElement>, private readonly adapter: DateAdapter<string>, private readonly router: Router, private readonly dialog: MatDialog) {}
+  constructor(private readonly element: ElementRef<HTMLElement>, private readonly adapter: DateAdapter<string>, private readonly router: Router, private readonly dialog: MatDialog, private readonly api: LoanApiService) {}
   /** Reset the form when the parent supplies a different authoritative contract snapshot. */
   ngOnChanges(): void {
-    this.subscription?.unsubscribe();
+    this.subscription?.unsubscribe();this.writeSubscription?.unsubscribe();
+    this.pending=false;this.receipt=null;this.writeFailure=null;this.submittedRequest=null;
     (this.adapter as TradeDateAdapter).suppliedToday=this.context.businessDate;
     this.form.enable({emitEvent:false});
     this.form.reset({tradeDate:this.context.blackout.tradeDate,type:null,loanAmount:'',loanAmountConfirm:'',
       interestRate:this.context.planRules?.defaultInterestRate.toFixed(2) ?? '',interestOverrideReason:'',payrollDeduction:false,autoTransfer:true,loanUse:'FIVE_YEAR',years:'',confirmationHandling:'0',otherDeduction:false,otherDeductionAmount:'',checkStatus:'PRINT',spousalApprovalReceived:false,employerApprovalReceived:false}, {emitEvent:false});
     this.form.setValidators(coreValidator(this.context));
-    this.attempted=false; this.draftValidated=false;
+    this.attempted=false;
     if (!this.context.eligibility.eligible || !this.context.planRules) this.form.disable({emitEvent:false});
     this.sync();
     this.initialValue=JSON.stringify(this.form.getRawValue());
-    this.subscription=this.form.valueChanges.subscribe(()=>{this.draftValidated=false;this.sync();});
+    this.subscription=this.form.valueChanges.subscribe(()=>{this.sync();});
   }
   /** Clear and disable every hidden input, preserving no stale amount, reason or years. */
   private sync(): void {
@@ -158,7 +163,7 @@ export class LoanFormComponent implements OnChanges, OnDestroy {
       const control=this.form.get(key)!;
       if (hidden[key]) {control.setValue(key.endsWith('ApprovalReceived') ? false : '',{emitEvent:false});control.disable({emitEvent:false});}
       else if(this.context.eligibility.eligible && this.context.planRules) {
-        if(key==='otherDeductionAmount' && control.disabled) control.setValue('35.00',{emitEvent:false});
+        if(key==='otherDeductionAmount' && control.disabled && !control.value) control.setValue('35.00',{emitEvent:false});
         control.enable({emitEvent:false});
       }
     }
@@ -173,8 +178,8 @@ export class LoanFormComponent implements OnChanges, OnDestroy {
   get repayment(): ReturnType<typeof derive> { return derive(this.context.planRules?.loanType,this.form.controls.loanUse.value,this.form.controls.years.value); }
   /** Return the shared screen-order validation messages. */
   get messages(): ApiMessage[] { return coreMessages(this.form,this.context); }
-  /** Expose readiness honestly while full submission remains unavailable. */
-  get readiness(): string { return this.messages[0]?.text ?? 'Request ready. Submit validates this request only; no loan will be created.'; }
+  /** Describe readiness using the same validators and pending submission state. */
+  get readiness(): string { return this.pending ? 'Submitting loan request…' : this.messages[0]?.text ?? 'Request ready to submit.'; }
   /** Return only touched or submitted inline errors for a field. */
   error(field: string): string {
     return this.attempted || this.form.get(field)?.touched ? this.messages.find(m=>m.field===field)?.text ?? '' : '';
@@ -187,13 +192,33 @@ export class LoanFormComponent implements OnChanges, OnDestroy {
     control.markAsTouched();
     if(value!==null) control.setValue(new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value/100));
   }
-  /** Validate and focus the first failing field; a valid click emits a draft, not an HTTP request. */
+  /** Validate and focus the first failing field; a valid click posts one stable-identity request. */
   submit(): void {
+    if(this.pending || this.receipt) return;
     this.attempted=true; this.form.markAllAsTouched();this.form.updateValueAndValidity();
     if (!this.context.eligibility.eligible || !this.context.owner.validAddress) return;
     const first=this.messages[0];
     if(first) {this.element.nativeElement.querySelector<HTMLElement>(`[data-field="${first.field}"] input, [data-field="${first.field}"] mat-select, [data-field="${first.field}"] mat-radio-button input`)?.focus();return;}
-    this.validatedRequest.emit(this.request()); this.draftValidated=true;
+    const request=this.request();
+    this.validatedRequest.emit(request); this.submittedRequest=request;
+    this.pending=true; this.writeFailure=null;
+    this.form.disable({emitEvent:false});
+    this.writeSubscription=this.api.submit(request).subscribe({
+      next: receipt => {
+        this.pending=false;
+        if(receipt.status==='LOAN_CREATED' || receipt.status==='HELD_BLACKOUT') {
+          this.receipt=receipt;
+          setTimeout(()=>this.element.nativeElement.querySelector<HTMLElement>('gr-loan-receipt h2')?.focus());
+        } else {
+          this.writeFailure={status:422,correlationId:receipt.correlationId,messages:receipt.messages};
+          this.form.enable({emitEvent:false});this.sync();
+        }
+      },
+      error: (failure: ApiFailure) => {
+        this.pending=false;this.writeFailure=failure;
+        this.form.enable({emitEvent:false});this.sync();
+      }
+    });
   }
   /** Serialize conditional inputs with the public API names and explicit UI defaults. */
   request(): LoanSubmitRequest {
@@ -215,7 +240,7 @@ export class LoanFormComponent implements OnChanges, OnDestroy {
   get employerRequired(): boolean { return !!this.context.planRules?.employerApprovalRequired; }
   /** Return directly for an unchanged request, otherwise ask before discarding it. */
   cancel(): void {
-    if(this.discardDialog) return;
+    if(this.pending || this.discardDialog) return;
     if(JSON.stringify(this.form.getRawValue())===this.initialValue) { void this.router.navigate(['/contracts',this.context.contract.contractNumber]); return; }
     this.discardDialog=this.dialog.open(DiscardLoanDialogComponent,{ariaLabelledBy:'discard-loan-title',ariaModal:true,restoreFocus:true,autoFocus:'first-tabbable'});
     this.discardDialog.afterClosed().subscribe(discard=>{
@@ -224,5 +249,5 @@ export class LoanFormComponent implements OnChanges, OnDestroy {
     });
   }
   /** Stop reactive work when the parent replaces the context or leaves Loan. */
-  ngOnDestroy(): void { this.subscription?.unsubscribe(); this.discardDialog?.close(); }
+  ngOnDestroy(): void { this.subscription?.unsubscribe(); this.writeSubscription?.unsubscribe(); this.discardDialog?.close(); }
 }

@@ -59,7 +59,7 @@ describe('Complete Payee request rendered in actual parent context',()=>{
     open();select('type','2 – Maximum available');let request:LoanSubmitRequest|undefined;form.validatedRequest.subscribe(v=>request=v);
     submit();expect(request).toBeUndefined();expect(fixture.nativeElement.textContent).toContain('Spousal approval is required for this plan.');
     expect(document.activeElement).toBe(fixture.nativeElement.querySelector('[data-field="spousalApprovalReceived"] input'));
-    approval();submit();expect(request!.spousalApprovalReceived).toBeTrue();expect(request!.employerApprovalReceived).toBeUndefined();expect(form.form.valid).toBeTrue();expect(fixture.nativeElement.textContent).toContain('No loan has been submitted or created.');http.expectNone('/api/loans');
+    approval();submit();expect(request!.spousalApprovalReceived).toBeTrue();expect(request!.employerApprovalReceived).toBeUndefined();expect(form.pending).toBeTrue();const post=http.expectOne('/api/loans');expect(post.request.method).toBe('POST');expect(post.request.body.spousalApprovalReceived).toBeTrue();post.flush({messages:[{code:'SETUP_REJECTED',text:'Rejected'}],correlationId:'proof'},{status:422,statusText:'Rejected'});fixture.detectChanges();
   });
   for(const erisa of ['N','E','', 'P']) it(`hides and omits spousal for ${erisa || 'blank'} and shows only the P plan note`,()=>{
     open({...context,planRules:{...context.planRules!,erisaIndicator:erisa,employerApprovalRequired:erisa==='P'}});

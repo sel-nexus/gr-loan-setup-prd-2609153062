@@ -65,8 +65,8 @@ describe('Core Loan request rendered in actual parent context',()=>{
     let request: LoanSubmitRequest | undefined;form.validatedRequest.subscribe(v=>request=v);submit();
     expect(request!.loanAmount).toBe(10000.01);expect(request!.loanAmountConfirm).toBe(10000.01);expect(request!.tradeDate).toBe('2026-11-17');expect(request!.type).toBe(0);
     expect(request!.payrollDeduction).toBeFalse();expect(request!.autoTransfer).toBeTrue();expect(request!.clientRequestId).toMatch(/^[0-9a-f-]{36}$/);
-    expect(fixture.nativeElement.textContent).toContain('No loan has been submitted or created.');
-    select('type','2 – Maximum available');submit();expect(request!.type).toBe(2);expect('loanAmount' in request!).toBeFalse();expect('loanAmountConfirm' in request!).toBeFalse();
+    const post=http.expectOne('/api/loans');expect(post.request.method).toBe('POST');expect(post.request.body).toEqual(request!);post.flush({messages:[{code:'SETUP_REJECTED',text:'Rejected'}],correlationId:'proof'},{status:422,statusText:'Rejected'});fixture.detectChanges();
+    select('type','2 – Maximum available');submit();http.expectOne('/api/loans').flush({messages:[{code:'SETUP_REJECTED',text:'Rejected'}],correlationId:'proof'},{status:422,statusText:'Rejected'});fixture.detectChanges();expect(request!.type).toBe(2);expect('loanAmount' in request!).toBeFalse();expect('loanAmountConfirm' in request!).toBeFalse();
     expect(fixture.nativeElement.querySelector('[data-field="loanAmount"]')).toBeNull();select('type','0 – Prorated across all available funds');
     expect(fixture.nativeElement.querySelector('[data-field="loanAmount"] input').value).toBe('');http.expectNone('/api/loans');
   });
