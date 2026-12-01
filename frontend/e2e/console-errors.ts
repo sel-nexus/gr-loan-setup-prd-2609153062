@@ -38,7 +38,7 @@ export function captureConsoleErrors(page: Page, initiallyAnonymous = true): Err
       422: 'Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)'
     };
     return [...failures, ...consoleErrors.filter(error => {
-      const index = remaining.findIndex(response => response.url === error.url && messages[response.status] === error.text);
+      const index = remaining.findIndex(response => response.url === error.url && (messages[response.status] === error.text || error.text === `Failed to load resource: the server responded with a status of ${response.status} ()`));
       if (index < 0) return true;
       remaining.splice(index, 1);
       return false;

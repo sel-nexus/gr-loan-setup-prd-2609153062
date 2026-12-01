@@ -22,7 +22,7 @@ function capture(page: Page): () => string[] {
   return () => {
     const remaining = [...expected];
     return [...failures, ...consoleErrors.filter(error => {
-      const match = /^Failed to load resource: the server responded with a status of (401) \(Unauthorized\)$/.exec(error.text);
+      const match = /^Failed to load resource: the server responded with a status of (401) \((?:Unauthorized)?\)$/.exec(error.text);
       const index = match ? remaining.findIndex(response => response.url === error.url && response.status === Number(match[1])) : -1;
       if (index < 0) return true;
       remaining.splice(index, 1); return false;
