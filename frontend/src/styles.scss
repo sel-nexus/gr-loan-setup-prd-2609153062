@@ -1,0 +1,52 @@
+@use '@angular/material' as mat;
+@include mat.core();
+$blue: (500: #3369FF, contrast: (500: #FFFFFF));
+$green: (500: #00A982, contrast: (500: #FFFFFF));
+$error: (500: #D60C13, contrast: (500: #FFFFFF));
+$theme: mat.define-light-theme((color: (primary: mat.define-palette($blue, 500, 500, 500), accent: mat.define-palette($green, 500, 500, 500), warn: mat.define-palette($error, 500, 500, 500)), typography: mat.define-typography-config($font-family: 'Roboto, Arial, sans-serif'), density: 0));
+@include mat.all-component-themes($theme);
+@font-face { font-family: Roboto; src: url('/assets/fonts/roboto-latin.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Roboto; src: url('/assets/fonts/roboto-medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Roboto; src: url('/assets/fonts/roboto-bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'PT Serif'; src: url('/assets/fonts/pt-serif-latin.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Material Icons'; src: url('/assets/fonts/material-icons.ttf') format('truetype'); font-display: block; }
+:root { --navy: #002677; --primary: #3369FF; --accent: #00A982; --light-green: #00D9A7; --outline: #CCCCCC; --divider: #E8E8E8; --disabled: #E9ECEF; --disabled-control: #DEDEDE; --error: #D60C13; --error-bg: #FFE6E1; --error-border: #FFB0A1; --warning: #916801; --warning-bg: #FCF7D6; --warning-border: #F3CD30; --info-bg: #E0F1FF; --info-border: #73BFFF; --success: #005F66; --success-bg: #EEFCF8; --success-border: #94EDCF; --page: #FFFFFF; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-width: 1280px; min-height: 100%; background: var(--page); color: var(--navy); font: 16px/1.5 Roboto, Arial, sans-serif; }
+h1, h2 { font-family: 'PT Serif', serif; font-weight: 400; line-height: 1.2; }
+h2 { font-size: 32px; margin: 12px 0 16px; }
+h3 { font-size: 18px; margin: 0 0 8px; }
+button, input { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+.mat-icon { font-family: 'Material Icons'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }
+.login-page { min-height: 100vh; display: grid; grid-template-columns: 44% 56%; }
+.brand-pane { background: var(--navy); color: var(--page); padding: 80px 64px 48px; display: flex; flex-direction: column; }
+.brand-label { margin: 0; font-size: 18px; }
+.brand-pane h1 { font-size: 52px; margin: 112px 0 28px; }
+.brand-description { max-width: 34ch; font-size: 20px; }
+.business-date { margin-top: 56px; }
+.business-date span { display: block; }
+.demo-notice { margin-top: auto; padding-top: 80px; }
+.access-pane { display: flex; align-items: center; justify-content: center; padding: 48px 64px; }
+.access-content { width: 100%; max-width: 520px; }
+.section-label { font-size: 12px; letter-spacing: .1em; margin: 0; }
+.muted, .user-id, .roles { color: var(--navy); opacity: .7; }
+.mat-form-field { width: 100%; margin-top: 1rem; }
+.mat-form-field-appearance-outline .mat-form-field-outline { color: var(--outline); }
+.primary-action.mat-flat-button, .outline-action.mat-stroked-button { min-height: 42px; border-radius: 5em; padding: 0 32px; box-shadow: none; }
+.outline-action.mat-stroked-button { border: 2px solid var(--primary); color: var(--primary); }
+.primary-action { width: 100%; margin-top: 8px; }
+.demo-users { margin-top: 40px; }
+.demo-users > p { font-size: 14px; margin-bottom: 20px; }
+.demo-row { width: 100%; display: grid; grid-template-columns: 1fr auto 24px; gap: 16px; align-items: center; padding: 16px 0; background: var(--page); border: 0; border-top: 1px solid var(--divider); color: var(--navy); text-align: left; cursor: pointer; }
+.demo-row:last-child { border-bottom: 1px solid var(--divider); }
+.demo-row:hover:not(:disabled) { background: var(--info-bg); }
+.demo-row:disabled { cursor: default; background: var(--disabled); }
+.user-id { display: block; font-size: 14px; }
+.roles { font-size: 11px; }
+.demo-row .mat-icon { color: var(--primary); }
+.alert { display: flex; gap: 12px; align-items: center; padding: 12px 16px; margin: 16px 0; border: 1px solid; }
+.alert.error { color: var(--error); background: var(--error-bg); border-color: var(--error-border); }
+.mat-select-panel, .mat-dialog-container { border-radius: 0 !important; }
+.mat-tooltip { background: var(--primary); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; } }
