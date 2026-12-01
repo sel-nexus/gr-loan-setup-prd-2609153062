@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Subject } from 'rxjs';
 import { distinctUntilChanged, map, takeUntil } from 'rxjs/operators';
 import { ContractApiService, CatalogFailure, LoanContext } from '../shell/contract-api.service';
+import { BusinessDateService } from '../core/business-date.service';
 import { MSG_02 } from '../core/messages';
 
 @Component({ selector: 'gr-loan-context', templateUrl: './context.component.html', styles: [`
@@ -37,7 +38,7 @@ export class ContextComponent implements OnInit, OnDestroy {
   private readonly requests = new Subject<void>();
   private readonly destroyed = new Subject<void>();
   /** Inject the existing typed API and active contract route. */
-  constructor(private readonly api: ContractApiService, private readonly route: ActivatedRoute) {}
+  constructor(private readonly api: ContractApiService, private readonly route: ActivatedRoute, private readonly dates: BusinessDateService) {}
   /** Request one snapshot per distinct contract open, not per query-string change. */
   ngOnInit(): void {
     this.route.paramMap.pipe(map(params => params.get('contractNumber') || ''), distinctUntilChanged(), takeUntil(this.destroyed))
@@ -45,10 +46,12 @@ export class ContextComponent implements OnInit, OnDestroy {
   }
   /** Clear stale identity and show a safe failure with explicit retry. */
   load(): void {
+    this.dates.clear();
     this.requests.next(); this.context = null; this.loading = true; this.error = ''; this.correlationId = ''; this.quoteExpanded = true;
     this.api.loanContext(this.number).pipe(takeUntil(this.requests), takeUntil(this.destroyed)).subscribe({
-      next: context => { this.context = context; this.loading = false; },
+      next: context => { this.dates.acceptContext(context); this.context = context; this.loading = false; },
       error: (failure: CatalogFailure) => {
+        this.dates.fail();
         this.loading = false; this.correlationId = failure.correlationId || '';
         this.error = failure.status === 403 ? MSG_02 : failure.status === 404 ? 'Contract not found.' : 'Unable to load Loan context. Please try again.';
       }

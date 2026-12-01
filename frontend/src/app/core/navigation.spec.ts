@@ -51,7 +51,15 @@ describe('Role-aware navigation', () => {
     http = TestBed.inject(HttpTestingController); auth = TestBed.inject(AuthService);
     router = TestBed.inject(Router); client = TestBed.inject(HttpClient);
   });
-  afterEach(() => http.verify());
+  afterEach(() => {
+    for (const request of http.match(r => r.url === '/api/business-date' || r.url === '/api/auth/csrf')) {
+      expect(request.request.method).toBe('GET');
+      if (!request.cancelled) request.flush(request.request.url.endsWith('/csrf')
+        ? {token:'bootstrap',businessDate:'2026-11-25'}
+        : {businessDate:'2026-11-25',now:'2026-11-25T15:00:00-05:00',zone:'America/New_York',blackoutActive:false,blackoutReleaseDate:null});
+    }
+    http.verify();
+  });
   function identity(user: AuthUser): void {
     auth.me().subscribe(); http.expectOne('/api/auth/me').flush(user);
   }

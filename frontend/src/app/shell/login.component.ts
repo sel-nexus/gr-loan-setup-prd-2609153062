@@ -4,6 +4,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router, Routes } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { BusinessDateService } from '../core/business-date.service';
 import { AuthFailure, AuthService, AuthUser } from '../core/auth.service';
 
 @Component({ selector: 'gr-login', templateUrl: './login.component.html', styles: [] })
@@ -20,12 +21,25 @@ export class LoginComponent implements OnInit, OnDestroy {
   busy = false;
   checking = true;
   error = '';
+  businessDate: string | null = null;
+  dateLoading = true;
+  dateError = '';
   private readonly destroyed = new Subject<void>();
   /** Use injected session and router state rather than browser persistence. */
-  constructor(private readonly auth: AuthService, private readonly router: Router) {}
+  constructor(private readonly auth: AuthService, private readonly router: Router, private readonly dates: BusinessDateService) {}
   /** Restore an existing session, treating anonymous access as the expected initial state. */
   ngOnInit(): void {
+    this.loadDate();
     this.auth.me().pipe(takeUntil(this.destroyed)).subscribe({ next: user => { this.user = user; this.checking = false; this.openSearchIfAvailable(); }, error: (failure: AuthFailure) => { this.checking = false; if (failure.status !== 401) { this.error = failure.text; } } });
+  }
+  /** Obtain the login date from the safe CSRF bootstrap, never a public calendar endpoint. */
+  loadDate(): void {
+    this.businessDate = null; this.dateLoading = true; this.dateError = '';
+    this.dates.loginDate().pipe(takeUntil(this.destroyed)).subscribe({
+      next: response => { this.dateLoading = false; this.businessDate = response.businessDate || null;
+        if (!this.businessDate) { this.dateError = 'Business date unavailable. Please try again.'; } },
+      error: () => { this.dateLoading = false; this.dateError = 'Business date unavailable. Please try again.'; }
+    });
   }
   /** Fill demonstration credentials without submitting the form. */
   select(account: AuthUser): void { if (this.busy) { return; } this.form.setValue({ userId: account.userId, password: 'demo' }); this.error = ''; }

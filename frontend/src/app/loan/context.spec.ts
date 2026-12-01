@@ -31,7 +31,14 @@ describe('Loan context rendering', () => {
     await TestBed.configureTestingModule({declarations:[ContextComponent],imports:[HttpClientTestingModule,RouterTestingModule,NoopAnimationsModule,MatButtonModule,MatIconModule],providers:[{provide:ActivatedRoute,useValue:{paramMap:params}}]}).compileComponents();
     http=TestBed.inject(HttpTestingController); fixture=TestBed.createComponent(ContextComponent); fixture.detectChanges();
   });
-  afterEach(() => {fixture.destroy();http.verify();});
+  afterEach(() => {fixture.destroy();// Resolve only the new calendar requests; all original HTTP checks remain strict.
+    for (const request of http.match(r => r.url === '/api/business-date' || r.url === '/api/auth/csrf')) {
+      expect(request.request.method).toBe('GET');
+      if (!request.cancelled) { request.flush(request.request.url.endsWith('/csrf')
+        ? {token:'bootstrap',businessDate:'2026-11-25'}
+        : {businessDate:'2026-11-25',now:'2026-11-25T15:00:00-05:00',zone:'America/New_York',blackoutActive:false,blackoutReleaseDate:null}); }
+    }
+    http.verify();});
   /** Resolve the single real HttpClient read and render its response. */
   function flush(value: LoanContext=data): void {
     const request=http.expectOne('/api/contracts/GR1000001/loan-context');expect(request.request.method).toBe('GET');request.flush(value);fixture.detectChanges();
@@ -111,7 +118,14 @@ describe('Loan context actual route integration', () => {
     http=TestBed.inject(HttpTestingController);router=TestBed.inject(Router);
     root=TestBed.createComponent(AppComponent);root.detectChanges();
   });
-  afterEach(() => {root.destroy();http.verify();});
+  afterEach(() => {root.destroy();// Resolve only the new calendar requests; all original HTTP checks remain strict.
+    for (const request of http.match(r => r.url === '/api/business-date' || r.url === '/api/auth/csrf')) {
+      expect(request.request.method).toBe('GET');
+      if (!request.cancelled) { request.flush(request.request.url.endsWith('/csrf')
+        ? {token:'bootstrap',businessDate:'2026-11-25'}
+        : {businessDate:'2026-11-25',now:'2026-11-25T15:00:00-05:00',zone:'America/New_York',blackoutActive:false,blackoutReleaseDate:null}); }
+    }
+    http.verify();});
   /** Restore the configured identity through the actual authentication service. */
   function identity(roles: string[]): void {
     TestBed.inject(AuthService).me().subscribe();http.expectOne('/api/auth/me').flush({userId:'reader',displayName:'Reader',roles});

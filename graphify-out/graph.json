@@ -586,7 +586,7 @@
       "label": "ContractController",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L14",
+      "source_location": "L15",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -612,7 +612,7 @@
       "label": ".ContractController()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L21",
+      "source_location": "L23",
       "_callable": true,
       "_origin": "ast"
     },
@@ -621,7 +621,7 @@
       "label": "Book",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L23",
+      "source_location": "L27",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -631,9 +631,17 @@
       "label": "Exact",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L25",
+      "source_location": "L29",
       "_callable": true,
       "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_java_owner",
+      "label": "Owner",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
       "_origin": "ast"
     },
     {
@@ -649,7 +657,7 @@
       "label": "SeedAgent",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L31",
+      "source_location": "L35",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -659,7 +667,7 @@
       "label": ".search()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L33",
+      "source_location": "L37",
       "_java_ret": "Book",
       "_callable": true,
       "metadata": {
@@ -668,7 +676,7 @@
             "callee": "getAttribute",
             "receiver_type": "HttpServletRequest",
             "lang": "java",
-            "line": "L35"
+            "line": "L39"
           }
         ]
       },
@@ -687,7 +695,7 @@
       "label": ".exact()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L38",
+      "source_location": "L42",
       "_java_ret": "Exact",
       "_callable": true,
       "metadata": {
@@ -696,61 +704,81 @@
             "callee": "getAttribute",
             "receiver_type": "HttpServletRequest",
             "lang": "java",
-            "line": "L41"
+            "line": "L45"
           },
           {
             "callee": "contract",
             "receiver_type": "var",
             "lang": "java",
-            "line": "L41"
+            "line": "L45"
           },
           {
             "callee": "owner",
             "receiver_type": "var",
             "lang": "java",
-            "line": "L41"
+            "line": "L45"
           },
           {
             "callee": "annuitantName",
             "receiver_type": "var",
             "lang": "java",
-            "line": "L41"
+            "line": "L45"
           },
           {
             "callee": "servicingAgent",
             "receiver_type": "var",
             "lang": "java",
-            "line": "L42"
+            "line": "L46"
           },
           {
             "callee": "quote",
             "receiver_type": "var",
             "lang": "java",
-            "line": "L42"
+            "line": "L46"
           },
           {
             "callee": "eligibility",
             "receiver_type": "var",
             "lang": "java",
-            "line": "L42"
+            "line": "L46"
           },
           {
             "callee": "outstandingLoans",
             "receiver_type": "var",
             "lang": "java",
-            "line": "L42"
+            "line": "L46"
           },
           {
             "callee": "history",
             "receiver_type": "var",
             "lang": "java",
-            "line": "L42"
+            "line": "L46"
           },
           {
             "callee": "seedInstant",
             "receiver_type": "var",
             "lang": "java",
-            "line": "L42"
+            "line": "L46"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_loancontext",
+      "label": ".loanContext()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L49",
+      "_java_ret": "Context",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "getAttribute",
+            "receiver_type": "HttpServletRequest",
+            "lang": "java",
+            "line": "L52"
           }
         ]
       },
@@ -761,7 +789,7 @@
       "label": ".invalid()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L45",
+      "source_location": "L55",
       "_java_ret": "ResponseEntity",
       "_callable": true,
       "metadata": {
@@ -770,7 +798,7 @@
             "callee": "badRequest",
             "receiver_type": "ResponseEntity",
             "lang": "java",
-            "line": "L47"
+            "line": "L58"
           }
         ]
       },
@@ -797,7 +825,7 @@
       "label": ".missing()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L50",
+      "source_location": "L61",
       "_java_ret": "ResponseEntity",
       "_callable": true,
       "metadata": {
@@ -806,7 +834,7 @@
             "callee": "status",
             "receiver_type": "ResponseEntity",
             "lang": "java",
-            "line": "L52"
+            "line": "L64"
           }
         ]
       },
@@ -2513,6 +2541,207 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice",
+      "label": "LoanContextService.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "label": "LoanContextService",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L11",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_loancontextservice",
+      "label": ".LoanContextService()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L20",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_contract",
+      "label": "Contract",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L26",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_planrules",
+      "label": "PlanRules",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L29",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_owner",
+      "label": "Owner",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L32",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
+      "label": "Context",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L35",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "label": ".context()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L44",
+      "_java_ret": "Context",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "contractNumber",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L46"
+          },
+          {
+            "callee": "planId",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L47"
+          },
+          {
+            "callee": "ownerAddress",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L48"
+          },
+          {
+            "callee": "product",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L50"
+          },
+          {
+            "callee": "ownerName",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L50"
+          },
+          {
+            "callee": "annuitantName",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L50"
+          },
+          {
+            "callee": "tpaName",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L51"
+          },
+          {
+            "callee": "ownerSsnMasked",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L51"
+          },
+          {
+            "callee": "loanType",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L52"
+          },
+          {
+            "callee": "defaultInterestRate",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L52"
+          },
+          {
+            "callee": "erisaIndicator",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L52"
+          },
+          {
+            "callee": "employerApprovalRequired",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L52"
+          },
+          {
+            "callee": "address1",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L53"
+          },
+          {
+            "callee": "address2",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L53"
+          },
+          {
+            "callee": "city",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L53"
+          },
+          {
+            "callee": "state",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L53"
+          },
+          {
+            "callee": "zip",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L54"
+          },
+          {
+            "callee": "validAddress",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L54"
+          },
+          {
+            "callee": "blackout",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L54"
+          },
+          {
+            "callee": "businessDate",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L54"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
       "id": "backend_src_main_java_com_demo_grportal_service_context_quoteservice",
       "label": "QuoteService.java",
       "file_type": "code",
@@ -3122,7 +3351,7 @@
       "label": ".supportMatrix()",
       "file_type": "code",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L56",
+      "source_location": "L57",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -3130,7 +3359,7 @@
             "callee": "perform",
             "receiver_type": "MockMvc",
             "lang": "java",
-            "line": "L60"
+            "line": "L61"
           }
         ]
       },
@@ -3141,7 +3370,7 @@
       "label": ".anonymousCsrfAndCorrelation()",
       "file_type": "code",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L67",
+      "source_location": "L68",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -3149,7 +3378,7 @@
             "callee": "perform",
             "receiver_type": "MockMvc",
             "lang": "java",
-            "line": "L68"
+            "line": "L69"
           }
         ]
       },
@@ -3160,7 +3389,7 @@
       "label": "Destinations",
       "file_type": "code",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L83",
+      "source_location": "L84",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -3170,7 +3399,7 @@
       "label": ".probe()",
       "file_type": "code",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L85",
+      "source_location": "L86",
       "_java_ret": "Probe",
       "_callable": true,
       "_origin": "ast"
@@ -3180,7 +3409,7 @@
       "label": "Probe",
       "file_type": "code",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L88",
+      "source_location": "L89",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -3188,33 +3417,6 @@
     {
       "id": "backend_src_test_java_com_demo_grportal_auth_navigationtest_java_restcontroller",
       "label": "RestController",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast"
-    },
-    {
-      "id": "backend_src_test_java_com_demo_grportal_auth_navigationtest_probe_context",
-      "label": ".context()",
-      "file_type": "code",
-      "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L90",
-      "_callable": true,
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "of",
-            "receiver_type": "Map",
-            "lang": "java",
-            "line": "L90"
-          }
-        ]
-      },
-      "_origin": "ast"
-    },
-    {
-      "id": "backend_src_test_java_com_demo_grportal_auth_navigationtest_java_getmapping",
-      "label": "GetMapping",
       "file_type": "code",
       "source_file": "",
       "source_location": "",
@@ -3291,6 +3493,14 @@
           }
         ]
       },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_demo_grportal_auth_navigationtest_java_getmapping",
+      "label": "GetMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
       "_origin": "ast"
     },
     {
@@ -3955,6 +4165,396 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "label": "ContextTest.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "label": "ContextTest",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L28",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_keys",
+      "label": ".keys()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L38",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "fieldNames",
+            "receiver_type": "JsonNode",
+            "lang": "java",
+            "line": "L39"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "jsonnode",
+      "label": "JsonNode",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_at",
+      "label": ".at()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L42",
+      "_java_ret": "LoanContextService",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "fixed",
+            "receiver_type": "Clock",
+            "lang": "java",
+            "line": "L44"
+          },
+          {
+            "callee": "parse",
+            "receiver_type": "Instant",
+            "lang": "java",
+            "line": "L44"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicalquote",
+      "label": ".canonicalQuote()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L47",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "planId",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L49"
+          },
+          {
+            "callee": "highestBalanceLast12Months",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L51"
+          },
+          {
+            "callee": "outstandingLoanBalance",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L51"
+          },
+          {
+            "callee": "vestedBalance",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L52"
+          },
+          {
+            "callee": "outstandingLoanCount",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L54"
+          },
+          {
+            "callee": "effectiveMaxLoans",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L54"
+          },
+          {
+            "callee": "maximumAvailable",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L55"
+          },
+          {
+            "callee": "minimumLoanAmount",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L56"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_decimalquoteedges",
+      "label": ".decimalQuoteEdges()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L61",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "contractNumber",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L64"
+          },
+          {
+            "callee": "ownerName",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L64"
+          },
+          {
+            "callee": "annuitantName",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L64"
+          },
+          {
+            "callee": "ssnLastFour",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L64"
+          },
+          {
+            "callee": "product",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L65"
+          },
+          {
+            "callee": "status",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L65"
+          },
+          {
+            "callee": "planId",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L65"
+          },
+          {
+            "callee": "agentId",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L65"
+          },
+          {
+            "callee": "ownerAddress",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L65"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicaleligibility",
+      "label": ".canonicalEligibility()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L72",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "eligibility",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L75"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_absentplanandaddress",
+      "label": ".absentPlanAndAddress()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L78",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "quote",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L80"
+          },
+          {
+            "callee": "planRules",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L80"
+          },
+          {
+            "callee": "contract",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L80"
+          },
+          {
+            "callee": "owner",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L85"
+          },
+          {
+            "callee": "eligibility",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L85"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_exacthttpshapeanddates",
+      "label": ".exactHttpShapeAndDates()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L89",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "parse",
+            "receiver_type": "Instant",
+            "lang": "java",
+            "line": "L91"
+          },
+          {
+            "callee": "perform",
+            "receiver_type": "MockMvc",
+            "lang": "java",
+            "line": "L92"
+          },
+          {
+            "callee": "readTree",
+            "receiver_type": "ObjectMapper",
+            "lang": "java",
+            "line": "L99"
+          },
+          {
+            "callee": "getResponse",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L99"
+          },
+          {
+            "callee": "get",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L101"
+          },
+          {
+            "callee": "at",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L105"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_sessionrolematrix",
+      "label": ".sessionRoleMatrix()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L114",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "parse",
+            "receiver_type": "Instant",
+            "lang": "java",
+            "line": "L116"
+          },
+          {
+            "callee": "perform",
+            "receiver_type": "MockMvc",
+            "lang": "java",
+            "line": "L117"
+          },
+          {
+            "callee": "andExpect",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L120"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_negativehttpboundaries",
+      "label": ".negativeHttpBoundaries()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L125",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "of",
+            "receiver_type": "List",
+            "lang": "java",
+            "line": "L126"
+          },
+          {
+            "callee": "perform",
+            "receiver_type": "MockMvc",
+            "lang": "java",
+            "line": "L127"
+          },
+          {
+            "callee": "getHeader",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L135"
+          },
+          {
+            "callee": "readTree",
+            "receiver_type": "ObjectMapper",
+            "lang": "java",
+            "line": "L136"
+          },
+          {
+            "callee": "getContentAsString",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L136"
+          },
+          {
+            "callee": "parse",
+            "receiver_type": "Instant",
+            "lang": "java",
+            "line": "L140"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_angular",
       "label": "angular.json",
       "file_type": "code",
@@ -4365,6 +4965,86 @@
       "file_type": "code",
       "source_file": "frontend/e2e/catalog.spec.ts",
       "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_e2e_context_spec",
+      "label": "context.spec.ts",
+      "file_type": "code",
+      "source_file": "frontend/e2e/context.spec.ts",
+      "source_location": "L1",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "getByRole",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L19"
+          },
+          {
+            "callee": "on",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L21"
+          },
+          {
+            "callee": "waitForResponse",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L22"
+          },
+          {
+            "callee": "getByText",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L51"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_e2e_context_spec_capture",
+      "label": "capture()",
+      "file_type": "code",
+      "source_file": "frontend/e2e/context.spec.ts",
+      "source_location": "L4",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "on",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L6"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_e2e_context_spec_login",
+      "label": "login()",
+      "file_type": "code",
+      "source_file": "frontend/e2e/context.spec.ts",
+      "source_location": "L12",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "goto",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L13"
+          },
+          {
+            "callee": "getByRole",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L13"
+          }
+        ]
+      },
       "_origin": "ast"
     },
     {
@@ -9210,7 +9890,7 @@
       "label": "routes",
       "file_type": "code",
       "source_file": "frontend/src/app/app-routing.module.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "_origin": "ast",
       "community": 0
     },
@@ -9219,7 +9899,7 @@
       "label": "AppRoutingModule",
       "file_type": "code",
       "source_file": "frontend/src/app/app-routing.module.ts",
-      "source_location": "L12",
+      "source_location": "L13",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
@@ -9277,7 +9957,7 @@
       "label": "AppModule",
       "file_type": "code",
       "source_file": "frontend/src/app/app.module.ts",
-      "source_location": "L20",
+      "source_location": "L21",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
@@ -9882,6 +10562,135 @@
       "_origin": "ast"
     },
     {
+      "id": "frontend_src_app_loan_context_component",
+      "label": "context.component.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_app_loan_context_component_contextcomponent",
+      "label": "ContextComponent",
+      "file_type": "code",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L29",
+      "_callable": true,
+      "_callable_class": true,
+      "_ts_fields": {
+        "api": "ContractApiService",
+        "context": "LoanContext",
+        "destroyed": "Subject",
+        "requests": "Subject",
+        "route": "ActivatedRoute"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_app_loan_context_component_ts_component",
+      "label": "Component",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_app_loan_context_component_contextcomponent_constructor",
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L40",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_app_loan_context_component_contextcomponent_ngoninit",
+      "label": ".ngOnInit()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L42",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_app_loan_context_component_contextcomponent_load",
+      "label": ".load()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L47",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "next",
+            "receiver_type": "Subject",
+            "lang": "typescript",
+            "line": "L48"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_app_loan_context_component_contextcomponent_ngondestroy",
+      "label": ".ngOnDestroy()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L58",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "next",
+            "receiver_type": "Subject",
+            "lang": "typescript",
+            "line": "L58"
+          },
+          {
+            "callee": "complete",
+            "receiver_type": "Subject",
+            "lang": "typescript",
+            "line": "L58"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_app_loan_context_spec",
+      "label": "context.spec.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_app_loan_context_spec_data",
+      "label": "data",
+      "file_type": "code",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_app_loan_context_spec_flush",
+      "label": "flush()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L36",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_app_loan_context_spec_identity",
+      "label": "identity()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L116",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_src_app_shell_catalog_spec",
       "label": "catalog.spec.ts",
       "file_type": "code",
@@ -10003,11 +10812,21 @@
       "_origin": "ast"
     },
     {
+      "id": "frontend_src_app_shell_contract_api_service_loancontext",
+      "label": "LoanContext",
+      "file_type": "code",
+      "source_file": "frontend/src/app/shell/contract-api.service.ts",
+      "source_location": "L37",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_src_app_shell_contract_api_service_catalogfailure",
       "label": "CatalogFailure",
       "file_type": "code",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L37",
+      "source_location": "L48",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -10017,7 +10836,7 @@
       "label": "ContractApiService",
       "file_type": "code",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L40",
+      "source_location": "L51",
       "_callable": true,
       "_callable_class": true,
       "_ts_fields": {
@@ -10038,7 +10857,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L42",
+      "source_location": "L53",
       "_callable": true,
       "_origin": "ast"
     },
@@ -10047,7 +10866,7 @@
       "label": ".search()",
       "file_type": "code",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L44",
+      "source_location": "L55",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -10055,7 +10874,7 @@
             "callee": "get",
             "receiver_type": "HttpClient",
             "lang": "typescript",
-            "line": "L45"
+            "line": "L56"
           }
         ]
       },
@@ -10066,7 +10885,7 @@
       "label": ".exact()",
       "file_type": "code",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L49",
+      "source_location": "L60",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -10074,7 +10893,7 @@
             "callee": "get",
             "receiver_type": "HttpClient",
             "lang": "typescript",
-            "line": "L50"
+            "line": "L61"
           }
         ]
       },
@@ -10085,7 +10904,7 @@
       "label": ".inquiry()",
       "file_type": "code",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L54",
+      "source_location": "L65",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -10093,7 +10912,7 @@
             "callee": "get",
             "receiver_type": "HttpClient",
             "lang": "typescript",
-            "line": "L55"
+            "line": "L66"
           }
         ]
       },
@@ -10104,7 +10923,7 @@
       "label": ".activity()",
       "file_type": "code",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L58",
+      "source_location": "L69",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -10112,7 +10931,26 @@
             "callee": "get",
             "receiver_type": "HttpClient",
             "lang": "typescript",
-            "line": "L59"
+            "line": "L70"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_app_shell_contract_api_service_contractapiservice_loancontext",
+      "label": ".loanContext()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/shell/contract-api.service.ts",
+      "source_location": "L73",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "get",
+            "receiver_type": "HttpClient",
+            "lang": "typescript",
+            "line": "L74"
           }
         ]
       },
@@ -10123,7 +10961,7 @@
       "label": ".failure()",
       "file_type": "code",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L62",
+      "source_location": "L78",
       "_callable": true,
       "_origin": "ast"
     },
@@ -12899,7 +13737,7 @@
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller",
-      "target": "jakarta_servlet_http_httpservletrequest",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -12910,18 +13748,18 @@
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller",
-      "target": "org_springframework_http_responseentity",
+      "target": "jakarta_servlet_http_httpservletrequest",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L9",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller",
-      "target": "org_springframework_security_access_prepost_preauthorize",
+      "target": "org_springframework_http_responseentity",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -12932,11 +13770,22 @@
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller",
+      "target": "org_springframework_security_access_prepost_preauthorize",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller",
       "target": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12946,7 +13795,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -12957,7 +13806,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -12968,7 +13817,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -12976,17 +13825,6 @@
     {
       "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller",
       "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L18",
-      "weight": 1.0,
-      "context": "field",
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller",
-      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
@@ -12997,11 +13835,33 @@
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller",
       "target": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_contractcontroller",
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L21",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13011,7 +13871,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L21",
+      "source_location": "L23",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -13022,7 +13882,18 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L21",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_contractcontroller",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L23",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -13033,7 +13904,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L23",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13043,7 +13914,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L23",
+      "source_location": "L27",
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast"
@@ -13054,7 +13925,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L25",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13064,18 +13935,18 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L25",
+      "source_location": "L29",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_exact",
-      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_owner",
+      "target": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_java_owner",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L25",
+      "source_location": "L29",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast"
@@ -13086,7 +13957,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L26",
+      "source_location": "L30",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast"
@@ -13097,7 +13968,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L26",
+      "source_location": "L30",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast"
@@ -13108,7 +13979,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L27",
+      "source_location": "L31",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast"
@@ -13119,7 +13990,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L28",
+      "source_location": "L32",
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast"
@@ -13130,7 +14001,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L29",
+      "source_location": "L33",
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast"
@@ -13141,7 +14012,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L31",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13151,7 +14022,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L33",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13161,7 +14032,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L33",
+      "source_location": "L37",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -13172,7 +14043,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L33",
+      "source_location": "L37",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast"
@@ -13183,7 +14054,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L33",
+      "source_location": "L37",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -13194,7 +14065,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L38",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13204,7 +14075,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L38",
+      "source_location": "L42",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -13215,7 +14086,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L38",
+      "source_location": "L42",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast"
@@ -13226,7 +14097,61 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L38",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller",
+      "target": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_loancontext",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_loancontext",
+      "target": "jakarta_servlet_http_httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_loancontext",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_loancontext",
+      "target": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_java_getmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_loancontext",
+      "target": "org_springframework_security_access_prepost_preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L49",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -13237,7 +14162,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L45",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13247,7 +14172,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L45",
+      "source_location": "L55",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -13258,7 +14183,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L45",
+      "source_location": "L55",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast"
@@ -13269,7 +14194,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L45",
+      "source_location": "L55",
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast"
@@ -13280,7 +14205,18 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L45",
+      "source_location": "L55",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_invalid",
+      "target": "org_springframework_security_access_prepost_preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L55",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -13291,7 +14227,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L45",
+      "source_location": "L55",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -13302,7 +14238,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L50",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13312,7 +14248,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L50",
+      "source_location": "L61",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -13323,7 +14259,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L50",
+      "source_location": "L61",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast"
@@ -13334,7 +14270,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L50",
+      "source_location": "L61",
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast"
@@ -13345,7 +14281,18 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L50",
+      "source_location": "L61",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_missing",
+      "target": "org_springframework_security_access_prepost_preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L61",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -13356,7 +14303,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L50",
+      "source_location": "L61",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -13368,7 +14315,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L35",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13379,7 +14326,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L41",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13390,7 +14337,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L42",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15832,17 +16779,6 @@
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader",
-      "target": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/SeedLoader.java",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader",
       "target": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord",
       "relation": "imports",
       "context": "import",
@@ -16449,6 +17385,362 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/service/context/EligibilityService.java",
       "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice",
+      "target": "org_springframework_stereotype_service",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "target": "org_springframework_stereotype_service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L11",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L14",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibilityservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_loancontextservice",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibilityservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_contract",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_planrules",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_owner",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_contract",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibility",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quote",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_planrules",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_owner",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_blackout",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_contract",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_planrules",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_owner",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17350,7 +18642,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L56",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17360,7 +18652,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L56",
+      "source_location": "L57",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -17371,7 +18663,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L56",
+      "source_location": "L57",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -17382,7 +18674,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L67",
+      "source_location": "L68",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17392,7 +18684,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L67",
+      "source_location": "L68",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -17403,7 +18695,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L83",
+      "source_location": "L84",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17413,7 +18705,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L83",
+      "source_location": "L84",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -17424,7 +18716,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L85",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17434,7 +18726,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L85",
+      "source_location": "L86",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast"
@@ -17445,7 +18737,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L85",
+      "source_location": "L86",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -17456,7 +18748,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L88",
+      "source_location": "L89",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17466,28 +18758,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L88",
-      "weight": 1.0,
-      "context": "attribute",
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_src_test_java_com_demo_grportal_auth_navigationtest_probe",
-      "target": "backend_src_test_java_com_demo_grportal_auth_navigationtest_probe_context",
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L90",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_src_test_java_com_demo_grportal_auth_navigationtest_probe_context",
-      "target": "backend_src_test_java_com_demo_grportal_auth_navigationtest_java_getmapping",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L90",
+      "source_location": "L89",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -17584,7 +18855,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L59",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17595,7 +18866,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L71",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17606,7 +18877,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L85",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18129,12 +19400,12 @@
     },
     {
       "source": "backend_src_test_java_com_demo_grportal_catalog_inquirytest",
-      "target": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
-      "source_location": "L6",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18597,6 +19868,502 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
       "source_location": "L96",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_context",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "com_fasterxml_jackson_databind_objectmapper",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "org_junit_jupiter_params_parameterizedtest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "org_junit_jupiter_params_provider_csvsource",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "org_junit_jupiter_params_provider_valuesource",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "org_springframework_boot_test_context_springboottest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "org_springframework_boot_test_autoconfigure_web_servlet_autoconfiguremockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "org_springframework_test_web_servlet_mockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "org_springframework_boot_test_context_springboottest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "org_springframework_boot_test_autoconfigure_web_servlet_autoconfiguremockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibilityservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "org_springframework_test_web_servlet_mockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "com_fasterxml_jackson_databind_objectmapper",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_keys",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_keys",
+      "target": "jsonnode",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L38",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_at",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_at",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicalquote",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicalquote",
+      "target": "org_junit_jupiter_params_parameterizedtest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicalquote",
+      "target": "org_junit_jupiter_params_provider_csvsource",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_decimalquoteedges",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_decimalquoteedges",
+      "target": "org_junit_jupiter_params_parameterizedtest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L61",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_decimalquoteedges",
+      "target": "org_junit_jupiter_params_provider_csvsource",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L61",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicaleligibility",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicaleligibility",
+      "target": "org_junit_jupiter_params_parameterizedtest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicaleligibility",
+      "target": "org_junit_jupiter_params_provider_csvsource",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_absentplanandaddress",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_absentplanandaddress",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L78",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_exacthttpshapeanddates",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_exacthttpshapeanddates",
+      "target": "org_junit_jupiter_params_parameterizedtest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L89",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_exacthttpshapeanddates",
+      "target": "org_junit_jupiter_params_provider_csvsource",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L89",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_sessionrolematrix",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_sessionrolematrix",
+      "target": "org_junit_jupiter_params_parameterizedtest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L114",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_sessionrolematrix",
+      "target": "org_junit_jupiter_params_provider_valuesource",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L114",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_negativehttpboundaries",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L125",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_negativehttpboundaries",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L125",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicaleligibility",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_at",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_absentplanandaddress",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_at",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_exacthttpshapeanddates",
+      "target": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_keys",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L100",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19139,6 +20906,59 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/e2e/catalog.spec.ts",
       "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_context_spec",
+      "target": "ref_playwright_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/context.spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_context_spec",
+      "target": "frontend_e2e_context_spec_capture",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/context.spec.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_context_spec",
+      "target": "frontend_e2e_context_spec_login",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/context.spec.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_context_spec",
+      "target": "frontend_e2e_context_spec_capture",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/context.spec.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_context_spec",
+      "target": "frontend_e2e_context_spec_login",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/context.spec.ts",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27196,7 +29016,7 @@
     },
     {
       "source": "frontend_src_app_app_routing_module",
-      "target": "frontend_src_app_core_auth_guard",
+      "target": "frontend_src_app_loan_context_component",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -27207,7 +29027,7 @@
     },
     {
       "source": "frontend_src_app_app_routing_module",
-      "target": "frontend_src_app_core_auth_guard_authguard",
+      "target": "frontend_src_app_loan_context_component_contextcomponent",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -27218,11 +29038,44 @@
     },
     {
       "source": "frontend_src_app_app_routing_module",
+      "target": "frontend_src_app_core_auth_guard",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app-routing.module.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_app_routing_module",
+      "target": "frontend_src_app_core_auth_guard_authguard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app-routing.module.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_app_routing_module",
+      "target": "frontend_src_app_core_auth_guard_setupguard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app-routing.module.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_app_routing_module",
       "target": "frontend_src_app_app_routing_module_routes",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/app-routing.module.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27232,7 +29085,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/app-routing.module.ts",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27242,7 +29095,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/app-routing.module.ts",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -27457,7 +29310,7 @@
     },
     {
       "source": "frontend_src_app_app_module",
-      "target": "frontend_src_app_app_routing_module",
+      "target": "frontend_src_app_loan_context_component",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -27468,7 +29321,7 @@
     },
     {
       "source": "frontend_src_app_app_module",
-      "target": "frontend_src_app_app_routing_module_approutingmodule",
+      "target": "frontend_src_app_loan_context_component_contextcomponent",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -27479,11 +29332,33 @@
     },
     {
       "source": "frontend_src_app_app_module",
+      "target": "frontend_src_app_app_routing_module",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.module.ts",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_app_module",
+      "target": "frontend_src_app_app_routing_module_approutingmodule",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.module.ts",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_app_module",
       "target": "frontend_src_app_app_module_appmodule",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/app.module.ts",
-      "source_location": "L20",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27493,7 +29368,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/app.module.ts",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -28671,6 +30546,405 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_app_loan_context_component",
+      "target": "ref_angular_router",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component",
+      "target": "frontend_src_app_shell_contract_api_service",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component",
+      "target": "frontend_src_app_shell_contract_api_service_contractapiservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component",
+      "target": "frontend_src_app_shell_contract_api_service_catalogfailure",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component",
+      "target": "frontend_src_app_shell_contract_api_service_loancontext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component",
+      "target": "frontend_src_app_core_messages",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component",
+      "target": "frontend_src_app_core_messages_msg_02",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component",
+      "target": "frontend_src_app_loan_context_component_contextcomponent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component_contextcomponent",
+      "target": "frontend_src_app_loan_context_component_ts_component",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component_contextcomponent",
+      "target": "frontend_src_app_loan_context_component_contextcomponent_constructor",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component_contextcomponent",
+      "target": "frontend_src_app_loan_context_component_contextcomponent_ngoninit",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component_contextcomponent",
+      "target": "frontend_src_app_loan_context_component_contextcomponent_load",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component_contextcomponent",
+      "target": "frontend_src_app_loan_context_component_contextcomponent_ngondestroy",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component_contextcomponent_ngoninit",
+      "target": "frontend_src_app_loan_context_component_contextcomponent_load",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "ref_angular_router",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "ref_angular_router",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "ref_angular_material",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "ref_angular_material",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_loan_context_component",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_loan_context_component_contextcomponent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_shell_contract_api_service",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_shell_contract_api_service_loancontext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_app_module",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_app_module_appmodule",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_app_component",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_app_component_appcomponent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_core_auth_service",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_core_auth_service_authservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_core_messages",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_core_messages_msg_02",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_loan_context_spec_data",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_loan_context_spec_flush",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_loan_context_spec_identity",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec_flush",
+      "target": "frontend_src_app_loan_context_spec_flush",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_loan_context_spec_flush",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec_identity",
+      "target": "frontend_src_app_loan_context_spec_flush",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_spec",
+      "target": "frontend_src_app_loan_context_spec_identity",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.spec.ts",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_app_shell_catalog_spec",
       "target": "ref_angular_router",
       "relation": "imports_from",
@@ -28969,7 +31243,7 @@
     },
     {
       "source": "frontend_src_app_shell_contract_api_service",
-      "target": "frontend_src_app_shell_contract_api_service_catalogfailure",
+      "target": "frontend_src_app_shell_contract_api_service_loancontext",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
@@ -28979,11 +31253,21 @@
     },
     {
       "source": "frontend_src_app_shell_contract_api_service",
+      "target": "frontend_src_app_shell_contract_api_service_catalogfailure",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/shell/contract-api.service.ts",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_shell_contract_api_service",
       "target": "frontend_src_app_shell_contract_api_service_contractapiservice",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L40",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28993,7 +31277,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L38",
+      "source_location": "L49",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -29004,7 +31288,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L42",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29014,7 +31298,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L44",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29024,7 +31308,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L49",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29034,7 +31318,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L54",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29044,7 +31328,17 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L58",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_shell_contract_api_service_contractapiservice",
+      "target": "frontend_src_app_shell_contract_api_service_contractapiservice_loancontext",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/shell/contract-api.service.ts",
+      "source_location": "L73",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29054,7 +31348,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L62",
+      "source_location": "L78",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29065,7 +31359,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L46",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29076,7 +31370,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L51",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29087,7 +31381,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L55",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29098,7 +31392,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/app/shell/contract-api.service.ts",
-      "source_location": "L59",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_shell_contract_api_service_contractapiservice_loancontext",
+      "target": "frontend_src_app_shell_contract_api_service_contractapiservice_failure",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/shell/contract-api.service.ts",
+      "source_location": "L75",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -30504,6 +32809,28 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_app_loan_context_component_contextcomponent",
+      "target": "frontend_src_app_shell_contract_api_service_loancontext",
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component_contextcomponent_constructor",
+      "target": "frontend_src_app_shell_contract_api_service_contractapiservice",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_app_shell_contract_api_service_inquiry",
       "target": "frontend_src_app_shell_contract_api_service_exactcontract",
       "relation": "inherits",
@@ -30735,6 +33062,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_main_java_com_demo_grportal_config_securityconfig",
       "target": "backend_src_main_java_com_demo_grportal_api_apierror_apierror",
       "relation": "imports",
@@ -30933,6 +33271,39 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice",
+      "target": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_main_java_com_demo_grportal_service_context_quoteservice",
       "target": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
       "relation": "imports",
@@ -31039,6 +33410,50 @@
       "confidence_score": 1.0,
       "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
       "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest",
+      "target": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31242,7 +33657,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31254,7 +33669,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "backend/src/test/java/com/demo/grportal/auth/NavigationTest.java",
-      "source_location": "L70",
+      "source_location": "L71",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31271,30 +33686,6 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest_at",
-      "target": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
-      "source_location": "L38",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest_blackoutreferenceinstants",
-      "target": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
-      "source_location": "L89",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest_rolereadmatrix",
       "target": "backend_src_main_java_com_demo_grportal_api_auth_authcontroller_authcontroller_csrf",
       "relation": "calls",
@@ -31303,6 +33694,30 @@
       "confidence_score": 0.85,
       "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
       "source_location": "L144",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_decimalquoteedges",
+      "target": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_sessionrolematrix",
+      "target": "backend_src_main_java_com_demo_grportal_api_auth_authcontroller_authcontroller_csrf",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L117",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31339,6 +33754,18 @@
       "confidence_score": 0.85,
       "source_file": "frontend/src/app/core/auth.guard.ts",
       "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_loan_context_component_contextcomponent_load",
+      "target": "frontend_src_app_shell_contract_api_service_contractapiservice_loancontext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "frontend/src/app/loan/context.component.ts",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31506,7 +33933,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L35",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31518,7 +33945,19 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L40",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_loancontext",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31530,7 +33969,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L47",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31542,7 +33981,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L52",
+      "source_location": "L64",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31735,6 +34174,78 @@
       "confidence_score": 1.0,
       "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/SeedLoader.java",
       "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice_exact",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_find",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_plan",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider_current",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibilityservice_eligibility",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice_quote",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/LoanContextService.java",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32063,6 +34574,150 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicalquote",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_find",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicalquote",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_plan",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicalquote",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice_quote",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_decimalquoteedges",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_find",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_decimalquoteedges",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice_quote",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_decimalquoteedges",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_plan",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_decimalquoteedges",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibilityservice_eligibility",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_canonicaleligibility",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_absentplanandaddress",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_loancontextservice_loancontextservice_context",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_absentplanandaddress",
+      "target": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_find",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_absentplanandaddress",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice_quote",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_demo_grportal_context_contexttest_contexttest_absentplanandaddress",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibilityservice_eligibility",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/demo/grportal/context/ContextTest.java",
+      "source_location": "L83",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_main_java_com_demo_grportal_api_apierror_apierror",
       "target": "backend_src_main_java_com_demo_grportal_api_apiexceptionhandler_apiexceptionhandler_forbidden",
       "relation": "references",
@@ -32128,8 +34783,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_invalid",
-      "_tgt": "backend_src_main_java_com_demo_grportal_api_apierror_apierror"
+      "_src": "backend_src_main_java_com_demo_grportal_api_apierror_apierror",
+      "_tgt": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_invalid"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_api_apierror_apierror",
@@ -32141,8 +34796,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_missing",
-      "_tgt": "backend_src_main_java_com_demo_grportal_api_apierror_apierror"
+      "_src": "backend_src_main_java_com_demo_grportal_api_apierror_apierror",
+      "_tgt": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_missing"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_api_auth_authcontroller_identity",
@@ -32197,12 +34852,25 @@
       "_tgt": "backend_src_main_java_com_demo_grportal_api_auth_authcontroller_java_postmapping"
     },
     {
+      "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_exact",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_owner",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
+      "source_location": "L25",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_exact",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_owner"
+    },
+    {
       "source": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_java_getmapping",
       "target": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_exact",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L30",
+      "source_location": "L38",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
@@ -32215,12 +34883,116 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/demo/grportal/api/contract/ContractController.java",
-      "source_location": "L40",
+      "source_location": "L50",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
       "_src": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_contractcontroller_missing",
       "_tgt": "backend_src_main_java_com_demo_grportal_api_contract_contractcontroller_java_exceptionhandler"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_activityrecord_activityrecord",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice_count",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/ContractInquiryService.java",
+      "source_location": "L73",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice_count",
+      "_tgt": "backend_src_main_java_com_demo_grportal_model_activityrecord_activityrecord"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_activityrecord_activityrecord",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice_orderedhistory",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/ContractInquiryService.java",
+      "source_location": "L68",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice_orderedhistory",
+      "_tgt": "backend_src_main_java_com_demo_grportal_model_activityrecord_activityrecord"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_activityrecord_activityrecord",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice_row",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/ContractInquiryService.java",
+      "source_location": "L75",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice_row",
+      "_tgt": "backend_src_main_java_com_demo_grportal_model_activityrecord_activityrecord"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_activityrecord_activityrecord",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_baseline",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/SeedLoader.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_baseline",
+      "_tgt": "backend_src_main_java_com_demo_grportal_model_activityrecord_activityrecord"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_activityrecord_activityrecord",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/SeedLoader.java",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog",
+      "_tgt": "backend_src_main_java_com_demo_grportal_model_activityrecord_activityrecord"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_activityrecord_outstandingloan",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_inquiry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/ContractInquiryService.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_inquiry",
+      "_tgt": "backend_src_main_java_com_demo_grportal_model_activityrecord_outstandingloan"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_activityrecord_outstandingloan",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_baseline",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/SeedLoader.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_baseline",
+      "_tgt": "backend_src_main_java_com_demo_grportal_model_activityrecord_outstandingloan"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_activityrecord_outstandingloan",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/SeedLoader.java",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog",
+      "_tgt": "backend_src_main_java_com_demo_grportal_model_activityrecord_outstandingloan"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
@@ -32232,8 +35004,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
-      "_tgt": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord"
+      "_src": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
+      "_tgt": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
@@ -32245,8 +35017,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_all",
-      "_tgt": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord"
+      "_src": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
+      "_tgt": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_all"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
@@ -32258,8 +35030,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_find",
-      "_tgt": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord"
+      "_src": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
+      "_tgt": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_find"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
@@ -32271,8 +35043,8 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice_summary",
-      "_tgt": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord"
+      "_src": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice_summary"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
@@ -32284,8 +35056,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_baseline",
-      "_tgt": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord"
+      "_src": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_baseline"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
@@ -32297,8 +35069,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog",
-      "_tgt": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord"
+      "_src": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
@@ -32310,8 +35082,60 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_population",
+      "_src": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_population"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_seedloader_validatehistory",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/SeedLoader.java",
+      "source_location": "L90",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_seedloader_validatehistory",
       "_tgt": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibilityservice_eligibility",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/EligibilityService.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibilityservice_eligibility",
+      "_tgt": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice_quote",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/QuoteService.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice_quote",
+      "_tgt": "backend_src_main_java_com_demo_grportal_model_contractrecord_contractrecord"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_contractrecord_address",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_owner",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/ContractInquiryService.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_owner",
+      "_tgt": "backend_src_main_java_com_demo_grportal_model_contractrecord_address"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord",
@@ -32323,8 +35147,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
-      "_tgt": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord"
+      "_src": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord",
+      "_tgt": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord",
@@ -32336,8 +35160,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_plan",
-      "_tgt": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord"
+      "_src": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord",
+      "_tgt": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository_plan"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord",
@@ -32349,8 +35173,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_baseline",
-      "_tgt": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord"
+      "_src": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_baseline"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord",
@@ -32362,7 +35186,33 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog",
+      "_src": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibilityservice_eligibility",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/EligibilityService.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibilityservice_eligibility",
+      "_tgt": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord",
+      "target": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice_quote",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/context/QuoteService.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice_quote",
       "_tgt": "backend_src_main_java_com_demo_grportal_model_planrecord_planrecord"
     },
     {
@@ -32375,8 +35225,8 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice",
-      "_tgt": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository"
+      "_src": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
@@ -32388,8 +35238,8 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice_contractqueryservice",
-      "_tgt": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository"
+      "_src": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice_contractqueryservice"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
@@ -32401,7 +35251,46 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_demo_grportal_catalog_catalogtest_catalogtest",
+      "_src": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "_tgt": "backend_src_test_java_com_demo_grportal_catalog_catalogtest_catalogtest"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/ContractInquiryService.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice",
+      "_tgt": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice_contractinquiryservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/ContractInquiryService.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice_contractinquiryservice",
+      "_tgt": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository",
+      "target": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest",
       "_tgt": "backend_src_main_java_com_demo_grportal_repo_contractrepository_contractrepository"
     },
     {
@@ -32484,6 +35373,97 @@
       "_tgt": "backend_src_main_java_com_demo_grportal_service_auth_authservice_user"
     },
     {
+      "source": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/ContractInquiryService.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice_contractinquiryservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/ContractInquiryService.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice_contractinquiryservice",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_businessdateprovider"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_blackout",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_activity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/ContractInquiryService.java",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_activity",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_calendar_businessdateprovider_blackout"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice",
+      "target": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice",
+      "target": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest_at",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest_at",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_contractinquiryservice"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_row",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_activity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/ContractInquiryService.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_activity",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_row"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_metrics",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_activity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/ContractInquiryService.java",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_activity",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_contractinquiryservice_metrics"
+    },
+    {
       "source": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice",
       "target": "backend_src_test_java_com_demo_grportal_catalog_catalogtest_catalogtest",
       "relation": "references",
@@ -32493,7 +35473,20 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_demo_grportal_catalog_catalogtest_catalogtest",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice",
+      "_tgt": "backend_src_test_java_com_demo_grportal_catalog_catalogtest_catalogtest"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice",
+      "target": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest",
       "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_contractqueryservice_contractqueryservice"
     },
     {
@@ -32532,7 +35525,20 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_demo_grportal_catalog_catalogtest_catalogtest",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_seedloader",
+      "_tgt": "backend_src_test_java_com_demo_grportal_catalog_catalogtest_catalogtest"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_seedloader",
+      "target": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest",
       "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_seedloader"
     },
     {
@@ -32545,8 +35551,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_baseline",
-      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_agent"
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_agent",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_baseline"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_agent",
@@ -32558,8 +35564,21 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog",
-      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_agent"
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_agent",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_baseline",
+      "target": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_seedloader_validatehistory",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/demo/grportal/service/catalog/SeedLoader.java",
+      "source_location": "L90",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_seedloader_validatehistory",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_baseline"
     },
     {
       "source": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog",
@@ -32571,8 +35590,34 @@
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_demo_grportal_catalog_catalogtest_catalogtest_parse",
-      "_tgt": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog"
+      "_src": "backend_src_main_java_com_demo_grportal_service_catalog_seedloader_catalog",
+      "_tgt": "backend_src_test_java_com_demo_grportal_catalog_catalogtest_catalogtest_parse"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibilityservice",
+      "target": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_context_eligibilityservice_eligibilityservice"
+    },
+    {
+      "source": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice",
+      "target": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/demo/grportal/catalog/InquiryTest.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_demo_grportal_catalog_inquirytest_inquirytest",
+      "_tgt": "backend_src_main_java_com_demo_grportal_service_context_quoteservice_quoteservice"
     },
     {
       "source": "backend_src_test_java_com_demo_grportal_auth_navigationtest_java_getmapping",
@@ -32668,6 +35713,19 @@
       "_tgt": "frontend_src_app_shell_shell_component_shellcomponent_constructor"
     },
     {
+      "source": "frontend_src_app_core_auth_service_authservice",
+      "target": "frontend_src_app_shell_inquiry_component_inquirycomponent_constructor",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/shell/inquiry.component.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "frontend_src_app_shell_inquiry_component_inquirycomponent_constructor",
+      "_tgt": "frontend_src_app_core_auth_service_authservice"
+    },
+    {
       "source": "frontend_src_app_core_navigation_spec_ts_component",
       "target": "frontend_src_app_core_navigation_spec_destination",
       "relation": "references",
@@ -32690,8 +35748,8 @@
       "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "frontend_src_app_shell_search_component_searchcomponent",
-      "_tgt": "frontend_src_app_shell_contract_api_service_contractsummary"
+      "_src": "frontend_src_app_shell_contract_api_service_contractsummary",
+      "_tgt": "frontend_src_app_shell_search_component_searchcomponent"
     },
     {
       "source": "frontend_src_app_shell_contract_api_service_contractsummary",
@@ -32703,8 +35761,34 @@
       "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "frontend_src_app_shell_search_component_searchcomponent_trackcontract",
-      "_tgt": "frontend_src_app_shell_contract_api_service_contractsummary"
+      "_src": "frontend_src_app_shell_contract_api_service_contractsummary",
+      "_tgt": "frontend_src_app_shell_search_component_searchcomponent_trackcontract"
+    },
+    {
+      "source": "frontend_src_app_shell_contract_api_service_inquiry",
+      "target": "frontend_src_app_shell_inquiry_component_inquirycomponent",
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/shell/inquiry.component.ts",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "frontend_src_app_shell_inquiry_component_inquirycomponent",
+      "_tgt": "frontend_src_app_shell_contract_api_service_inquiry"
+    },
+    {
+      "source": "frontend_src_app_shell_contract_api_service_activity",
+      "target": "frontend_src_app_shell_search_component_searchcomponent",
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/shell/search.component.ts",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "frontend_src_app_shell_search_component_searchcomponent",
+      "_tgt": "frontend_src_app_shell_contract_api_service_activity"
     },
     {
       "source": "frontend_src_app_shell_contract_api_service_contractapiservice",
@@ -32716,15 +35800,28 @@
       "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "frontend_src_app_shell_search_component_searchcomponent_constructor",
+      "_src": "frontend_src_app_shell_contract_api_service_contractapiservice",
+      "_tgt": "frontend_src_app_shell_search_component_searchcomponent_constructor"
+    },
+    {
+      "source": "frontend_src_app_shell_contract_api_service_contractapiservice",
+      "target": "frontend_src_app_shell_inquiry_component_inquirycomponent_constructor",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/shell/inquiry.component.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "frontend_src_app_shell_inquiry_component_inquirycomponent_constructor",
       "_tgt": "frontend_src_app_shell_contract_api_service_contractapiservice"
     }
   ],
   "metadata": {
-    "built_at": "2026-12-01T11:27:29.376419+00:00",
+    "built_at": "2026-12-01T11:38:39.157283+00:00",
     "version": "graph_update-v1",
     "codebase_root": "/var/lib/sel-nexus/artifacts-v2/T76digiai0000740901122609153062/developer",
     "force": true,
-    "files_scanned": 561
+    "files_scanned": 578
   }
 }

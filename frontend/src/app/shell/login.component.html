@@ -3,7 +3,11 @@
     <p class="brand-label">Group Retirement Service Center</p>
     <h1 id="portal-title">GR Service<br>Center Portal</h1>
     <p class="brand-description">Group Retirement operations, with secure role-based access.</p>
-    <p class="business-date">Business date <span>Available after sign-in</span></p>
+    <div class="business-date" aria-live="polite">Business date
+      <span *ngIf="dateLoading" role="status">Loading business date…</span>
+      <span *ngIf="businessDate">{{ businessDate | date:'MM/dd/yyyy':'UTC' }} · America/New_York</span>
+      <span *ngIf="dateError" role="status">{{ dateError }} <button mat-button type="button" (click)="loadDate()">Retry date</button></span>
+    </div>
     <p class="demo-notice">Synthetic demonstration data only.</p>
   </section>
   <section class="access-pane" aria-labelledby="access-title">

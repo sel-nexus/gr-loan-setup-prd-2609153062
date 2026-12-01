@@ -53,7 +53,7 @@ describe('AuthService HTTP session contract', () => {
 
 describe('LoginComponent rendered access', () => {
   let fixture: ComponentFixture<LoginComponent>; let http: HttpTestingController;
-  beforeEach(() => { TestBed.configureTestingModule({ declarations: [LoginComponent], imports: [HttpClientTestingModule, ReactiveFormsModule, NoopAnimationsModule, RouterTestingModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatIconModule] }); fixture = TestBed.createComponent(LoginComponent); http = TestBed.inject(HttpTestingController); fixture.detectChanges(); });
+  beforeEach(() => { TestBed.configureTestingModule({ declarations: [LoginComponent], imports: [HttpClientTestingModule, ReactiveFormsModule, NoopAnimationsModule, RouterTestingModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatIconModule] }); fixture = TestBed.createComponent(LoginComponent); http = TestBed.inject(HttpTestingController); fixture.detectChanges(); http.expectOne('/api/auth/csrf').flush({token:'bootstrap',businessDate:'2026-11-25'}); fixture.detectChanges(); });
   afterEach(() => { fixture.destroy(); http.verify(); });
   /** Complete the normal anonymous session probe before interacting with inputs. */
   function anonymous(): void { http.expectOne('/api/auth/me').flush({}, { status: 401, statusText: 'Unauthorized' }); fixture.detectChanges(); }

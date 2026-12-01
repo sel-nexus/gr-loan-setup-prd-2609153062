@@ -4,12 +4,14 @@ import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { filter, takeUntil } from 'rxjs/operators';
 import { AuthFailure, AuthService } from '../core/auth.service';
+import { BusinessDateService } from '../core/business-date.service';
 import { MSG_02 } from '../core/messages';
 
 @Component({ selector: 'gr-shell', templateUrl: './shell.component.html', styles: [`
   :host { display: block; min-width: 1280px; }
   header { height: 64px; display: flex; align-items: center; gap: 24px; padding: 0 1.7rem; background: var(--navy); color: var(--page); }
   header strong { margin-right: auto; }
+   .blackout-chip { display:inline-flex; align-items:center; gap:8px; padding:4px 8px; border:1px solid var(--warning-border); color:var(--warning); background:var(--warning-bg); }
   header button { border: 2px solid var(--page); border-radius: 5em; min-height: 42px; }
   .workspace { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - 64px); }
   nav { padding: 24px 0; border-right: 1px solid var(--divider); }
@@ -23,6 +25,7 @@ import { MSG_02 } from '../core/messages';
 /** Derive selected context from completed routing and discard it with session identity. */
 export class ShellComponent implements OnInit, OnDestroy {
   readonly user$ = this.auth.user$;
+  readonly date$ = this.dates.state$;
   readonly disbursementsTooltip = 'Existing transaction – not part of this build';
   readonly contextTooltip = 'Select a contract to enable Loan.';
   contractNumber: string | null = null;
@@ -31,15 +34,20 @@ export class ShellComponent implements OnInit, OnDestroy {
   busy = false;
   private readonly destroyed = new Subject<void>();
   /** Connect navigation to the current session without browser storage. */
-  constructor(private readonly auth: AuthService, private readonly router: Router, private readonly route: ActivatedRoute) {}
+  constructor(private readonly auth: AuthService, private readonly router: Router, private readonly route: ActivatedRoute, private readonly dates: BusinessDateService) {}
   /** Follow completed routes and render only the allowlisted redirect message. */
   ngOnInit(): void {
     this.updateContext();
     this.router.events.pipe(filter(event => event instanceof NavigationEnd), takeUntil(this.destroyed))
       .subscribe(() => this.updateContext());
     this.auth.user$.pipe(takeUntil(this.destroyed)).subscribe(user => {
-      if (!user) { this.contractNumber = null; this.message = ''; }
+      if (!user) { this.contractNumber = null; this.message = ''; this.dates.clear(); }
+      else if (!this.router.url.split('?')[0].endsWith('/loan')) { this.refreshDate(); }
     });
+  }
+  /** Refresh authenticated header state with an explicit retry on safe failure. */
+  refreshDate(): void {
+    this.dates.refresh().pipe(takeUntil(this.destroyed)).subscribe({error: () => { /* The shared service exposes the safe error. */ }});
   }
   /** Read contract parameters from the actual active child route tree. */
   private updateContext(): void {

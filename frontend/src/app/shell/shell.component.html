@@ -1,6 +1,14 @@
 <ng-container *ngIf="user$ | async as user">
   <header>
     <strong>GR Service Center Portal</strong>
+    <ng-container *ngIf="date$ | async as date">
+      <span *ngIf="date.loading" role="status">Loading business date…</span>
+      <span *ngIf="date.error" role="status">{{ date.error }} <button mat-button type="button" (click)="refreshDate()">Retry date</button></span>
+      <ng-container *ngIf="date.value as value">
+        <span class="header-date">Business Date {{ value.businessDate | date:'MM/dd/yyyy':'UTC' }}</span>
+        <span *ngIf="value.blackoutActive" class="blackout-chip" role="status" aria-live="polite"><mat-icon aria-hidden="true">warning</mat-icon>Blackout — releases {{ value.blackoutReleaseDate | date:'MM/dd/yyyy':'UTC' }}</span>
+      </ng-container>
+    </ng-container>
     <span>{{ user.displayName }}</span>
     <button mat-button type="button" [disabled]="busy" (click)="signOut()">Sign out</button>
   </header>

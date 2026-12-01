@@ -17,15 +17,16 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/auth")
 public class AuthController {
     private final AuthService service;
+    private final com.demo.grportal.service.calendar.BusinessDateProvider dates;
     /** Inject session operations rather than embedding credential policy in routes. */
-    public AuthController(AuthService service) { this.service = service; }
+    public AuthController(AuthService service, com.demo.grportal.service.calendar.BusinessDateProvider dates) { this.service = service; this.dates = dates; }
     /** Return a nonsecret flat identity with the response correlation. */
     public record Identity(String userId, String displayName, List<String> roles, String correlationId) {}
 
     /** Materialize the deferred CSRF cookie before the first anonymous login mutation. */
     @GetMapping("/csrf")
     public Map<String, String> csrf(CsrfToken token, HttpServletRequest request) {
-        return Map.of("token", token.getToken(), "correlationId", correlation(request));
+        return Map.of("token", token.getToken(), "correlationId", correlation(request), "businessDate", dates.current().businessDate().toString());
     }
 
     /** Authenticate bounded credentials and save a session using the configured strategy. */
