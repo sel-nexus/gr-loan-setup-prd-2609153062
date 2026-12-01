@@ -9,7 +9,7 @@
       <span *ngIf="receipt.status === 'DISB_FAILED'">Loan {{ receipt.loanId }} was created but the disbursement could not be initiated. Support has been alerted. Confirmation # {{ receipt.loanRef }}.</span>
     </div>
     <p *ngIf="refreshError" role="status">Unable to refresh status. Disbursement outcome is not yet confirmed. Try Refresh status.</p>
-    <button *ngIf="expired && receipt.status === 'LOAN_CREATED'" mat-stroked-button class="outline-action" (click)="refresh()" [disabled]="refreshing">Refresh status</button>
+    <button *ngIf="(expired && receipt.status === 'LOAN_CREATED') || receipt.status === 'DISB_FAILED'" mat-stroked-button class="outline-action" (click)="refresh()" [disabled]="refreshing">Refresh status</button>
     <dl>
       <div><dt>Confirmation #</dt><dd>{{ receipt.loanRef }}</dd></div>
       <div><dt>Loan ID</dt><dd>{{ receipt.loanId || 'Not issued — held request' }}</dd></div>

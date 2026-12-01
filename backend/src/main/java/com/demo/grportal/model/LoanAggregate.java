@@ -31,7 +31,7 @@ public final class LoanAggregate {
     private final int type;
     private Status status=Status.SUBMITTED;
     private String loanId;
-    private boolean triggerClaimed;
+    private boolean triggerClaimed, replayClaimed;
     private int attempts;
     private OffsetDateTime updatedAt;
     private final List<Event> events=new ArrayList<>();
@@ -70,6 +70,33 @@ public final class LoanAggregate {
             throw new IllegalArgumentException("Invalid lifecycle transition.");
         if(next==Status.LOAN_CREATED) loanId=id;
         status=next;updatedAt=now;evidence("STATUS_TRANSITION",expected.name(),next.name(),reason,now);return true;
+    }
+    /** Restore packaged history once into the same guarded truth used by replay and status. */
+    public LoanAggregate(ActivityRecord history, long generation) {
+        this.loanRef=history.loanRef();this.clientRequestId=UUID.nameUUIDFromBytes(loanRef.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        this.generation=generation;this.setupRecord=null;this.submittedAt=history.submittedAt();
+        this.updatedAt=history.submittedAt();this.actor=history.audit().getFirst().userId();
+        this.correlation=history.audit().getFirst().correlationId();this.tradeDate=LocalDate.parse(history.setupRecord().tradeDate(),java.time.format.DateTimeFormatter.ofPattern("MMddyyyy"));
+        this.releaseDate=null;this.amount=history.amount();this.type=history.type();
+        this.status=Status.valueOf(history.status());this.loanId=history.loanId();
+        history.audit().forEach(row->events.add(new Event(row.timestamp(),row.userId(),loanRef,row.event(),row.before(),row.after(),null,row.correlationId())));
+    }
+    /** Claim a failed replay atomically; concurrent callers cannot both start work. */
+    public synchronized boolean claimReplay(String userId,String correlationId,OffsetDateTime now) {
+        if(status!=Status.DISB_FAILED || replayClaimed) return false;
+        replayClaimed=true;
+        events.add(new Event(now,userId,loanRef,"DISBURSEMENT_REPLAY",status.name(),status.name(),null,correlationId));
+        return true;
+    }
+    /** Release the replay claim after its actual bounded outcome. */
+    public synchronized void releaseReplay() { replayClaimed=false; }
+    /** Attribute replay transitions to the support actor without rewriting submission evidence. */
+    public synchronized boolean replayTransition(Status next,OffsetDateTime now,String reason,String userId,String correlationId) {
+        if(status!=Status.DISB_FAILED || !replayClaimed) return false;
+        if(next!=Status.DISB_TRIGGERED && next!=Status.DISB_FAILED) throw new IllegalArgumentException("Invalid replay transition.");
+        status=next;updatedAt=now;
+        events.add(new Event(now,userId,loanRef,"STATUS_TRANSITION",Status.DISB_FAILED.name(),next.name(),reason,correlationId));
+        return true;
     }
     /** Claim automatic work once, only for a created loan. */
     public synchronized boolean claimTrigger() {

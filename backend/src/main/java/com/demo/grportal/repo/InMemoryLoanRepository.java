@@ -15,6 +15,10 @@ public class InMemoryLoanRepository {
     private final Map<UUID,LoanAggregate> requests=new ConcurrentHashMap<>();
     private final Map<String,LoanAggregate> duplicates=new ConcurrentHashMap<>();
     private long generation, sequence;
+    private ContractRepository catalog;
+    /** Attach immutable baseline for lazy read-through without coupling standalone runtime tests to seeding. */
+    @org.springframework.beans.factory.annotation.Autowired
+    public void seedCatalog(ContractRepository catalog) { this.catalog=catalog; }
     /** Describe reservation ownership or an existing matching request. */
     public record Reservation(LoanAggregate loan, boolean owner, String duplicateRef) {}
     /** Read an already reserved UUID before authoritative validation, including an in-flight result. */
@@ -36,7 +40,10 @@ public class InMemoryLoanRepository {
         return new Reservation(loan,true,null);
     }
     /** Read the current aggregate only; callers use its guarded snapshot. */
-    public synchronized Optional<LoanAggregate> findByRef(String ref) { return Optional.ofNullable(loans.get(ref)); }
+    public synchronized Optional<LoanAggregate> findByRef(String ref) { if(ref==null || !ref.matches("GRL-[0-9]{8}-[0-9]{6}")) return Optional.empty();
+        if(!loans.containsKey(ref) && catalog!=null) catalog.catalog().history().stream().filter(h->h.loanRef().equals(ref)).findFirst()
+            .ifPresent(h->loans.put(ref,new LoanAggregate(h,generation)));
+        return Optional.ofNullable(loans.get(ref)); }
     /** Perform a short mutation only if the aggregate still belongs to the current reset generation. */
     public synchronized boolean mutate(LoanAggregate loan,Consumer<LoanAggregate> mutation) {
         if(loan.generation!=generation || loans.get(loan.loanRef)!=loan) return false;

@@ -37,43 +37,59 @@ public class DisbursementService {
     public void enqueue(LoanAggregate loan) {
         boolean[] claimed={false};repository.mutate(loan,l->claimed[0]=l.claimTrigger());
         if(!claimed[0]) return;
-        try {executor.execute(()->run(loan));}
-        catch(RuntimeException rejected) {fail(loan,"EXECUTOR_REJECTED");}
+        try {executor.execute(()->run(loan,false,null,loan.correlation()));}
+        catch(RuntimeException rejected) {fail(loan,"EXECUTOR_REJECTED",false,null,loan.correlation());}
+    }
+    /** Run a claimed support replay on the finite executor and wait for its bounded actual outcome.
+     * Returns: Null for unknown loan, conflict for nonfailed or already claimed loans.
+     */
+    public LoanAggregate.Outcome replay(String ref,String actor,String correlation) {
+        var found=repository.findByRef(ref);
+        if(found.isEmpty()) return null;
+        var loan=found.get();boolean[] claimed={false};
+        repository.mutate(loan,l->claimed[0]=l.claimReplay(actor,correlation,dates.current().now()));
+        if(!claimed[0]) return new LoanAggregate.Outcome(409,loan.snapshot(correlation,java.util.List.of()));
+        var completed=new CompletableFuture<Void>();
+        try {
+            executor.execute(()->{try {run(loan,true,actor,correlation);}finally {loan.releaseReplay();completed.complete(null);}});
+            completed.join();
+        } catch(RuntimeException rejected) {fail(loan,"EXECUTOR_REJECTED",true,actor,correlation);loan.releaseReplay();}
+        return new LoanAggregate.Outcome(200,loan.snapshot(correlation,java.util.List.of()));
     }
     /** Check identity, reset generation, cancellation and expected lifecycle before side effects. */
-    private boolean active(LoanAggregate loan) {
-        return !Thread.currentThread().isInterrupted() && repository.findByRef(loan.loanRef).filter(l->l==loan).isPresent() && loan.status()==LOAN_CREATED;
+    private boolean active(LoanAggregate loan,boolean replay) {
+        return !Thread.currentThread().isInterrupted() && repository.findByRef(loan.loanRef).filter(l->l==loan).isPresent() && loan.status()==(replay?DISB_FAILED:LOAN_CREATED);
     }
     /** Run cooperative timeout-aware stub attempts without nested unbounded worker pools. */
-    private void run(LoanAggregate loan) {
+    private void run(LoanAggregate loan,boolean replay,String actor,String correlation) {
         long started=System.nanoTime();
         try {
-            for(int attempt=1;attempt<=maxAttempts && active(loan);attempt++) {
+            for(int attempt=1;attempt<=maxAttempts && active(loan,replay);attempt++) {
                 repository.mutate(loan,LoanAggregate::attemptStarted);
                 try {
-                    var version=stub.attempt(false,timeoutMs,()->active(loan));
+                    var version=stub.attempt(replay,timeoutMs,()->active(loan,replay));
                     boolean[] accepted={false};
                     repository.mutate(loan,l->{
-                        if(l.status()==LOAN_CREATED && stub.accept(version,l.idempotencyKey(),l.snapshot(l.correlation(),java.util.List.of()).amount(),dates.current().now(),l.generation))
-                            accepted[0]=l.transition(LOAN_CREATED,DISB_TRIGGERED,null,dates.current().now());
+                        if(l.status()==(replay?DISB_FAILED:LOAN_CREATED) && stub.accept(version,l.idempotencyKey(),l.snapshot(l.correlation(),java.util.List.of()).amount(),dates.current().now(),l.generation))
+                            accepted[0]=replay?l.replayTransition(DISB_TRIGGERED,dates.current().now(),null,actor,correlation):l.transition(LOAN_CREATED,DISB_TRIGGERED,null,dates.current().now());
                     });
                     if(accepted[0]) return;
-                    if(!active(loan)) return;
-                } catch(CancellationException cancelled) {if(active(loan)) fail(loan,"CANCELLED");return;}
+                    if(!active(loan,replay)) return;
+                } catch(CancellationException cancelled) {if(active(loan,replay)) fail(loan,"CANCELLED",replay,actor,correlation);return;}
                 catch(TimeoutException | IllegalStateException failed) { /* Retry only after bounded cooperative failure. */ }
-                if(attempt<maxAttempts && active(loan)) Thread.sleep(backoffMs*(1L<<(attempt-1)));
+                if(attempt<maxAttempts && active(loan,replay)) Thread.sleep(backoffMs*(1L<<(attempt-1)));
             }
-            if(active(loan)) fail(loan,"ATTEMPTS_EXHAUSTED");
-        } catch(InterruptedException cancelled) {Thread.currentThread().interrupt();fail(loan,"CANCELLED");}
-        catch(RuntimeException failed) {fail(loan,"TRIGGER_ERROR");}
+            if(active(loan,replay)) fail(loan,"ATTEMPTS_EXHAUSTED",replay,actor,correlation);
+        } catch(InterruptedException cancelled) {Thread.currentThread().interrupt();fail(loan,"CANCELLED",replay,actor,correlation);}
+        catch(RuntimeException failed) {fail(loan,"TRIGGER_ERROR",replay,actor,correlation);}
         finally {metrics.timer("loan.disbursement.trigger.latency").record(System.nanoTime()-started,TimeUnit.NANOSECONDS);}
     }
     /** Finalize only current created state and emit safe diagnostics with no request context assumptions. */
-    private void fail(LoanAggregate loan,String reason) {
-        boolean[] changed={false};repository.mutate(loan,l->changed[0]=l.transition(LOAN_CREATED,DISB_FAILED,null,dates.current().now(),reason));
+    private void fail(LoanAggregate loan,String reason,boolean replay,String actor,String correlation) {
+        boolean[] changed={false};repository.mutate(loan,l->changed[0]=replay?l.replayTransition(DISB_FAILED,dates.current().now(),reason,actor,correlation):l.transition(LOAN_CREATED,DISB_FAILED,null,dates.current().now(),reason));
         if(changed[0]) {
             metrics.counter("loan.disbursement.failed").increment();
-            LOG.warn("Disbursement failed correlationId={} loanRef={} reason={}",loan.correlation(),loan.loanRef,reason);
+            LOG.warn("Disbursement failed correlationId={} loanRef={} reason={}",correlation,loan.loanRef,reason);
         }
     }
 }

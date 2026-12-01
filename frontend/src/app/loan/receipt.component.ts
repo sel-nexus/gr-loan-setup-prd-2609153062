@@ -12,7 +12,7 @@ import { derive } from './loan-validators';
   dt { margin-top:12px; } dd { margin:0; font-weight:500; font-variant-numeric:tabular-nums; }
   .actions { display:flex; gap:16px; padding:16px 0; } .rail { align-self:start; }
 `]})
-/** Display pending creation or terminal blackout honestly; never claim disbursement success. */
+/** Display pending creation or terminal blackout honestly; show only authoritative disbursement success. */
 export class ReceiptComponent implements OnChanges, OnDestroy {
   private polling?: Subscription;
   private refreshRequest?: Subscription;
@@ -23,7 +23,7 @@ export class ReceiptComponent implements OnChanges, OnDestroy {
   constructor(private readonly api: LoanApiService) {}
   /** Restart only when the parent supplies a new receipt; terminal receipts need no polling. */
   ngOnChanges(): void {
-    this.polling?.unsubscribe(); this.refreshRequest?.unsubscribe(); this.expired=false;
+    this.polling?.unsubscribe(); this.refreshRequest?.unsubscribe(); this.expired=false;this.refreshing=false;this.refreshError=false;
     if(this.receipt?.status!=='LOAN_CREATED') return;
     this.polling=timer(1000,1000).pipe(exhaustMap(()=>this.api.status(this.receipt.loanRef)),takeUntil(timer(15000))).subscribe({
       next: status=>{ this.receipt={...status,correlationId:this.receipt.correlationId}; if(status.status!=='LOAN_CREATED') this.polling?.unsubscribe(); },
